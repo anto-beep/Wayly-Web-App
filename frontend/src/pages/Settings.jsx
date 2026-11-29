@@ -333,29 +333,11 @@ function BillingTab() {
     const startCheckout = async (plan) => {
         setBusy(true);
         try {
-            // Try the free 7-day trial first. Falls back to a paid Stripe
-            // Checkout when the user has already used their trial (reactivation).
-            try {
-                const { data } = await api.post("/billing/start-trial", { plan });
-                if (data?.ok) {
-                    toast.success(`Your free 7-day ${PLANS[plan].name} trial is active.`);
-                    await refreshUser();
-                    await load();
-                    return;
-                }
-            } catch (errTrial) {
-                const det = errTrial?.response?.data?.detail;
-                const trialUsed = det && typeof det === "object" && det.error === "trial_used";
-                if (!trialUsed) {
-                    toast.error(extractErrorMessage(errTrial, "Could not start trial"));
-                    return;
-                }
-                // Trial already used → reactivation is an immediate paid purchase,
-                // so send them straight to Stripe Checkout with no new trial.
-                const { data } = await api.post("/payments/checkout", { plan, origin_url: window.location.origin, trial_days: 0 });
-                if (data?.url) { window.location.href = data.url; return; }
-                return;
-            }
+            // CONV (card enforcement): every trial/upgrade captures a card via
+            // Stripe Checkout. The backend authoritatively decides trial vs
+            // immediate charge (brand-new accounts get the 7-day trial; a
+            // returning/used-trial account is billed immediately), so we always
+            // request the trial and let the server gate it — never a no-card trial.
             const { data } = await api.post("/payments/checkout", { plan, origin_url: window.location.origin, trial_days: 7 });
             if (data?.url) { window.location.href = data.url; return; }
         }

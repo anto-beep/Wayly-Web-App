@@ -169,6 +169,18 @@ export function AuthProvider({ children }) {
         return data.user;
     };
 
+    // CONV (card enforcement): back out of the card step. Deletes the
+    // incomplete paid signup server-side (scoped to pending_payment accounts
+    // only) and clears the local session so nothing lingers.
+    const abandonSignup = async () => {
+        try { await api.delete("/auth/abandon-signup"); } catch (_) { /* best-effort */ }
+        setAuthToken(null);
+        setRefreshToken(null);
+        setUser(null);
+        _syncReadOnly(null);
+        try { clearSentryUser(); } catch (_) { /* no-op */ }
+    };
+
     const logout = async () => {
         try { await api.post("/auth/logout"); } catch { /* ignore */ }
         try { track.logout(); track.reset(); } catch (_) { /* analytics best-effort */ }
@@ -207,7 +219,7 @@ export function AuthProvider({ children }) {
 
     return (
         <AuthContext.Provider
-            value={{ user, household, loading, login, verifyMfa, signup, logout, refreshHousehold, refreshUser, setUser, completeGoogleAuth, completeMagicLink }}
+            value={{ user, household, loading, login, verifyMfa, signup, logout, abandonSignup, refreshHousehold, refreshUser, setUser, completeGoogleAuth, completeMagicLink }}
         >
             {children}
         </AuthContext.Provider>

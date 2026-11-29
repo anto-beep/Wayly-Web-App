@@ -1,0 +1,57 @@
+{
+  "summary": "CONV card-enforcement E2E PASSED on the web surface. 11/11 pytest cases pass: paid-plan signup (Family) lands in access_state='pending_payment' with no Stripe subscription; pending_payment is blocked by the paid-tool gate (402); /payments/checkout returns a live checkout.stripe.com subscription-mode URL for a pending_payment user; DELETE /auth/abandon-signup deletes the pending_payment account and subsequent login returns 401; /billing/start-trial returns 400 error='card_required' (no-card trial retired); /signup/free users get an access_state='free' and a bare Stripe customer (cus_...) is written to users.stripe_customer_id within <10s; access-state regressions pass for cathy (active), trialactive (trial) and viewonly@test.com (view_only); /admin/cleanup-incomplete-signups?dry_run=true returns {dry_run,eligible_to_delete,deleted=0,kept_with_data_blocked,skipped_has_subscription_record} and deletes nothing. UI happy path verified end-to-end with Playwright: Family signup -> signup-verify-stage renders -> signup-verify-skip -> browser lands on https://checkout.stripe.com/... Back-out flow verified: signup-verify-logo-back triggers abandonSignup; account is hard-deleted (login 401 after). Two minor UI observations below.",
+  "platforms_tested": ["web"],
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "web": {
+      "ui_bugs": [
+        {
+          "component": "Signup.jsx handleAbandon",
+          "issue": "After successful abandon the app lands on /pricing (with a 'Not authenticated' toast) rather than the home '/' that the task described. Code calls nav('/') on line 179 but the subsequent /auth/me (using the now-dead token in localStorage) 401s and the axios/RequireAuth interceptor bounces to /pricing. The account IS correctly deleted (login returns 401). Minor UX polish item, not a functional regression.",
+          "selector": "[data-testid='signup-verify-logo-back']",
+          "priority": "LOW"
+        }
+      ],
+      "integration_issues": [],
+      "design_issues": [
+        {
+          "screen": "/signup",
+          "issues": [
+            "Cookie banner overlay sits on top of the submit button in a 1366x900 viewport and can intercept clicks — not a blocker for real users (they'll dismiss or Accept) but headless tests need force=True after dismissing. Consider positioning the banner so it never overlaps the primary CTA."
+          ]
+        }
+      ]
+    }
+  },
+  "parity_issues": [],
+  "test_report_links": [
+    "/app/backend/tests/test_billing_card_enforcement_iter424.py",
+    "/app/test_reports/pytest/iter424_results.xml"
+  ],
+  "action_items": [
+    "OPTIONAL polish: in Signup.jsx handleAbandon(), explicitly clear the dead auth token (localStorage.removeItem('kindred_token')) before nav('/') so the destination page doesn't flash 'Not authenticated' and bounce to /pricing.",
+    "OPTIONAL: adjust the cookie banner z-index/position so it doesn't overlap the signup CTA at common laptop widths."
+  ],
+  "critical_code_review_comments": [
+    "server.py line 7740+ contains dead code after `raise HTTPException(...)` in /billing/start-trial — the old no-card trial body. Harmless but misleading when reading the file; recommend deleting the orphan code.",
+    "/auth/abandon-signup is correctly scoped: it refuses to delete anything whose _compute_access_state is not 'pending_payment' (free/active/trial/view_only are safe). Verified via test_abandon_is_noop_for_free_user.",
+    "The admin cleanup endpoint uses the LEGACY admin gate (regular /auth/login JWT + users.is_admin=True), NOT the /admin/auth/* bearer that test_credentials.md documents. Worth standardising on one admin realm; the frontend /admin UI has been migrating to /admin/auth. Non-blocking for this change.",
+    "UserPublic (server.py:303) does NOT expose stripe_customer_id, so clients cannot verify the free→customer bridge through /auth/me. Exposing this field (or a boolean flag) would help ops/self-check. Tests here read it directly from MongoDB."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_billing_card_enforcement_iter424.py"
+  ],
+  "success_rate": {
+    "backend": "11/11 (100%)",
+    "frontend": "2/2 critical flows passed (happy path -> Stripe; back-out -> delete)"
+  },
+  "test_credentials": "Used admin hello@wayly.com.au/Admin!2026 + TOTP (M5A7R2XCCEXWYYKNJY55MVZYUHPYFA6W) via /auth/mfa/verify (legacy admin gate on /auth/login). Fixture accounts cathy/trialactive/viewonly consulted for regressions.",
+  "seed_data_creation": "Created and then deleted all TEST_* users (fampay, fampaygate, fampayco, abandon, freeabandon, nocard, freecust, fam, back) plus related subscriptions/payment_transactions/marketing_consent_events/free_tool_usage docs. Also flushed Redis keys rl:signup_ip:*, rl:signup_email:*, rl:login_ip:*, rl:login_email:*, rl:admin_login_ip:* before each test run to bypass cumulative rate limits. The happy-path Stripe Checkout session was NOT completed (no card submitted), so no real subscription was created against the Stripe test account — the pending_payment user was deleted at cleanup.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "pytest test file /app/backend/tests/test_billing_card_enforcement_iter424.py is the regression suite for this change (11 cases). Before re-running, flush Redis rate-limit keys (rl:signup_ip:*, rl:signup_email:*, rl:login_ip:*, rl:login_email:*, rl:admin_login_ip:*) using REDIS_URL from backend/.env. The admin cleanup test uses the LEGACY admin gate: log in via /auth/login as hello@wayly.com.au/Admin!2026 then /auth/mfa/verify with a live TOTP from pyotp.TOTP('M5A7R2XCCEXWYYKNJY55MVZYUHPYFA6W'). The @test.com email domain is pre-verified so signup immediately shows the signup-verify-stage; strong passwords required (we used 'Wq7mzKp2vLxZ!'). To fully verify the HAPPY PATH through Stripe, a human/CI with a real browser would need to type the Stripe TEST card 4242 4242 4242 4242 into the hosted page and confirm /billing/success returns the user to access_state='trial' with a stripe_subscription_id — this cannot be fully headlessly automated against Stripe's live checkout page but the URL redirect and session creation are both verified.",
+  "rca of the issue": "Not a bug — all card-enforcement rules are honoured. Minor UX: handleAbandon's nav('/') is overridden by the RequireAuth 401-redirect to /pricing because the stale localStorage token survives one /auth/me call after the account is deleted."
+}

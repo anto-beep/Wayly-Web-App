@@ -64,6 +64,39 @@ def init_payments(*, db, user_dep):
     _db = db
 
 
+async def ensure_stripe_customer_for_user(user: dict) -> Optional[str]:
+    """CONV (card enforcement): best-effort, idempotent creation of a BARE Stripe
+    Customer (email + name + metadata, NO card, NO subscription) for a no-card
+    free account so every member is recorded in the Stripe dashboard. Skips if
+    the user already has a stripe_customer_id, reuses an existing customer with
+    the same email to avoid duplicates, and NEVER raises (a Stripe hiccup must
+    not block signup). Returns the customer id or None."""
+    if _db is None or not user:
+        return None
+    if user.get("stripe_customer_id"):
+        return user["stripe_customer_id"]
+    api_key = os.environ.get("STRIPE_API_KEY")
+    email = (user.get("email") or "").strip()
+    if not api_key or not email:
+        return None
+    import asyncio as _aio
+    stripe.api_key = api_key
+    try:
+        found = await _aio.to_thread(lambda: stripe.Customer.list(email=email, limit=1))
+        cust = found.data[0] if getattr(found, "data", None) else None
+        if cust is None:
+            cust = await _aio.to_thread(lambda: stripe.Customer.create(
+                email=email,
+                name=user.get("name") or None,
+                metadata={"user_id": user.get("id") or "", "source": "free_account", "app": "wayly"},
+            ))
+        await _db.users.update_one({"id": user.get("id")}, {"$set": {"stripe_customer_id": cust.id}})
+        return cust.id
+    except Exception as e:  # pragma: no cover
+        logger.warning("ensure_stripe_customer_for_user failed for %s: %s", user.get("id"), e)
+        return None
+
+
 def _stripe_is_live() -> bool:
     """True when the configured Stripe secret key is a LIVE key. Drives which
     set of price IDs to use (Stripe test and live are separate universes — a

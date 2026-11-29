@@ -42,11 +42,18 @@ export default function AuthCallback() {
                 } catch {}
                 if (planIntent === "solo" || planIntent === "family") {
                     if ((user?.plan || "free") === "free") {
+                        // CONV (card enforcement): a paid plan intent must capture
+                        // a card via Stripe Checkout — never a no-card trial.
                         try {
                             const { api } = await import("@/lib/api");
-                            await api.post("/billing/start-trial", { plan: planIntent });
+                            const { data } = await api.post("/payments/checkout", {
+                                plan: planIntent,
+                                origin_url: window.location.origin,
+                                trial_days: 7,
+                            });
+                            if (data?.url) { window.location.href = data.url; return; }
                         } catch {
-                            // Trial may have been used already, silently fall through to onboarding.
+                            // Checkout couldn't start — fall through to the app as a free account.
                         }
                     }
                 }

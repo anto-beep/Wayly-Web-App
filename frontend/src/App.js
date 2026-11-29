@@ -210,6 +210,9 @@ function RequireAuth({ children, requireHousehold = true }) {
     const { user, household, loading } = useAuth();
     if (loading) return <Loading />;
     if (!user) return <Navigate to="/login" replace />;
+    // CONV (card enforcement): an incomplete paid signup (never captured a card)
+    // gets no app/onboarding access — send them to pick a plan and finish.
+    if (user.access_state === "pending_payment") return <Navigate to="/pricing" replace />;
     // Free plan users don't need household tracking, they see a paywall in /app instead.
     if (requireHousehold && !household && user.plan !== "free") return <Navigate to="/onboarding" replace />;
     return children;
@@ -220,6 +223,7 @@ function PublicAuthOnly({ children }) {
     const { user, household, loading } = useAuth();
     if (loading) return <Loading />;
     if (user) {
+        if (user.access_state === "pending_payment") return <Navigate to="/pricing" replace />;
         if (!household && user.plan !== "free") return <Navigate to="/onboarding" replace />;
         return <Navigate to="/app" replace />;
     }

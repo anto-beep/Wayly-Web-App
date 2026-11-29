@@ -384,6 +384,15 @@ async def signup(payload: SignupRequest, request: Request):
         "marketing_consent_version": _MARKETING_CONSENT_VERSION,
     }
     await db.users.insert_one(user_doc)
+    # CONV: record no-card FREE accounts in Stripe as a bare customer (no card,
+    # no subscription) so every member appears in the Stripe dashboard. Runs off
+    # the request path; a Stripe hiccup must never block account creation.
+    if (payload.plan or "free").lower() == "free":
+        try:
+            from routes.payments import ensure_stripe_customer_for_user as _ensure_cust
+            asyncio.create_task(_ensure_cust(dict(user_doc)))
+        except Exception as _ce2:
+            logger.warning("free stripe customer scheduling failed: %s", _ce2)
     # Consent audit trail: status + timestamp + source + wording version.
     try:
         await db.marketing_consent_events.insert_one({
@@ -436,6 +445,31 @@ async def signup(payload: SignupRequest, request: Request):
         "refresh_token": refresh,
         "user": (await _user_public_with_sub(user_doc)).model_dump(),
     }
+
+
+@api.delete("/auth/abandon-signup")
+async def abandon_signup(user_id: str = Depends(get_current_user_id)):
+    """CONV (card enforcement): delete the caller's account IF it is an
+    INCOMPLETE paid signup that never captured a card (access_state ==
+    'pending_payment'). Called when a user backs out of the card step (logo /
+    back button / tab close). Strictly scoped: it refuses to delete any account
+    that has a real subscription, has ever paid, or is free/active/trial/
+    view-only — so it can never remove a paying or free member."""
+    user = await db.users.find_one({"id": user_id}, {"_id": 0})
+    if not user:
+        return {"ok": True, "deleted": False}
+    sub = await db.subscriptions.find_one({"user_id": user_id}, {"_id": 0}, sort=[("updated_at", -1)])
+    if _compute_access_state(user, sub) != "pending_payment":
+        return {"ok": True, "deleted": False}
+    await db.users.delete_one({"id": user_id})
+    try:
+        await db.marketing_consent_events.delete_many({"user_id": user_id})
+        await db.payment_transactions.delete_many({"user_id": user_id})
+        await db.subscriptions.delete_many({"user_id": user_id})
+    except Exception as _ae:
+        logger.warning("abandon-signup cleanup partial for %s: %s", user_id, _ae)
+    logger.info("abandon-signup: deleted incomplete paid signup %s", user_id)
+    return {"ok": True, "deleted": True}
 
 
 # AEST (UTC+10) is the server-side default timezone for the account-lockout
@@ -3847,6 +3881,17 @@ def _compute_access_state(user: dict, sub: Optional[dict] = None) -> str:
     # Unknown / no subscription status → legacy fallback on plan + trial window.
     plan = (user.get("plan") or "free").lower()
     if plan in PAID_PLANS:
+        # CONV (card enforcement): a Solo/Family plan grants access ONLY once a
+        # real Stripe subscription exists (card captured at Checkout). An account
+        # that selected a paid plan at signup but never completed Checkout has no
+        # subscription doc, no stripe_subscription_id and no subscription_status,
+        # and has never paid — that's an INCOMPLETE signup, not a trial. Grant no
+        # access until Checkout completes (or the account is cleaned up). Adviser
+        # / comp plans are provisioned out-of-band and keep the legacy behaviour.
+        if plan in ("solo", "family"):
+            _has_real_sub = bool(user.get("stripe_subscription_id"))
+            if not sub and not _has_real_sub and not user.get("has_paid_ever"):
+                return "pending_payment"
         # A paid plan only grants access while its paid period is current.
         # If a period end is recorded and has elapsed (e.g. a lapsed sub whose
         # webhook was missed), drop to view_only so the renewal prompt shows.
@@ -3911,6 +3956,16 @@ async def _require_paid_plan(request: Request, response: Response, tool_label: s
     # Free-tier or view-only (cancelled/expired/payment-failed). Return 402 so
     # the frontend interceptor mounts the paywall/upgrade modal (§4.4/§4.6).
     _state = _compute_access_state(user, sub)
+    if _state == "pending_payment":
+        # Incomplete paid signup — never captured a card at Checkout.
+        raise HTTPException(
+            status_code=402,
+            detail={
+                "error": "signup_incomplete",
+                "message": "Add a card to start your free trial.",
+                "upgrade_url": "/pricing",
+            },
+        )
     if _state == "free":
         raise HTTPException(
             status_code=402,
@@ -4101,7 +4156,7 @@ async def _enforce_free_tool_limit(request: Request, response: Response, *, tool
         state = _compute_access_state(user, sub)
         if state in ("active", "trial"):
             return {"user": user, "is_free_use": False}
-        if state == "view_only":
+        if state in ("view_only", "pending_payment"):
             raise HTTPException(
                 status_code=402,
                 detail={
@@ -6190,6 +6245,59 @@ async def admin_run_winback(dry_run: bool = True, _admin_id: str = Depends(get_c
     return await _run_winback_sweep(dry_run=dry_run)
 
 
+@api.post("/admin/cleanup-incomplete-signups")
+async def admin_cleanup_incomplete_signups(dry_run: bool = True, _admin_id: str = Depends(get_current_admin_id)):
+    """CONV (card enforcement): admin-triggered reconcile of INCOMPLETE paid
+    signups — accounts that selected Solo/Family but never captured a card at
+    Stripe Checkout (no subscription doc, no stripe_subscription_id, no
+    subscription_status, never paid). These are already access-blocked as
+    'pending_payment'. This explicit, narrowly-filtered cleanup HARD-DELETES only
+    the ones with NO onboarding footprint (no household); any that accumulated
+    data are kept (still blocked) and only counted. dry_run=true (default) just
+    reports the counts without deleting anything."""
+    from datetime import datetime as _dt, timezone as _tz, timedelta as _td
+    cutoff = (_dt.now(_tz.utc) - _td(hours=2)).isoformat()
+    q = {
+        "plan": {"$in": ["solo", "family"]},
+        "has_paid_ever": {"$ne": True},
+        "subscription_status": {"$in": [None, ""]},
+        "stripe_subscription_id": {"$in": [None, ""]},
+        "created_at": {"$lt": cutoff},
+        "is_admin": {"$ne": True},
+    }
+    to_delete, kept_with_data, skipped_has_sub = [], 0, 0
+    async for u in db.users.find(q, {"_id": 0, "id": 1, "email": 1, "household_id": 1}):
+        uid = u.get("id")
+        if not uid:
+            continue
+        if await db.subscriptions.find_one({"user_id": uid}, {"_id": 1}):
+            skipped_has_sub += 1
+            continue
+        has_data = bool(u.get("household_id")) or bool(await db.accounts.find_one({"owner_user_id": uid}, {"_id": 1}))
+        if has_data:
+            kept_with_data += 1
+            continue
+        to_delete.append(uid)
+    deleted = 0
+    if not dry_run:
+        for uid in to_delete:
+            await db.users.delete_one({"id": uid})
+            try:
+                await db.marketing_consent_events.delete_many({"user_id": uid})
+                await db.payment_transactions.delete_many({"user_id": uid})
+            except Exception:
+                pass
+            deleted += 1
+        logger.info("admin cleanup-incomplete-signups: deleted=%s kept_with_data=%s", deleted, kept_with_data)
+    return {
+        "dry_run": dry_run,
+        "eligible_to_delete": len(to_delete),
+        "deleted": deleted,
+        "kept_with_data_blocked": kept_with_data,
+        "skipped_has_subscription_record": skipped_has_sub,
+    }
+
+
 # ---- Tool 4: Classification self-check (12-question quiz) ----
 class PublicClassificationBody(BaseModel):
     answers: List[int] = Field(min_length=12, max_length=12)  # each 0-4
@@ -7614,74 +7722,17 @@ async def trial_eligibility(user_id: str = Depends(get_current_user_id)):
 
 @api.post("/billing/start-trial")
 async def start_trial(body: StartTrialBody, user_id: str = Depends(get_current_user_id)):
-    """Start a 7-day free trial for the requested plan WITHOUT charging the
-    user. Eligibility: the user must never have started a trial before (no
-    `had_trial=True` subscription record). After the trial ends, the user
-    falls back to Free unless they upgrade via /billing/checkout."""
-    if body.plan not in PLAN_PRICES:
-        raise HTTPException(status_code=400, detail="Invalid plan")
-    if await _user_had_trial(user_id):
-        raise HTTPException(
-            status_code=400,
-            detail={"error": "trial_used", "message": "You've already used your free trial. Subscribe via Stripe Checkout to continue."},
-        )
-    now = datetime.now(timezone.utc)
-    trial_ends = now + timedelta(days=TRIAL_DAYS)
-    sub_doc = {
-        "id": new_id(),
-        "user_id": user_id,
-        "plan": body.plan,
-        "status": "trialing",
-        "had_trial": True,
-        "trial_ends_at": trial_ends.isoformat(),
-        "current_period_end": trial_ends.isoformat(),
-        "cancel_at_period_end": False,
-        "stripe_session_id": None,
-        "created_at": now.isoformat(),
-        "updated_at": now.isoformat(),
-    }
-    await db.subscriptions.insert_one(sub_doc)
-    await db.users.update_one({"id": user_id}, {"$set": {"plan": body.plan}})
-    try:
-        u = await _get_user(user_id)
-        plan_label = PLAN_PRICES[body.plan]["label"]
-        amount = PLAN_PRICES[body.plan]["amount"]
-        from wayly_email_branding import format_au_date
-        trial_ends_au = format_au_date(trial_ends)
-        await email_service.email_tool_result(
-            to=u["email"], tool_name=f"Your {TRIAL_DAYS}-day {plan_label} trial has started",
-            headline=f"Welcome to your free {plan_label} trial",
-            body_html=(
-                f"<p>Hi {u.get('name') or ''},</p>"
-                f"<p>Your <strong>{TRIAL_DAYS}-day free trial</strong> of {plan_label} is now active. "
-                f"You have full access to every feature in the {body.plan.capitalize()} plan until "
-                f"<strong>{trial_ends_au}</strong>.</p>"
-                "<p><strong>What's included:</strong></p>"
-                "<ul>"
-                "<li>Unlimited Statement Decoder uses (PDF, Word, photos, paste)</li>"
-                "<li>All 9 AI tools, budget calculator, price checker, invoice checker, reassessment letter, family coordinator chat and more</li>"
-                "<li>Caregiver dashboard with stream-by-stream budget burn and lifetime cap tracker</li>"
-                + ("<li>Up to 5 family members + weekly Sunday digest + concierge support</li>" if body.plan == "family" else "")
-                + "</ul>"
-                f"<p>No payment required during the trial. After {trial_ends_au}, your account "
-                f"reverts to the Free plan unless you choose to subscribe at "
-                f"<strong>${amount:.2f}/month</strong> from <em>Settings → Plan & Billing</em>.</p>"
-                "<p><strong>Get started:</strong> upload your latest Support at Home statement at "
-                "<a href='https://wayly.com.au/app/statements/upload'>app/statements/upload</a> "
-                "and we will decode it for you.</p>"
-                "<p>Questions? Just reply to this email.</p>"
-                "<p>, The Wayly team</p>"
-            ),
-        )
-    except Exception as e:
-        logger.warning("Trial-start email failed: %s", e)
-    return {
-        "ok": True,
-        "plan": body.plan,
-        "trial_days": TRIAL_DAYS,
-        "trial_ends_at": trial_ends.isoformat(),
-        "subscription_status": "trialing",
-    }
+    """CONV (card enforcement): the no-card trial is RETIRED. Every 7-day trial
+    now captures a card via Stripe Checkout (/api/payments/checkout), so this
+    endpoint no longer provisions a trial — callers must use Checkout."""
+    raise HTTPException(
+        status_code=400,
+        detail={
+            "error": "card_required",
+            "message": "Add a card to start your free trial.",
+            "redirect": "/payments/checkout",
+        },
+    )
 
 
 @api.post("/billing/checkout")
@@ -9223,6 +9274,21 @@ async def _enforce_read_only_for_unpaid(request, call_next):
             },
         )
 
+    # Incomplete paid signup (never captured a card at Checkout). Block writes
+    # with a DISTINCT code so the client's 402 interceptor does NOT mount the
+    # reactivate/trial-expired paywall during the signup → card flow.
+    if state == "pending_payment":
+        return JSONResponse(
+            status_code=402,
+            content={
+                "detail": {
+                    "error": "signup_incomplete",
+                    "message": "Add a card to start your free trial.",
+                    "upgrade_url": "/pricing",
+                }
+            },
+        )
+
     # View-only account (cancelled / ended PAID subscription, or unresolved
     # payment failure) → block writes. Reads still pass.
     return JSONResponse(
@@ -9618,6 +9684,35 @@ async def _log_resolved_domain_config():
 async def _start_trial_scheduler():
     from lib.jobs import run_async as _run_async
     _run_async(_trial_scheduler_loop(), name="trial_scheduler_loop", max_attempts=1)
+
+
+@app.on_event("startup")
+async def _backfill_free_stripe_customers_task():
+    """CONV: record existing no-card FREE accounts in Stripe as bare customers
+    (bounded, best-effort, off the boot path). New free signups get a customer
+    inline at /auth/signup; this backfills older ones a batch at a time across
+    boots. Additive only — never deletes or charges anything."""
+    async def _run():
+        await asyncio.sleep(90)
+        try:
+            from routes.payments import ensure_stripe_customer_for_user as _ensure
+            q = {"plan": "free", "is_admin": {"$ne": True},
+                 "$or": [{"stripe_customer_id": {"$exists": False}},
+                         {"stripe_customer_id": None},
+                         {"stripe_customer_id": ""}]}
+            n = 0
+            async for u in db.users.find(q, {"_id": 0}).limit(300):
+                await _ensure(u)
+                n += 1
+                await asyncio.sleep(0.25)
+            if n:
+                logger.info("free stripe-customer backfill: processed %s accounts", n)
+        except Exception as e:
+            logger.warning("free stripe-customer backfill failed: %s", e)
+    try:
+        asyncio.create_task(_run())
+    except Exception as e:
+        logger.warning("free stripe-customer backfill schedule failed: %s", e)
 
 
 @app.on_event("startup")

@@ -60,7 +60,7 @@ const PLANS = [
 let signupStartedFired = false;
 
 export default function Signup() {
-    const { signup } = useAuth();
+    const { signup, abandonSignup } = useAuth();
     const nav = useNavigate();
     const [params] = useSearchParams();
     const isRetiredFreePlan = params.get("plan") === "free";
@@ -119,29 +119,12 @@ export default function Signup() {
             // GA4 sign_up, fires only here, after the account is CONFIRMED
             // created by /auth/signup (never on click/submit). Deduped by user id.
             try { ga4Track.signUp(u?.id, { signup_method: "email", plan_type: chosenPlan }); } catch (_) { /* analytics best-effort */ }
-            // PERSONA-1 §C: set the viewer persona at signup so the account is
-            // persona-correct from day zero. The care-recipient's name is now
-            // captured in onboarding, so we only seed is_self here. Best-effort:
-            // any failure shouldn't block the trial.
-            try {
-                const isParticipant = form.role === "participant";
-                await api.put("/persona", {
-                    viewer_persona: form.role,
-                    is_authorised_representative: false,
-                    care_recipient: {
-                        is_self: isParticipant,
-                        first_name: isParticipant ? (firstName || null) : null,
-                        last_name: null,
-                        pronouns: "unknown",
-                        relationship_to_account: null,
-                    },
-                });
-            } catch (_) { /* non-fatal, user completes this in onboarding */ }
 
             // Paid plans → route through Stripe Checkout so the card is captured
             // up front (7-day trial, charged on day 8). Gated behind the optional
-            // 6-digit email verification step. CONV-1 D1: a free account skips the
-            // card entirely and goes straight into the app.
+            // 6-digit email verification step. The viewer persona is set later in
+            // onboarding (after Checkout completes) — we don't write it here
+            // because the account is pending_payment until the card is captured.
             if (chosenPlan === "solo" || chosenPlan === "family") {
                 setVerifyStage(true);
             } else {
@@ -187,6 +170,40 @@ export default function Signup() {
         }
     };
 
+    // CONV (card enforcement): if the user backs out of the card step (logo /
+    // browser back / tab close) we delete the half-made account so no usable
+    // trial exists without a card. abandonSignup is scoped server-side to
+    // incomplete (pending_payment) accounts only.
+    const handleAbandon = async () => {
+        await abandonSignup();
+        try {
+            localStorage.removeItem("kindred_token");
+            localStorage.removeItem("kindred_refresh_token");
+        } catch (_) { /* no-op */ }
+        nav("/");
+    };
+
+    useEffect(() => {
+        if (!verifyStage) return;
+        const onPop = () => { abandonSignup(); };
+        const onBeforeUnload = () => {
+            try {
+                const token = localStorage.getItem("kindred_token");
+                fetch(`${process.env.REACT_APP_BACKEND_URL}/api/auth/abandon-signup`, {
+                    method: "DELETE",
+                    keepalive: true,
+                    headers: token ? { Authorization: `Bearer ${token}` } : {},
+                });
+            } catch (_) { /* best-effort */ }
+        };
+        window.addEventListener("popstate", onPop);
+        window.addEventListener("beforeunload", onBeforeUnload);
+        return () => {
+            window.removeEventListener("popstate", onPop);
+            window.removeEventListener("beforeunload", onBeforeUnload);
+        };
+    }, [verifyStage, abandonSignup]);
+
     const fireSignupStarted = () => {
         if (signupStartedFired) return;
         signupStartedFired = true;
@@ -209,10 +226,10 @@ export default function Signup() {
             <div className="min-h-screen bg-kindred auth-shell px-6 py-10">
                 <SeoHead {...SEO.signup} noindex />
                 <div className="mx-auto max-w-md">
-                    <Link to="/" className="flex items-center gap-2 mb-8">
+                    <button type="button" onClick={handleAbandon} data-testid="signup-verify-logo-back" className="flex items-center gap-2 mb-8 bg-transparent border-0 p-0 cursor-pointer">
                         <WaylyLogo size={32} className="rounded-md" />
                         <span className="font-heading text-lg text-primary-k">Wayly</span>
-                    </Link>
+                    </button>
                     <div className="bg-surface border border-kindred rounded-2xl p-6 lg:p-7 auth-card" data-testid="signup-verify-stage">
                         <div className="h-12 w-12 rounded-2xl bg-primary-k/10 flex items-center justify-center mb-4">
                             <MailCheck className="h-6 w-6 text-primary-k" />
