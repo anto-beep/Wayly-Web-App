@@ -42,7 +42,7 @@ const CONTEXT = [
         match: (p) => p.startsWith("/support-at-home-levels"),
         icon: Layers, eyebrow: "Support At Home",
         title: "Understand Your Level",
-        body: "You're reading about Support at Home levels. Wayly turns your level, budget and statements into plain English, so you can see what's covered and what you should be paying.",
+        body: "You're reading about Support at Home levels. Wayly turns your level, budget and Support at Home statements into plain English, so you can see what's covered and what you should be paying.",
     },
     {
         match: (p) => p.startsWith("/home-care-packages") || p.startsWith("/hcp"),
@@ -60,56 +60,56 @@ const CONTEXT = [
         match: (p) => p.startsWith("/ai-tools/invoice-checker"),
         icon: ReceiptText, eyebrow: "Invoice Checker",
         title: "Catch Every Overcharge",
-        body: "Wayly reads your invoice and flags double charges, wrong rates and fees that shouldn't be there, before the money leaves your account.",
+        body: "Wayly reads your Support at Home invoice and flags double charges, wrong rates and fees that shouldn't be there, before the money leaves your account.",
     },
     {
         match: (p) => p.startsWith("/ai-tools/provider-price-checker"),
         icon: Scale, eyebrow: "Price Checker",
         title: "Pay A Fair Price",
-        body: "Compare your provider's prices against the market, so you can spot when a rate is higher than it should be.",
+        body: "Compare your Support at Home provider's prices against the market, so you can spot when a rate is higher than it should be.",
     },
     {
         match: (p) => p.startsWith("/ai-tools/budget-calculator") || p.startsWith("/ai-tools/contribution-estimator"),
         icon: Calculator, eyebrow: "Budget Tools",
         title: "See Your Whole Budget",
-        body: "Wayly maps your funding, your spending and what's left, so there are no end-of-quarter surprises.",
+        body: "Wayly maps your Support at Home funding, your spending and what's left, so there are no end-of-quarter surprises.",
     },
     {
         match: (p) => p.startsWith("/ai-tools/care-plan-reviewer") || p.startsWith("/ai-tools/support-plan-reviewer"),
         icon: ClipboardList, eyebrow: "Care Plan Reviewer",
         title: "Review Your Care Plan",
-        body: "Wayly reviews your care plan and highlights gaps, so you receive every bit of support you're entitled to.",
+        body: "Wayly reviews your Support at Home care plan and highlights gaps, so you receive every bit of support you're entitled to.",
     },
     {
         match: (p) => p.startsWith("/ai-tools/letters-and-follow-ups") || p.startsWith("/ai-tools/reassessment-letter"),
         icon: Mail, eyebrow: "Letters & Follow-Ups",
         title: "Send The Right Letter",
-        body: "From reassessments to complaints, Wayly drafts clear, confident letters you can send straight away.",
+        body: "From Support at Home reassessments to complaints, Wayly drafts clear, confident letters you can send straight away.",
     },
     {
         match: (p) => p.startsWith("/ai-tools"),
         icon: Sparkles, eyebrow: "The Wayly Toolkit",
         title: "Your Whole Toolkit",
-        body: "Decode statements, check invoices, compare prices and draft letters, all in one place and all in plain English.",
+        body: "Decode your Support at Home statements, check invoices, compare prices and draft letters, all in one place and all in plain English.",
     },
     {
         match: (p) => p.startsWith("/pricing"),
         icon: ShieldCheck, eyebrow: "Simple Pricing",
         title: "Start Free, Then Decide",
-        body: "Every Wayly plan begins with a 7-day free trial. There's no charge today and you can cancel at any time.",
+        body: "Every Wayly plan begins with a 7-day free trial, with full access to decode your Support at Home statements and invoices. No charge today and you can cancel at any time.",
     },
     {
         match: (p) => /^\/(resources|articles|guides|faq|glossary|templates|services|features|about|trust|for-gps|chsp)/i.test(p),
         icon: BookOpen, eyebrow: "Learn With Wayly",
         title: "Put It Into Action",
-        body: "Guides are a great start. Wayly does the hard part for you, decoding statements, checking prices and drafting letters.",
+        body: "Guides are a great start. Wayly does the hard part for you, decoding your Support at Home statements, checking prices and drafting letters.",
     },
 ];
 
 const DEFAULT_CONTEXT = {
     icon: Sparkles, eyebrow: "Meet Wayly",
     title: "Aged Care, Made Clear",
-    body: "Wayly reads your statements, checks your prices and drafts your letters, all in plain English, so you always know where you stand.",
+    body: "Wayly reads your Support at Home statements, checks your prices and drafts your letters, all in plain English, so you always know where you stand.",
 };
 
 // --- Rotating premium re-prompts (each a different offering) -----------------
@@ -122,32 +122,32 @@ const ROTATION = [
     {
         icon: ReceiptText, eyebrow: "Invoice Checker",
         title: "Catch Every Overcharge",
-        body: "Upload an invoice and Wayly flags double charges, wrong rates and fees that shouldn't be there.",
+        body: "Upload a Support at Home invoice and Wayly flags double charges, wrong rates and fees that shouldn't be there.",
     },
     {
         icon: Scale, eyebrow: "Price Checker",
         title: "Pay A Fair Price",
-        body: "Compare your provider's prices against the market, so you can spot when something is too high.",
+        body: "Compare your Support at Home provider's prices against the market, so you can spot when something is too high.",
     },
     {
         icon: Calculator, eyebrow: "Budget Calculator",
         title: "See Your Whole Budget",
-        body: "Wayly maps your funding, spending and what's left over, so there are no end-of-quarter surprises.",
+        body: "Wayly maps your Support at Home funding, spending and what's left over, so there are no end-of-quarter surprises.",
     },
     {
         icon: ClipboardList, eyebrow: "Care Plan Reviewer",
         title: "Review Your Care Plan",
-        body: "Wayly reviews your care plan and highlights the gaps, so you get the support you're entitled to.",
+        body: "Wayly reviews your Support at Home care plan and highlights the gaps, so you get the support you're entitled to.",
     },
     {
         icon: Mail, eyebrow: "Letters & Follow-Ups",
         title: "Send The Right Letter",
-        body: "From reassessments to complaints, Wayly drafts clear, confident letters you can send straight away.",
+        body: "From Support at Home reassessments to complaints, Wayly drafts clear, confident letters you can send straight away.",
     },
     {
         icon: Users, eyebrow: "Family Coordination",
         title: "Keep Family In The Loop",
-        body: "Share updates, statements and tasks, so everyone caring for your loved one stays on the same page.",
+        body: "Share updates, Support at Home statements and tasks, so everyone caring for your loved one stays on the same page.",
     },
 ];
 
