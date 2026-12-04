@@ -1,0 +1,32 @@
+{
+  "summary": "Verified the sanitizeAI regex fix (/app/frontend/src/lib/sanitizeAI.js) — space is no longer inside the dash character class, so normal word spaces and number commas are preserved while en/em dashes and spaced hyphens still collapse to ', '. All 10 deterministic function-level cases pass, and the live SmartAISummary on cathy@example.com's dashboard now renders as natural prose (comma-after-word ratio ~0.03) with intact dollar thousands separators ($4,564.59 / $6,868.83 / $2,304.24). The three alerts (smart-ai-summary-alert-dashboard-0..2) also read as normal English. Bug is fixed.",
+  "platforms_tested": ["web"],
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "web": {
+      "ui_bugs": [],
+      "integration_issues": [],
+      "design_issues": []
+    }
+  },
+  "parity_issues": [],
+  "test_report_links": [
+    "/tmp/test_sanitize_ai.mjs (Node deterministic tests — 10/10 pass)"
+  ],
+  "action_items": [
+    "None — the sanitizeAI regex fix is verified end-to-end on web. The mobile twin lives at mobile/src/utils/format.ts (per the file's comment) and was NOT in scope for this run; if the same buggy class existed there, flag that to the mobile agent for follow-up."
+  ],
+  "critical_code_review_comments": [
+    "sanitizeAI.js now correctly targets only en/em dashes and SPACED hyphens; the previous bug ([, –] with a literal space inside the class) is gone.",
+    "The spaced-hyphen rule /\\s+-\\s+/g intentionally does not touch words like 'well-done' (compound hyphens) — correct behaviour.",
+    "Reminder: file comment says the mobile twin at mobile/src/utils/format.ts should mirror this helper — confirm that copy was updated identically so web/mobile stay in parity."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "n/a (skipped per request)", "frontend": "100%"},
+  "test_credentials": "cathy@example.com / testpass123 (Family, Dorothy household) — used for the live dashboard check.",
+  "seed_data_creation": "None.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Fix verified via two layers: (1) /tmp/test_sanitize_ai.mjs runs sanitizeAI against the 5 cases from the request plus 5 extras — all pass (normal prose unchanged, $1,234.56 preserved, en/em/spaced-hyphen -> ', '). (2) Logged in as cathy@example.com, navigated to /app, waited for data-testid smart-ai-summary-body-dashboard, parsed the rendered text and confirmed comma-word ratio 0.03 (vs ~1.0 under the bug) and no '$N, NNN' pattern. Three alert items (smart-ai-summary-alert-dashboard-0/1/2) also render cleanly. No further action needed on web.",
+  "rca of the issue": "Root cause (already fixed before this verification run): sanitizeAI's first replace used a character class [, –] that included the space character — so every inter-word space in LLM output was treated like a dash and rewritten as ', ', turning 'Your budget is on track' into 'Your, budget, is, on, track' and splitting number commas like '$1,234' into '$1, 234'. The committed fix rewrites the rules to: (a) /\\s*[–—]\\s*/g -> ', ' (en/em dash, optionally spaced); (b) /\\s+-\\s+/g -> ', ' (spaced ASCII hyphen only); then collapses double commas and a stray space-before-comma. Normal spaces and compact number commas are now untouched. Verified both unit-level and in the live SmartAISummary render."
+}

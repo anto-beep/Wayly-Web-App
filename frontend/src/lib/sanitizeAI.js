@@ -6,9 +6,10 @@
 export function sanitizeAI(text) {
     if (!text) return "";
     return String(text)
-        .replace(/\s*[, –]\s*/g, ", ")
-        .replace(/\s+-\s+/g, ", ")
-        .replace(/,\s*,/g, ",");
+        .replace(/\s*[–—]\s*/g, ", ")   // en/em dash (optionally spaced) -> ", "
+        .replace(/\s+-\s+/g, ", ")       // spaced hyphen (reads like a dash) -> ", "
+        .replace(/\s*,\s*,\s*/g, ", ")   // collapse accidental double commas
+        .replace(/\s+,/g, ",");          // tidy a stray space before a comma
 }
 
 export default sanitizeAI;
