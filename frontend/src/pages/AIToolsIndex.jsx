@@ -66,43 +66,43 @@ export default function AIToolsIndex() {
                         }
                         const badgeActive = hydrated && isBadgeActive(t);
                         const TILE = [
-                            "bg-[#0E4D52]",
-                            "bg-[#A5512B]",
-                            "bg-[#425F47]",
+                            { bg: "bg-[#E6EFEF]", border: "border-[#0E4D52]/15", accentText: "text-[#0E4D52]", iconBg: "bg-[#0E4D52]/10", chip: "bg-[#0E4D52]/10 text-[#0E4D52]", badge: "bg-[#0E4D52] text-white" },
+                            { bg: "bg-[#F6E9E1]", border: "border-[#A5512B]/20", accentText: "text-[#A5512B]", iconBg: "bg-[#A5512B]/10", chip: "bg-[#A5512B]/10 text-[#A5512B]", badge: "bg-[#A5512B] text-white" },
+                            { bg: "bg-[#E8EEE9]", border: "border-[#425F47]/20", accentText: "text-[#425F47]", iconBg: "bg-[#425F47]/10", chip: "bg-[#425F47]/10 text-[#425F47]", badge: "bg-[#425F47] text-white" },
                         ][idx % 3];
                         return (
                             <div
                                 key={t.slug}
-                                className={`rounded-xl border border-white/15 ${TILE} force-white p-6 transition-colors relative`}
+                                className={`rounded-xl border ${TILE.border} ${TILE.bg} p-6 transition-colors relative`}
                                 data-testid={`ai-tool-card-${t.slug}`}
                             >
                                 {badgeActive && (
                                     <span
-                                        className="absolute -top-2 left-4 text-[10px] font-semibold uppercase tracking-wider rounded-full px-2.5 py-1 bg-white text-[#0E4D52]"
+                                        className={`absolute -top-2 left-4 text-[10px] font-semibold uppercase tracking-wider rounded-full px-2.5 py-1 ${TILE.badge}`}
                                         data-testid={`ai-tool-badge-${t.slug}`}
                                     >
                                         New
                                     </span>
                                 )}
                                 <div className="flex items-start justify-between gap-3">
-                                    <div className="h-10 w-10 rounded-full bg-white/15 flex items-center justify-center">
-                                        <Icon className="h-5 w-5 text-white" />
+                                    <div className={`h-10 w-10 rounded-full ${TILE.iconBg} flex items-center justify-center`}>
+                                        <Icon className={`h-5 w-5 ${TILE.accentText}`} />
                                     </div>
                                     {showChip && (
                                         <div className="text-right">
                                             <span
-                                                className="text-[10px] font-semibold uppercase tracking-wider rounded-full px-2.5 py-1 bg-white/20 text-white"
+                                                className={`text-[10px] font-semibold uppercase tracking-wider rounded-full px-2.5 py-1 ${TILE.chip}`}
                                                 data-testid={`ai-tool-plan-${t.slug}`}
                                             >
                                                 {chipLabel}
                                             </span>
-                                            {showSub && <div className="text-[10px] text-white/70 mt-1">{t.planSub}</div>}
+                                            {showSub && <div className="text-[10px] text-primary-k/50 mt-1">{t.planSub}</div>}
                                         </div>
                                     )}
                                 </div>
-                                <h2 className="font-heading text-xl text-white mt-4">{t.name}</h2>
-                                <p className="mt-2 text-sm text-white/85 leading-relaxed">{t.body}</p>
-                                <Link to={t.route} className="mt-4 inline-flex items-center gap-1 text-sm text-white font-semibold" data-testid={`ai-tool-link-${t.slug}`}>
+                                <h2 className="font-heading text-xl text-primary-k mt-4">{t.name}</h2>
+                                <p className="mt-2 text-sm text-muted-k leading-relaxed">{t.body}</p>
+                                <Link to={t.route} className={`mt-4 inline-flex items-center gap-1 text-sm ${TILE.accentText} font-semibold`} data-testid={`ai-tool-link-${t.slug}`}>
                                     {hasFullAccess || !isFreeTool ? "Open Tool" : "Try free"} <ArrowRight className="h-3.5 w-3.5" />
                                 </Link>
                             </div>
