@@ -1001,7 +1001,7 @@ export default function ClassificationCheck() {
             <MarketingHeader />
             <ToolHero toolKey="classification-self-check" wide />
                         <HcpBridgeLine className="mt-4" />
-            <ToolGate toolName="Classification Self-Check"><ScreenshotStatement /></ToolGate>
+            <ToolGate toolKey="classification-self-check"><ScreenshotStatement /></ToolGate>
             <ClassificationSampleResult />
             <ToolWalkthroughVideo slug="classification-self-check" />
             <section className="max-w-5xl mx-auto px-4 sm:px-8"><ToolExplainer toolKey="classification-self-check" /></section>
@@ -1212,7 +1212,7 @@ export default function ClassificationCheck() {
                         This isn&apos;t a one-time answer. Run this again after a fall, a hospital stay, a new diagnosis, or a carer change.
                     </div>
                     <div className="flex flex-wrap justify-end items-center gap-3 pt-4">
-                        <ReportIssueButton variant="inline" toolName="Classification Self-Check" toolOutput={result} />
+                        <ReportIssueButton variant="inline" toolName="Classification Self-Check" toolLabel="Classification Level Checker" toolOutput={result} />
                     </div>
                     <p className="text-xs text-muted-k text-center pt-2">
                         Payload version <code>{result.schema_version}</code>. Budgets sourced from <code>{result.classification.budget_source_version}</code>.

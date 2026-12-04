@@ -124,7 +124,7 @@ export default function LettersFollowUps() {
             setSafety(safeRes.data?.elder_abuse || null);
             setTerms(safeRes.data?.terms_footer || "");
         }).catch((err) => {
-            setError(extractErrorMessage(err, "Could not load Letters & Follow-ups."));
+            setError(extractErrorMessage(err, "Could not load Aged Care Letters & Follow-ups."));
         }).finally(() => setLoading(false));
     }, [access]);
 
@@ -231,7 +231,7 @@ export default function LettersFollowUps() {
         <div className="min-h-screen bg-kindred">
             <MarketingHeader />
             <ToolHero toolKey="letters-and-follow-ups" wide />
-            <ToolGate toolName="Letters & Follow-Ups"><ScreenshotStatement /></ToolGate>
+            <ToolGate toolKey="letters-and-follow-ups"><ScreenshotStatement /></ToolGate>
             <LettersSampleResult />
             <section className="max-w-5xl mx-auto px-4 sm:px-8">
                 <ToolExplainer toolKey="letters-and-follow-ups" />
@@ -249,14 +249,14 @@ export default function LettersFollowUps() {
                 canonical="/ai-tools/letters-and-follow-ups"
                 jsonLd={[
                     softwareApplicationLd({
-                        name: "Letters & Follow-ups",
+                        name: "Aged Care Letters & Follow-ups",
                         description: "Draft letters and track follow-ups across My Aged Care, providers, ACQSC, and the Ombudsman.",
                         url: "https://wayly.com.au/ai-tools/letters-and-follow-ups",
                     }),
                     breadcrumbLd([
                         { name: "Home", url: "/" },
                         { name: "Tools", url: "/ai-tools" },
-                        { name: "Letters & Follow-ups", url: "/ai-tools/letters-and-follow-ups" },
+                        { name: "Aged Care Letters & Follow-ups", url: "/ai-tools/letters-and-follow-ups" },
                     ]),
                 ]}
             />

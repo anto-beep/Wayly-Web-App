@@ -114,11 +114,11 @@ export default function ProviderPriceExplainer() {
         breadcrumbLd([
             { name: "Wayly", url: "/" },
             { name: "Tools", url: "/ai-tools" },
-            { name: "Provider Price Checker", url: "/ai-tools/provider-price-checker" },
+            { name: "Aged Care Provider Price Checker", url: "/ai-tools/provider-price-checker" },
             { name: "How the fairness check works", url: path },
         ]),
         howToLd({
-            name: "How Wayly's Provider Price Checker works",
+            name: "How Wayly's Aged Care Provider Price Checker works",
             description: "How Wayly compares your aged-care provider's rate against the Department of Health indicative price ranges for Support at Home.",
             steps: STEPS.map((s) => ({ name: s.name, text: s.text })),
         }),
@@ -129,7 +129,7 @@ export default function ProviderPriceExplainer() {
         <div className="min-h-screen bg-kindred">
             <SeoHead
                 title="How the aged-care price fairness check works"
-                description="How Wayly's Provider Price Checker compares your Support at Home provider's rate against the Department of Health indicative ranges, in plain English."
+                description="How Wayly's Aged Care Provider Price Checker compares your Support at Home provider's rate against the Department of Health indicative ranges, in plain English."
                 path={path}
                 type="article"
                 jsonLd={jsonLd}
@@ -138,7 +138,7 @@ export default function ProviderPriceExplainer() {
 
             {/* Hero */}
             <section className="mx-auto max-w-4xl px-6 pt-12 pb-8" data-testid="ppc-explainer">
-                <span className="overline">Provider Price Checker</span>
+                <span className="overline">Aged Care Provider Price Checker</span>
                 <h1 className="font-heading text-4xl sm:text-5xl text-primary-k tracking-tight mt-4 leading-tight" data-testid="ppc-explainer-title">
                     How we check if your aged-care price is fair
                 </h1>
@@ -271,7 +271,7 @@ export default function ProviderPriceExplainer() {
                         data-testid="ppc-explainer-cta"
                         className="mt-6 inline-flex items-center gap-2 rounded-pill bg-gold px-6 py-3 font-semibold text-white hover:bg-[#8f4523] transition-colors"
                     >
-                        Open the Provider Price Checker
+                        Open the Aged Care Provider Price Checker
                         <ArrowRight className="h-4 w-4" />
                     </Link>
                 </div>

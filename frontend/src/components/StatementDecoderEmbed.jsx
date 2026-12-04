@@ -120,10 +120,10 @@ export default function StatementDecoderEmbed({ compact = false }) {
         } catch (err) {
             const detail = err?.response?.data?.detail;
             if (detail && typeof detail === "object" && detail.error === "daily_limit") {
-                setError("You've used your free decode. Sign up for a 7-day free trial to keep decoding, or come back in 120 days.");
+                setError("You've used your free statement. Sign up for a 7-day free trial to keep going, or come back in 120 days.");
                 try { track.freeDecodeUsed({ surface: compact ? "embed" : "tool" }); } catch (_) { /* analytics is best-effort */ }
             } else {
-                setError(typeof detail === "string" ? detail : detail?.message || err?.message || "Could not decode the statement.");
+                setError(typeof detail === "string" ? detail : detail?.message || err?.message || "Could not read the statement.");
             }
             // Accepted decoding request that failed to produce usable results.
             if (_started) {
@@ -141,9 +141,9 @@ export default function StatementDecoderEmbed({ compact = false }) {
             <div className="flex items-baseline justify-between flex-wrap gap-2">
                 <div className="flex items-center gap-2">
                     <Sparkles className="h-4 w-4 text-gold" />
-                    <span className="overline">Try it now, Statement Decoder</span>
+                    <span className="overline">Try it now, Support at Home Statement Explainer</span>
                 </div>
-                <span className="text-xs text-muted-k">1 free decode every 120 days · <span className="font-bold text-[#0E4D52]">Unlimited</span> on a Wayly plan</span>
+                <span className="text-xs text-muted-k">1 free statement every 120 days · <span className="font-bold text-[#0E4D52]">Unlimited</span> on a Wayly plan</span>
             </div>
 
             {/* Mode toggle */}
@@ -242,7 +242,7 @@ export default function StatementDecoderEmbed({ compact = false }) {
                     className="bg-primary-k text-white rounded-full px-5 py-2 text-sm hover:bg-[#091D33] transition-colors disabled:opacity-60 inline-flex items-center gap-2"
                 >
                     {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
-                    {loading ? "Decoding…" : "Decode this statement"}
+                    {loading ? "Reading…" : "Explain my statement"}
                 </button>
             </div>
 

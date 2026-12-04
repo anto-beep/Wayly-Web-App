@@ -63,10 +63,10 @@ export const GUIDES = [
         faqs: [
             { q: "Can I pay privately for an assessment to speed things up?", a: "No. There is no private fast track for the Support at Home assessment. The aged care system uses one assessment process per participant." },
             { q: "Should I attend the assessment?", a: "Yes if possible. Family carers can give context the participant may not mention. The participant must be present and give consent." },
-            { q: "What if the assessment outcome seems wrong?", a: "Ask for a reassessment. Letters & Follow-ups can draft this for you in plain English." },
+            { q: "What if the assessment outcome seems wrong?", a: "Ask for a reassessment. Aged Care Letters & Follow-ups can draft this for you in plain English." },
         ],
         related: [
-            { href: "/ai-tools/letters-and-follow-ups", label: "Letters & Follow-ups tool", sub: "Draft a request in plain English" },
+            { href: "/ai-tools/letters-and-follow-ups", label: "Aged Care Letters & Follow-ups tool", sub: "Draft a request in plain English" },
             { href: "/ai-tools/classification-self-check", label: "Classification self check", sub: "See which Support at Home level may suit" },
             { href: "/guides/parent-refuses-help", label: "Parent refuses help", sub: "How to broach the conversation" },
         ],
@@ -102,7 +102,7 @@ export const GUIDES = [
             {
                 heading: "Start with a low stakes service",
                 paragraphs: [
-                    "A weekly cleaner is often the easiest first step. It is practical, visible, and reversible. Once the rhythm is established it is easier to add personal care or a social outing. Use the Wayly [Provider Price Checker](/ai-tools/provider-price-checker) to confirm the rate before booking, and the [Budget Calculator](/ai-tools/budget-calculator) to project how many hours your parent can sustain.",
+                    "A weekly cleaner is often the easiest first step. It is practical, visible, and reversible. Once the rhythm is established it is easier to add personal care or a social outing. Use the Wayly [Aged Care Provider Price Checker](/ai-tools/provider-price-checker) to confirm the rate before booking, and the [Support at Home Budget Calculator](/ai-tools/budget-calculator) to project how many hours your parent can sustain.",
                 ],
             },
             {
@@ -166,18 +166,18 @@ export const GUIDES = [
             {
                 heading: "Five things to check each month",
                 bullets: [
-                    "Subtotals per stream match the line item sums (Rule 16 in Statement Decoder)",
+                    "Subtotals per stream match the line item sums (Rule 16 in Support at Home Statement Explainer)",
                     "Rate per hour is consistent with the care plan agreed rate",
                     "No duplicate same date entries for the same worker and code",
                     "Cancellations are noted with a clear reason",
                     "Provider notes section is read in full at the bottom of the statement",
                 ],
-                note: "Save each monthly statement and run it through the [Statement Decoder](/ai-tools/statement-decoder). It catches the rate creep and duplicate patterns most humans miss.",
+                note: "Save each monthly statement and run it through the [Support at Home Statement Explainer](/ai-tools/statement-explainer). It catches the rate creep and duplicate patterns most humans miss.",
             },
             {
                 heading: "Build a simple monthly habit",
                 paragraphs: [
-                    "Pick a fixed day each month, the day the statement lands works well, and give it ten minutes. Save the PDF, run it through the Statement Decoder, and note anything odd in one running place. A note kept across months makes rate creep and quiet pattern changes obvious in a way a single statement never can.",
+                    "Pick a fixed day each month, the day the statement lands works well, and give it ten minutes. Save the PDF, run it through the Support at Home Statement Explainer, and note anything odd in one running place. A note kept across months makes rate creep and quiet pattern changes obvious in a way a single statement never can.",
                 ],
             },
             {
@@ -196,8 +196,8 @@ export const GUIDES = [
             { q: "What is the difference between gross and participant share?", a: "Gross is the full hourly rate times hours. Participant share is the gross times your contribution rate. The rest comes from your quarterly budget." },
         ],
         related: [
-            { href: "/ai-tools/statement-decoder", label: "Statement Decoder", sub: "Paste a statement and get a plain English summary" },
-            { href: "/ai-tools/provider-price-checker", label: "Provider Price Checker", sub: "Catch above-network rates" },
+            { href: "/ai-tools/statement-explainer", label: "Support at Home Statement Explainer", sub: "Paste a statement and get a plain English summary" },
+            { href: "/ai-tools/provider-price-checker", label: "Aged Care Provider Price Checker", sub: "Catch above-network rates" },
             { href: "/guides/switching-providers", label: "Switching providers", sub: "If your statements raise red flags" },
         ],
     },
@@ -218,7 +218,7 @@ export const GUIDES = [
             {
                 heading: "Step 1: shortlist new providers",
                 paragraphs: [
-                    "Ask your GP, friends in similar situations, and your community for recommendations. Compare the published hourly rates against the network median using the [Provider Price Checker](/ai-tools/provider-price-checker). Shortlist three. Call each and ask the same set of questions.",
+                    "Ask your GP, friends in similar situations, and your community for recommendations. Compare the published hourly rates against the network median using the [Aged Care Provider Price Checker](/ai-tools/provider-price-checker). Shortlist three. Call each and ask the same set of questions.",
                 ],
             },
             {
@@ -265,7 +265,7 @@ export const GUIDES = [
             { q: "Can I switch back?", a: "Yes. There is no limit on how many times you switch." },
         ],
         related: [
-            { href: "/ai-tools/provider-price-checker", label: "Provider Price Checker", sub: "Compare rates before you switch" },
+            { href: "/ai-tools/provider-price-checker", label: "Aged Care Provider Price Checker", sub: "Compare rates before you switch" },
             { href: "/guides/understanding-statement-line-items", label: "Reading your statement", sub: "Spot the patterns that justify a switch" },
             { href: "/services/personal-care", label: "Personal care", sub: "Free from 1 October 2026" },
         ],

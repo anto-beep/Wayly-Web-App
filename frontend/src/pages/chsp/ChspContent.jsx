@@ -87,7 +87,7 @@ function FaqSchema({ items }) {
 function CHSPBanner() {
     return (
         <div className="rounded-md border border-[#E7E0D5] bg-[#F4EFE7] px-4 py-3 text-sm text-[#524B42] mb-6" data-testid="chsp-banner">
-            Wayly&apos;s interactive tools (Statement Decoder, Budget Calculator, Contribution Estimator)
+            Wayly&apos;s interactive tools (Support at Home Statement Explainer, Support at Home Budget Calculator, Support at Home Contribution Estimator)
             are built for the Support at Home program. CHSP works differently, so the figures on this
             page are general guidance drawn from Australian Government sources. Always confirm fees
             and eligibility with your provider and at{" "}
@@ -180,8 +180,8 @@ function CtaBlock() {
     return (
         <div className="grid sm:grid-cols-3 gap-3 my-8" data-testid="chsp-cta-block">
             <Link to="/ai-tools/aged-care-qa" className="rounded-md bg-[#0E4D52] text-white px-4 py-3 text-center hover:bg-[#091D33]">Ask Wayly a CHSP question</Link>
-            <Link to="/ai-tools/classification-self-check" className="rounded-md border border-[#0E4D52] text-[#0E4D52] px-4 py-3 text-center hover:bg-[#F4EFE7]">Classification Self-Check</Link>
-            <Link to="/ai-tools/letters-and-follow-ups" className="rounded-md border border-[#0E4D52] text-[#0E4D52] px-4 py-3 text-center hover:bg-[#F4EFE7]">Letters & Follow-ups</Link>
+            <Link to="/ai-tools/classification-self-check" className="rounded-md border border-[#0E4D52] text-[#0E4D52] px-4 py-3 text-center hover:bg-[#F4EFE7]">Support at Home Classification Level Checker</Link>
+            <Link to="/ai-tools/letters-and-follow-ups" className="rounded-md border border-[#0E4D52] text-[#0E4D52] px-4 py-3 text-center hover:bg-[#F4EFE7]">Aged Care Letters & Follow-ups</Link>
         </div>
     );
 }
@@ -259,7 +259,7 @@ const FAQ_1 = [
     { q: "Does CHSP look at my parent's income or assets?", a: "No. CHSP has no formal means test. The contribution is set by the provider within national ranges, not by a Centrelink assessment." },
     { q: "Can my parent use more than one provider?", a: "Yes. CHSP clients can use a different provider for each service. Each provider needs its own Service Agreement." },
     { q: "What is the difference between CHSP and a Home Care Package?", a: "Home Care Packages no longer exist for new clients. They were replaced by Support at Home on 1 November 2025. CHSP is the entry level; Support at Home is for higher and ongoing needs." },
-    { q: "How do I get my parent more help?", a: "Call My Aged Care on 1800 200 422 and ask for a reassessment, or use Wayly's Letters & Follow-ups to put the request in writing." },
+    { q: "How do I get my parent more help?", a: "Call My Aged Care on 1800 200 422 and ask for a reassessment, or use Wayly's Aged Care Letters & Follow-ups to put the request in writing." },
     { q: "Will CHSP disappear in 2027?", a: "No. In August 2026 the government extended CHSP to 30 June 2029 and confirmed it will remain a standalone program, rather than merging into Support at Home as previously planned. Your parent's current services continue." },
 ];
 
@@ -330,7 +330,7 @@ export function ChspCaregiverGuide() {
 
             <h2 className="text-xl font-semibold text-[#0E4D52] mt-8 mb-2">How Wayly fits in</h2>
             <p>Wayly&apos;s tools are built for the Support at Home program, so they will not decode a CHSP statement line by line yet. What Wayly can do today is help you work out whether your parent is ready to move up, and help you ask for it.</p>
-            <p className="mt-3">If you think your parent&apos;s needs have grown, run the <b>Classification Self-Check</b> to see roughly where they might land under Support at Home, then use the <b>Letters & Follow-ups</b> to produce a clear request to My Aged Care, including the new CHSP-to-Support-at-Home variant. And if you just have a question, <b>Ask Wayly</b> now understands CHSP and can point you in the right direction.</p>
+            <p className="mt-3">If you think your parent&apos;s needs have grown, run the <b>Support at Home Classification Level Checker</b> to see roughly where they might land under Support at Home, then use the <b>Aged Care Letters & Follow-ups</b> to produce a clear request to My Aged Care, including the new CHSP-to-Support-at-Home variant. And if you just have a question, <b>Ask Wayly</b> now understands CHSP and can point you in the right direction.</p>
 
             <h2 className="text-xl font-semibold text-[#0E4D52] mt-8 mb-2">Frequently asked questions</h2>
             <Faq items={FAQ_1} testid="chsp-faq-1" />
@@ -351,7 +351,7 @@ const FAQ_2 = [
     { q: "Does moving to Support at Home mean changing providers?", a: "Not automatically. Your parent can often stay with the same organisation if it delivers Support at Home, or choose a new one." },
     { q: "How many Support at Home levels are there?", a: "Eight ongoing classifications, with annual budgets from $10,731 to $78,106, effective 1 November 2025 and indexed each July." },
     { q: "What replaced the Home Care Package?", a: "Support at Home replaced Home Care Packages and Short-Term Restorative Care on 1 November 2025. CHSP was not part of that change and continues for now." },
-    { q: "How do I start a reassessment?", a: "Call My Aged Care on 1800 200 422 or use Wayly's Letters & Follow-ups to put your request in writing." },
+    { q: "How do I start a reassessment?", a: "Call My Aged Care on 1800 200 422 or use Wayly's Aged Care Letters & Follow-ups to put your request in writing." },
 ];
 
 export function ChspVsSupportAtHome() {
@@ -396,7 +396,7 @@ export function ChspVsSupportAtHome() {
 
             <h2 className="text-xl font-semibold text-[#0E4D52] mt-8 mb-2">How to move from one to the other</h2>
             <p>If your parent is on CHSP and you think they need more, you do not switch programs yourself. You request a reassessment through My Aged Care on 1800 200 422. A reassessment can approve them for a Support at Home classification. You do not need a reassessment simply because of the 2027 change; you need one when needs increase.</p>
-            <p className="mt-3">Wayly can help you get ready. Run the <b>Classification Self-Check</b> to get a feel for where your parent might land, then use the <b>Letters & Follow-ups</b> to write a clear, specific request.</p>
+            <p className="mt-3">Wayly can help you get ready. Run the <b>Support at Home Classification Level Checker</b> to get a feel for where your parent might land, then use the <b>Aged Care Letters & Follow-ups</b> to write a clear, specific request.</p>
 
             <h2 className="text-xl font-semibold text-[#0E4D52] mt-8 mb-2">Frequently asked questions</h2>
             <Faq items={FAQ_2} testid="chsp-faq-2" />
@@ -479,7 +479,7 @@ export function ChspTransition2027() {
             </ol>
 
             <h2 className="text-xl font-semibold text-[#0E4D52] mt-8 mb-2">How Wayly helps</h2>
-            <p>When the transition does arrive, Wayly is built for exactly the program your parent will be moving into. The <b>Statement Decoder</b>, <b>Budget Calculator</b> and <b>Contribution Estimator</b> all work on Support at Home, so the moment your parent crosses over, the tools apply. In the meantime, if your parent&apos;s needs are growing, use the <b>Classification Self-Check</b> and the <b>Letters & Follow-ups</b> (with its CHSP-to-Support-at-Home variant) to move early rather than wait.</p>
+            <p>When the transition does arrive, Wayly is built for exactly the program your parent will be moving into. The <b>Support at Home Statement Explainer</b>, <b>Support at Home Budget Calculator</b> and <b>Support at Home Contribution Estimator</b> all work on Support at Home, so the moment your parent crosses over, the tools apply. In the meantime, if your parent&apos;s needs are growing, use the <b>Support at Home Classification Level Checker</b> and the <b>Aged Care Letters & Follow-ups</b> (with its CHSP-to-Support-at-Home variant) to move early rather than wait.</p>
 
             <h2 className="text-xl font-semibold text-[#0E4D52] mt-8 mb-2">Frequently asked questions</h2>
             <Faq items={FAQ_3} testid="chsp-faq-3" />

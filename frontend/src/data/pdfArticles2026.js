@@ -36,7 +36,7 @@ export const PDF_ARTICLES_2026 = [
             },
         ],
         next_step: {
-            invite: "Enter one service you actually use in the Contribution Estimator. Compare the estimate with your fee advice before relying on it.",
+            invite: "Enter one service you actually use in the Support at Home Contribution Estimator. Compare the estimate with your fee advice before relying on it.",
             primary: "estimator",
             trial: true,
         },
@@ -122,7 +122,7 @@ Request the answer and the next visit date in writing.`,
             },
         ],
         next_step: {
-            invite: "New to the paperwork? Try the example in Wayly's free Statement Decoder to see what a monthly statement can tell you.",
+            invite: "New to the paperwork? Try the example in Wayly's free Support at Home Statement Explainer to see what a monthly statement can tell you.",
             primary: "free_decode",
             trial: true,
         },
@@ -241,7 +241,7 @@ Include the date and the best way to contact you. Keep a copy of the reply.`,
             },
         ],
         next_step: {
-            invite: "Use free Ask Wayly for a general question about the process. If you want to turn your notes into a letter, explore Letters & Follow-ups in the separate 7-day trial.",
+            invite: "Use free Ask Wayly for a general question about the process. If you want to turn your notes into a letter, explore Aged Care Letters & Follow-ups in the separate 7-day trial.",
             primary: "ask_wayly",
             secondary: "letters",
         },
@@ -285,7 +285,7 @@ Keep a copy of your agreement.`,
             },
         ],
         next_step: {
-            invite: "Have a statement? Start with a free decode. Have an invoice with an amount due? The separate Invoice Checker is available in the 7-day trial.",
+            invite: "Have a statement? Start with a free decode. Have an invoice with an amount due? The separate Aged Care Invoice Checker is available in the 7-day trial.",
             primary: "free_decode",
             secondary: "invoice_checker",
         },
@@ -413,7 +413,7 @@ Give the reference and ask where a correction will appear if one is needed. Keep
     {
         slug: "sah-invoice-checker-verify-support-at-home-invoice-five-minutes",
         title: "How to Check a Support at Home Contribution Invoice With Wayly",
-        excerpt: "Have your invoice, fee advice and service agreement beside you and follow one line from start to finish. Here is how to use the Invoice Checker as a second reader and frame a precise question.",
+        excerpt: "Have your invoice, fee advice and service agreement beside you and follow one line from start to finish. Here is how to use the Aged Care Invoice Checker as a second reader and frame a precise question.",
         published_at: "2026-10-23",
         updated_at: "2026-11-18",
         author: { name: "Wayly Editorial", role: "Wayly" },
@@ -422,7 +422,7 @@ Give the reference and ask where a correction will appear if one is needed. Keep
         faqs: [],
         meta: {
             title: "How to check a Support at Home invoice with Wayly | Wayly",
-            description: "Follow one invoice line from start to finish, use the Invoice Checker as a second reader, and frame a precise question your provider can answer from the visit record.",
+            description: "Follow one invoice line from start to finish, use the Aged Care Invoice Checker as a second reader, and frame a precise question your provider can answer from the visit record.",
         },
         intro_md: `Have the invoice, your fee advice and your service agreement beside you. Pick the amount you are being asked to pay. Your first question is simple: which visits make up that amount?`,
         sections: [
@@ -432,7 +432,7 @@ Give the reference and ask where a correction will appear if one is needed. Keep
             },
             {
                 heading: "Use the Checker as a Second Reader",
-                body_md: `Open the Invoice Checker during your Wayly trial. Read the suggested questions against the original line items. A flag is a reason to check. For ongoing care management, funding is pooled across a provider branch. A percentage comparison alone cannot establish an overcharge. Ask what activity or allocation the line represents.`,
+                body_md: `Open the Aged Care Invoice Checker during your Wayly trial. Read the suggested questions against the original line items. A flag is a reason to check. For ongoing care management, funding is pooled across a provider branch. A percentage comparison alone cannot establish an overcharge. Ask what activity or allocation the line represents.`,
             },
             {
                 heading: "Before Sending a Query",
@@ -442,7 +442,7 @@ This gives the provider something specific to check. A tool output can help fram
             },
         ],
         next_step: {
-            invite: "Try the Invoice Checker with one invoice and leave with a specific question you can ask your provider.",
+            invite: "Try the Aged Care Invoice Checker with one invoice and leave with a specific question you can ask your provider.",
             primary: "invoice_checker",
             secondary: "free_decode",
         },
@@ -503,7 +503,7 @@ If one line still looks wrong, request an itemised explanation. Ask what happens
     // ---- Batch 3: the Wayly tool guides (verified editorial copy) ----
     {
         slug: "wayly-contribution-estimator-support-at-home-fees",
-        title: "Wayly Contribution Estimator: What Will You Pay Under Support at Home?",
+        title: "Wayly Support at Home Contribution Estimator: What Will You Pay Under Support at Home?",
         excerpt: "An estimate helps when you have a choice to make, like whether to add a cleaning visit. Here is how to change one thing at a time, and what to check if the estimate differs from your invoice.",
         published_at: "2026-11-08",
         updated_at: "2026-11-08",
@@ -513,7 +513,7 @@ If one line still looks wrong, request an itemised explanation. Ask what happens
         faqs: [],
         howto: null,
         meta: {
-            title: "Wayly Contribution Estimator: what will you pay? | Wayly",
+            title: "Wayly Support at Home Contribution Estimator: what will you pay? | Wayly",
             description: "An estimate helps when you have a choice to make. Change one thing at a time with your provider's quote and fee advice, and check the result against your invoice.",
         },
         intro_md: `An estimate is useful when you have a choice to make, such as whether to add another cleaning visit. Have your provider's quote, the service category and your latest fee advice beside you. Services Australia determines your official contribution rate.`,
@@ -528,7 +528,7 @@ If one line still looks wrong, request an itemised explanation. Ask what happens
             },
         ],
         next_step: {
-            invite: "Try the Contribution Estimator with a real quote before deciding which questions to ask.",
+            invite: "Try the Support at Home Contribution Estimator with a real quote before deciding which questions to ask.",
             primary: "estimator",
             trial: true,
         },
@@ -569,7 +569,7 @@ If one line still looks wrong, request an itemised explanation. Ask what happens
             },
         ],
         next_step: {
-            invite: "Open Wayly's Budget Calculator and test one change to your schedule at a time.",
+            invite: "Open Wayly's Support at Home Budget Calculator and test one change to your schedule at a time.",
             primary: "budget_calculator",
             trial: true,
         },
@@ -611,7 +611,7 @@ If one line still looks wrong, request an itemised explanation. Ask what happens
             },
         ],
         next_step: {
-            invite: "Try the Provider Price Checker with one comparable visit. Take the written quote into your provider conversation.",
+            invite: "Try the Aged Care Provider Price Checker with one comparable visit. Take the written quote into your provider conversation.",
             primary: "price_checker",
             trial: true,
         },
@@ -644,7 +644,7 @@ If one line still looks wrong, request an itemised explanation. Ask what happens
             },
             {
                 heading: "Use a Self-Check to Prepare",
-                body_md: `Wayly's Classification Self-Check can help organise a conversation. An aged care assessor decides your official classification. Take specific examples back to your provider or My Aged Care and ask which review is appropriate. Your current decision letter and support plan are the starting documents.`,
+                body_md: `Wayly's Support at Home Classification Level Checker can help organise a conversation. An aged care assessor decides your official classification. Take specific examples back to your provider or My Aged Care and ask which review is appropriate. Your current decision letter and support plan are the starting documents.`,
             },
             {
                 heading: "If You Are Doing This With a Parent",
@@ -656,7 +656,7 @@ Ask what a normal week looks like. Include the person's own priorities in any re
             },
         ],
         next_step: {
-            invite: "Try the Classification Self-Check to prepare a summary you can check in your own words.",
+            invite: "Try the Support at Home Classification Level Checker to prepare a summary you can check in your own words.",
             primary: "classification",
             trial: true,
         },
@@ -691,7 +691,7 @@ Ask what a normal week looks like. Include the person's own priorities in any re
 
 If the unit price changed, ask for the notice or agreement. If the percentage changed, compare the effective date with your latest fee letter.` },
         ],
-        next_step: { invite: "Try the Contribution Estimator to explore how changing one service affects an estimate. Use your fee letter for your actual rate.", primary: "estimator", trial: true },
+        next_step: { invite: "Try the Support at Home Contribution Estimator to explore how changing one service affects an estimate. Use your fee letter for your actual rate.", primary: "estimator", trial: true },
         sources: [
             { label: "Former Home Care Package fee arrangements", href: "https://www.servicesaustralia.gov.au/aged-care" },
             { label: "Lifetime caps and changes to contributions", href: "https://www.myagedcare.gov.au/support-at-home" },
@@ -745,7 +745,7 @@ If the unit price changed, ask for the notice or agreement. If the percentage ch
             { heading: "Two Conversations You Might Have", body_md: `"My daughter can take me shopping on Friday now. Can we move the visit to Tuesday?" is a scheduling question. "My daughter is no longer able to drive, and I cannot get to appointments" describes a change in available support. Tell your provider or My Aged Care about changes that are affecting your daily life.` },
             { heading: "What to Take to the Call", body_md: `Have your current plan, a short record of missed or difficult tasks and your preferred contact details. Ask what can be adjusted now, whether a support plan review is needed and when you should expect an update. If another change occurs while you wait, report it rather than relying on the original request.` },
         ],
-        next_step: { invite: "Use the Classification Self-Check to organise your examples before calling.", primary: "classification", trial: true },
+        next_step: { invite: "Use the Support at Home Classification Level Checker to organise your examples before calling.", primary: "classification", trial: true },
         sources: [
             { label: "When to request a review or reassessment", href: "https://www.myagedcare.gov.au/assessment" },
         ],
@@ -805,7 +805,7 @@ If the unit price changed, ask for the notice or agreement. If the percentage ch
 The published tiers usually cover 12 months. Complex modifications can qualify for a further 12 months with evidence. Check the date in your decision letter before agreeing to work.` },
         ],
         next_step: {
-            invite: "Use free Ask Wayly for a general question about equipment funding. To prepare for a meeting about your own plan, explore the Support Plan Reviewer in the 7-day trial.",
+            invite: "Use free Ask Wayly for a general question about equipment funding. To prepare for a meeting about your own plan, explore the Support at Home Care Plan Reviewer in the 7-day trial.",
             primary: "ask_wayly",
             secondary: "support_plan_reviewer",
         },
@@ -909,7 +909,7 @@ If September and October visits appear together, check their delivery dates sepa
             { heading: "What If My Statement Still Shows a Full Price?", body_md: `Look for the amount funded and the amount payable by you. A statement can show the price of an approved shower visit because provider time still has a cost. If the participant contribution is zero, the service price alone is no reason to expect a refund. If the paperwork only shows one figure, ask which amount it represents.` },
         ],
         next_step: {
-            invite: "Want a second look at the layout? Use Wayly's Invoice Checker during the trial and take any question back to your provider.",
+            invite: "Want a second look at the layout? Use Wayly's Aged Care Invoice Checker during the trial and take any question back to your provider.",
             primary: "invoice_checker",
             trial: true,
         },
@@ -944,7 +944,7 @@ If September and October visits appear together, check their delivery dates sepa
 Ask whether a change to your care plan or a support plan review would help. Request the agreed next step and who will contact you.` },
         ],
         next_step: {
-            invite: "Use the Budget Calculator during a Wayly trial to explore a different visit pattern before your next care planning conversation.",
+            invite: "Use the Support at Home Budget Calculator during a Wayly trial to explore a different visit pattern before your next care planning conversation.",
             primary: "budget_calculator",
             trial: true,
         },
@@ -1077,7 +1077,7 @@ Request the answer and the next visit date in writing.` },
             { heading: "What to Confirm With the Current Provider", body_md: `Check your agreement and agree on an end date. Ask for a list of remaining visits, outstanding invoices and the person handling the final statement. Contact My Aged Care about reactivating your referral code. Confirm the last and first visits with both providers before relying on the handover.` },
         ],
         next_step: {
-            invite: "Compare the written offers in Wayly's Provider Price Checker during the trial. Keep the appointment times alongside the prices.",
+            invite: "Compare the written offers in Wayly's Aged Care Provider Price Checker during the trial. Keep the appointment times alongside the prices.",
             primary: "price_checker",
             trial: true,
         },
@@ -1089,8 +1089,8 @@ Request the answer and the next visit date in writing.` },
     },
     {
         slug: "wayly-statement-decoder-support-at-home-statement-explained",
-        title: "Wayly Statement Decoder: How to Read Your Support at Home Statement and Spot Hidden Charges",
-        excerpt: "Try the Statement Decoder once every 120 days with no sign-up or card. Here is how to start with one familiar visit, turn a flag into a useful question, and what to do if you have used your free decode.",
+        title: "Wayly Support at Home Statement Explainer: How to Read Your Support at Home Statement and Spot Hidden Charges",
+        excerpt: "Try the Support at Home Statement Explainer once every 120 days with no sign-up or card. Here is how to start with one familiar visit, turn a flag into a useful question, and what to do if you have used your free decode.",
         published_at: "2026-11-12",
         updated_at: "2026-11-12",
         author: { name: "Wayly Editorial", role: "Wayly" },
@@ -1099,10 +1099,10 @@ Request the answer and the next visit date in writing.` },
         faqs: [],
         howto: null,
         meta: {
-            title: "Wayly Statement Decoder: read your statement and spot charges | Wayly",
-            description: "How to use the free Wayly Statement Decoder: start with one familiar visit, turn a flag into a useful question for your provider, and what to do once your free decode is used.",
+            title: "Wayly Support at Home Statement Explainer: read your statement and spot charges | Wayly",
+            description: "How to use the free Wayly Support at Home Statement Explainer: start with one familiar visit, turn a flag into a useful question for your provider, and what to do once your free decode is used.",
         },
-        intro_md: `You can try the Statement Decoder once every 120 days without signing up or entering a card. Open the tool and choose a statement you are authorised to use. If you would rather practise first, choose the example statement on the tool page.`,
+        intro_md: `You can try the Support at Home Statement Explainer once every 120 days without signing up or entering a card. Open the tool and choose a statement you are authorised to use. If you would rather practise first, choose the example statement on the tool page.`,
         sections: [
             { heading: "Start With One Familiar Visit", body_md: `Paste the text or use the upload option. Read the plain-English explanation beside the original statement. Find one service you remember and check that its date, units and price match. If a scan is hard to read, check the figures yourself before relying on the explanation.` },
             { heading: "Turn a Flag Into a Useful Question", body_md: `Imagine the original lists a credit but the summary treats it as another charge. Check the sign and the closing balance. Ask your provider:
@@ -1118,7 +1118,7 @@ Wayly can help you prepare that question. Your records and your provider's expla
             trial: true,
         },
         sources: [
-            { label: "Wayly public Statement Decoder", href: "/ai-tools/statement-decoder" },
+            { label: "Wayly public Support at Home Statement Explainer", href: "/ai-tools/statement-explainer" },
             { label: "Pooled care management funding", href: "https://www.health.gov.au/our-work/support-at-home" },
         ],
         related: ["support-at-home-statement", "support-at-home-statement-flags-what-to-question"],
@@ -1158,7 +1158,7 @@ Wayly can help you prepare that question. Your records and your provider's expla
     },
     {
         slug: "wayly-care-plan-reviewer-support-at-home-care-plan",
-        title: "Wayly Support Plan Reviewer: Does Your Care Plan Match Your Support at Home Level?",
+        title: "Wayly Support at Home Care Plan Reviewer: Does Your Care Plan Match Your Support at Home Level?",
         excerpt: "A useful care plan connects what you want to do with the support you receive. Here is how to read the plan from the participant's side, take one question into the review, and write a one-page meeting note.",
         published_at: "2026-11-10",
         updated_at: "2026-11-10",
@@ -1168,13 +1168,13 @@ Wayly can help you prepare that question. Your records and your provider's expla
         faqs: [],
         howto: null,
         meta: {
-            title: "Wayly Support Plan Reviewer: does your plan match your level? | Wayly",
+            title: "Wayly Support at Home Care Plan Reviewer: does your plan match your level? | Wayly",
             description: "How to review your Support at Home care plan from the participant's side, prepare one question for the review, and bring a one-page meeting note that captures who will follow up and when.",
         },
         intro_md: `A useful care plan connects the things you want to do with the support you receive. Start with one goal that matters to you. "I want to get to choir on Thursday" gives you a better starting point than "I need transport".`,
         sections: [
             { heading: "Read the Plan From the Participant's Side", body_md: `Find the goal, the service intended to support it, when it will happen and who will organise it. If one piece is missing, write a question beside it. For example: "Transport is listed, but choir finishes after 7 pm. Can the service cover the return journey?"` },
-            { heading: "Take One Question Into the Review", body_md: `Wayly's Support Plan Reviewer can help you prepare questions about a plan. Check its summary against the original wording. Your assessed classification alone does not establish a particular entitlement to individual services or care management hours. Your provider can explain what is approved, funded and available.` },
+            { heading: "Take One Question Into the Review", body_md: `Wayly's Support at Home Care Plan Reviewer can help you prepare questions about a plan. Check its summary against the original wording. Your assessed classification alone does not establish a particular entitlement to individual services or care management hours. Your provider can explain what is approved, funded and available.` },
             { heading: "A One-Page Meeting Note", body_md: `Write the goal at the top, copy the relevant line from your plan and leave a space for the answer.
 
 > "Goal: attend choir. Current plan: transport to community activities. Question: does the arrangement cover the journey home?"
@@ -1182,7 +1182,7 @@ Wayly can help you prepare that question. Your records and your provider's expla
 At the meeting, add who will check, how you will hear back and when you will review the arrangement.` },
         ],
         next_step: {
-            invite: "Try the Support Plan Reviewer with one goal in mind. Bring the question that matters most to your next meeting.",
+            invite: "Try the Support at Home Care Plan Reviewer with one goal in mind. Bring the question that matters most to your next meeting.",
             primary: "support_plan_reviewer",
             trial: true,
         },

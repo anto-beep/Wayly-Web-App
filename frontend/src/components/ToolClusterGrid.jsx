@@ -83,7 +83,7 @@ export default function ToolClusterGrid() {
                 More Tools, <span style={{ color: "#A5512B" }}>Grouped the Way Families Think</span>.
             </h2>
             <p className="mt-3 text-base text-muted-k leading-relaxed">
-                The Statement Decoder is your front door. Once you&apos;re inside, these are the tools waiting to help with the rest of your loved one&apos;s care.
+                The Support at Home Statement Explainer is your front door. Once you&apos;re inside, these are the tools waiting to help with the rest of your loved one&apos;s care.
             </p>
 
             <div className="mt-12 space-y-14" data-testid="clusters">

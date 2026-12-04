@@ -147,7 +147,7 @@ export default function ProviderQualityDetail() {
         <div className="max-w-3xl mx-auto p-6 space-y-6" data-testid="ppc3-detail-root">
             <Link to="/ai-tools/provider-price-checker"
                   className="inline-flex items-center gap-1 text-sm text-primary-k/60 hover:text-primary-k">
-                <ChevronLeft className="w-4 h-4" /> Back to Provider Price Checker
+                <ChevronLeft className="w-4 h-4" /> Back to Aged Care Provider Price Checker
             </Link>
 
             <PageIntro

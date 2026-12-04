@@ -176,11 +176,11 @@ export default function HeroSpotlight() {
                                 Start free trial <ArrowRight className="h-4 w-4" />
                             </Link>
                             <Link
-                                to="/ai-tools/statement-decoder"
+                                to="/ai-tools/statement-explainer"
                                 data-testid="hero-cta-secondary"
                                 className="inline-flex items-center gap-2 rounded-full bg-white text-wayly-teal-600 border-[1.5px] border-wayly-teal-600 px-6 py-3.5 text-sm font-semibold hover:bg-wayly-teal-50 transition-colors"
                             >
-                                Try the Statement Decoder
+                                Try the Support at Home Statement Explainer
                             </Link>
                         </div>
 

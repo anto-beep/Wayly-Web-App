@@ -104,7 +104,7 @@ export default function TrialEndingModal() {
                         Add payment now and you'll keep:
                     </p>
                     <ul className="text-sm text-primary-k space-y-1.5 list-disc pl-5">
-                        <li>Unlimited Statement Decoder uses (PDF, Word, photos)</li>
+                        <li>Unlimited Support at Home Statement Explainer uses (PDF, Word, photos)</li>
                         <li>All {TOOL_COUNT} AI tools, budget calc, reassessment letters, family coordinator</li>
                         <li>Stream-by-stream budget burn + lifetime cap tracker</li>
                         <li>Anomaly alerts on every statement</li>

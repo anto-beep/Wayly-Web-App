@@ -48,7 +48,7 @@ export const OFFERS = {
         title: "Decode an aged-care statement, free",
         blurb: "Paste a confusing statement and Wayly explains every line in plain English.",
         cta: "Decode my statement free",
-        href: "/ai-tools/statement-decoder",
+        href: "/ai-tools/statement-explainer",
         disclosure: "One free statement decode every 120 days. No card required.",
     },
     contribution_estimator: {

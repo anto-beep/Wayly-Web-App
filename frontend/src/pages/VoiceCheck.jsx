@@ -242,7 +242,7 @@ export default function VoiceCheck() {
                 <div className="rounded-2xl border border-dashed border-primary-k/20 p-6 text-center" data-testid="voice-check-no-goals-hint">
                     <Info className="w-6 h-6 text-primary-k/40 mx-auto" />
                     <p className="text-sm text-primary-k/70 mt-2">
-                        No goals saved yet in the goal ledger. You can enter each goal freeform below, or add them via the Support Plan Reviewer first.
+                        No goals saved yet in the goal ledger. You can enter each goal freeform below, or add them via the Support at Home Care Plan Reviewer first.
                     </p>
                 </div>
             )}

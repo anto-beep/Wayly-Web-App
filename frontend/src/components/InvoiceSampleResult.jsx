@@ -276,7 +276,7 @@ export default function InvoiceSampleResult() {
                     <Info className="h-3.5 w-3.5" /> Sample check · not a real person&apos;s data
                 </span>
                 <h2 className="font-heading text-2xl sm:text-3xl tracking-tight mt-4 leading-tight">
-                    <span className="text-primary-k">See Exactly What the Invoice Checker </span>
+                    <span className="text-primary-k">See Exactly What the Aged Care Invoice Checker </span>
                     <span className="text-[#A5512B]">Hands You</span>
                 </h2>
                 <p className="mt-3 text-muted-k leading-relaxed">

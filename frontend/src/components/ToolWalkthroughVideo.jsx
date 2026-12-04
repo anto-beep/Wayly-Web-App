@@ -6,32 +6,32 @@ import React from "react";
 const TOOL_VIDEOS = {
     "classification-self-check": {
         url: "https://customer-assets-eiarnc6j.emergentagent.net/job_8d74dc1c-0092-4bc2-8a55-b38254dd7592/artifacts/4fa3799b3cb708b6_Classification%20Self%20Check%20Tutorial_Final%20Video.mp4",
-        title: "How to use the Classification Self-Check",
+        title: "How to use the Support at Home Classification Level Checker",
         blurb: "A quick walkthrough: answer a few questions about daily life and Wayly estimates the likely Support at Home classification band, and what to prepare for a reassessment.",
     },
     "budget-calculator": {
         url: "https://customer-assets-eiarnc6j.emergentagent.net/job_8d74dc1c-0092-4bc2-8a55-b38254dd7592/artifacts/a0cfa3871b867b69_Budget%20and%20Lifetime%20Cap%20Calculator%20Guide%20Final%20Video.mp4",
-        title: "How to use the Budget & Lifetime Cap Calculator",
+        title: "How to use the Support at Home Budget Calculator",
         blurb: "A quick walkthrough: enter your classification and details, then read your annual budget, quarterly usable amount, per-stream split and lifetime cap projection.",
     },
     "contribution-estimator": {
         url: "https://customer-assets-eiarnc6j.emergentagent.net/job_8d74dc1c-0092-4bc2-8a55-b38254dd7592/artifacts/45c48093c2a27434_How%20to%20Use%20the%20Contribution%20Estimator_Final%20Video.mp4",
-        title: "How to use the Contribution Estimator",
+        title: "How to use the Support at Home Contribution Estimator",
         blurb: "A quick walkthrough: answer a few questions about your situation and finances, then see your estimated weekly contribution and who pays what.",
     },
     "invoice-checker": {
         url: "https://customer-assets-eiarnc6j.emergentagent.net/job_8d74dc1c-0092-4bc2-8a55-b38254dd7592/artifacts/609d6ef86fb8be9c_How%20to%20Use%20the%20Invoice%20Checker_Final_Video.mp4",
-        title: "How to use the Invoice Checker",
+        title: "How to use the Aged Care Invoice Checker",
         blurb: "A quick walkthrough: upload a provider invoice and Wayly checks every line against the rules, flags anything worth raising, and drafts the question to ask.",
     },
     "care-plan-reviewer": {
         url: "https://customer-assets-eiarnc6j.emergentagent.net/job_8d74dc1c-0092-4bc2-8a55-b38254dd7592/artifacts/07ac3879a42c3422_Using%20the%20Support%20Plan%20Reviewer%20Tool_Final%20Video.mp4",
-        title: "How to use the Support Plan Reviewer",
+        title: "How to use the Support at Home Care Plan Reviewer",
         blurb: "A quick walkthrough: upload or paste a support plan and Wayly finds gaps, runs safety checks, and gives you questions to raise with your provider.",
     },
     "provider-price-checker": {
         url: "https://customer-assets-eiarnc6j.emergentagent.net/job_8d74dc1c-0092-4bc2-8a55-b38254dd7592/artifacts/7a0532dbddef3684_Using%20the%20Provider%20Price%20Checker%20Final%20Video.mp4",
-        title: "How to use the Provider Price Checker",
+        title: "How to use the Aged Care Provider Price Checker",
         blurb: "A quick walkthrough: enter a service and the rate charged, then see how it compares against the indicative market range for Support at Home.",
     },
 };

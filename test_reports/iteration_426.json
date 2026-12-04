@@ -1,0 +1,42 @@
+{
+  "summary": "NAMING-1 v3 website rename verified on web only (frontend). Core intent WORKS: all 9 tool pages render, the /ai-tools/statement-decoder → /ai-tools/statement-explainer redirect preserves query (?utm=test&ref=abc kept), public marketing surfaces use FULLY-QUALIFIED names in hero H1s, and the logged-in sidebar TOOLS group + each logged-in tool hero H1 use SHORT names exactly as designed. Found 3 old-name leaks still visible in the PUBLIC UI that need fixing: FAQ accordion titles on the public Statement Explainer page still read 'Statement Decoder', the public Care Plan Reviewer ToolGate card prominently reads 'Support Plan Reviewer is available on Solo and Family plans.', and /pricing has a bullet reading 'Support at Home Classification Level Checker and Reassessment Letter Generator'. No React crashes, no blank pages, no console runtime errors (only expected 401/404s for gated endpoints while logged-out).",
+  "platforms_tested": ["web"],
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "web": {
+      "ui_bugs": [
+        {"component": "StatementDecoderTool FAQ accordion", "issue": "Public /ai-tools/statement-explainer still has 2 FAQ titles containing old name: 'How the Statement Decoder Works' and 'Do I Need an Account to Use the Statement Decoder?'. Hero H1 is correct ('Support at Home Statement Explainer'), only the FAQ copy was missed by the rename.", "selector": "a.text-primary- (FAQ anchor links on statement-explainer page)", "priority": "MEDIUM"},
+        {"component": "ToolGate (CarePlanReviewer)", "issue": "Public /ai-tools/care-plan-reviewer shows a large gate card titled 'Support Plan Reviewer is available on Solo and Family plans.' — the old name is passed into <ToolGate toolName='Support Plan Reviewer'> at /app/frontend/src/pages/tools/CarePlanReviewer.jsx:476 and also into ReportIssueButton toolName props at lines ~929/979/1051. Should be updated to the fully-qualified 'Support at Home Care Plan Reviewer' (or short 'Care Plan Reviewer') per NAMING-1 v3. Hero H1 is already correct.", "selector": "ToolGate panel on /ai-tools/care-plan-reviewer (visible to logged-out visitors)", "priority": "HIGH"},
+        {"component": "Pricing bullets", "issue": "/pricing contains bullet '…Support at Home Classification Level Checker and Reassessment Letter Generator'. 'Reassessment Letter Generator' is the legacy name — the tool is now 'Aged Care Letters & Follow-ups'. Source: /app/frontend/src/pages/Pricing.jsx:37.", "selector": "li on /pricing listing tool bundle", "priority": "MEDIUM"},
+        {"component": "StatementDecoderTool internal labels", "issue": "Internal toolName='Statement Decoder' props passed to ReportIssueButton at /app/frontend/src/pages/tools/StatementDecoderTool.jsx:631, 658, 672. These render the old name inside the Report Issue modal and in the submitted payload tool_name field. Should be updated for NAMING-1 v3 consistency and to avoid confusing submissions.", "selector": "ReportIssueButton modal body (<div class='font-medium'>{toolName}</div>)", "priority": "MEDIUM"}
+      ],
+      "integration_issues": [],
+      "design_issues": [
+        {"screen": "/features", "issues": ["Only 4 of 9 FQ tool names appear on /features (price, classification, letters, contribution, Q&A are absent from the visible copy). Probably intended (feature cards highlight a subset) but worth confirming against NAMING-1 v3 §coverage expectations if the page is meant to showcase all 9 tools."]}
+      ]
+    },
+    "mobile": {"ui_bugs": [], "integration_issues": [], "design_issues": [], "react_native_issues": []}
+  },
+  "parity_issues": [],
+  "test_report_links": [],
+  "action_items": [
+    "Rename the 2 FAQ accordion titles on StatementDecoderTool from 'Statement Decoder' → 'Statement Explainer' (or 'Support at Home Statement Explainer'). Likely lives in /app/frontend/src/data/toolContent.js (faq[] for slug 'statement-decoder') or the accordion data in StatementDecoderTool.jsx.",
+    "Change <ToolGate toolName='Support Plan Reviewer'> to toolName='Support at Home Care Plan Reviewer' (public, FQ) in /app/frontend/src/pages/tools/CarePlanReviewer.jsx:476; update all 'Support Plan Reviewer' strings in that file (lines ~929, 979, 1051 — ReportIssueButton props).",
+    "Replace the StatementDecoderTool.jsx ReportIssueButton toolName='Statement Decoder' at lines 631/658/672 with the new short/FQ name.",
+    "Fix /pricing bullet: /app/frontend/src/pages/Pricing.jsx:37 — change 'Reassessment Letter Generator' → 'Letters & Follow-ups' (or 'Aged Care Letters & Follow-ups').",
+    "Confirm whether /features is intentionally a 4-tool page (current behaviour) or should list all 9 FQ names per NAMING-1 v3."
+  ],
+  "critical_code_review_comments": [
+    "StubRedirect preserves `search` and `hash` correctly (/app/frontend/src/components/StubRedirect.jsx:24). Verified end-to-end: /ai-tools/statement-decoder?utm=test&ref=abc → /ai-tools/statement-explainer?utm=test&ref=abc.",
+    "ToolHero's `user ? c.name (short) : (c.h1 || c.name) (FQ)` split is working as intended for every one of the 9 tools (confirmed both logged-out and logged-in H1s).",
+    "toolRegistry.js shortName values match the problem statement for every tool. No drift."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (skipped per request)", "frontend": "~90% — all structural checks pass; 3 old-name leaks remain in public UI"},
+  "test_credentials": "samburke@test.com / CarTest123$ (ACTIVE Family) used for logged-in sidebar + hero checks. Landed directly on /app dashboard, no onboarding wall.",
+  "seed_data_creation": "None.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "All 9 tool routes + the statement-decoder→statement-explainer redirect (query-preserving) + the /ai-tools/support-plan-reviewer alias are verified working. Logged-in sidebar (TOOLS group expanded) and every logged-in hero H1 shows SHORT names correctly for all 9 tools; every public hero H1 shows FQ names correctly. The 3 remaining old-name leaks are all in secondary copy (FAQ titles, ToolGate panel, Pricing bullet, ReportIssueButton props) — all point to specific file:line and are mechanical renames. After fixes, retest only: (1) /ai-tools/statement-explainer FAQ titles, (2) /ai-tools/care-plan-reviewer logged-out ToolGate card copy, (3) /pricing bullet text.",
+  "rca of the issue": "Mass rename across ~100 files missed four places where the old tool name was hard-coded as a STRING PROP rather than being sourced from toolRegistry: (a) FAQ accordion titles in Statement Explainer page, (b) <ToolGate toolName='...'> on Care Plan Reviewer, (c) <ReportIssueButton toolName='...'> on both Statement Explainer and Care Plan Reviewer, and (d) a hard-coded 'Reassessment Letter Generator' bullet on Pricing. Root cause: these components receive a free-form `toolName` string instead of a `toolKey` that could be resolved through toolRegistry — so there was no central place to flip the name during the rename. Mitigation: either (i) do targeted string replaces now, or (ii) refactor ToolGate/ReportIssueButton to accept `toolKey` and read `name`/`shortName` from toolRegistry so future renames are a single-file change."
+}

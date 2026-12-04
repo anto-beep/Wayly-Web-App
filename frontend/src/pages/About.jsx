@@ -285,7 +285,7 @@ export default function About() {
                         bg={TEAL}
                         icon={FileText}
                         title="Reading What You&apos;re Paying For"
-                        to="/ai-tools/statement-decoder"
+                        to="/ai-tools/statement-explainer"
                     >
                         Turn a twelve-page statement into a plain answer in about sixty seconds.
                     </ClusterCard>
@@ -429,7 +429,7 @@ export default function About() {
                         </p>
                         <div className="mt-8 flex flex-wrap gap-3">
                             <Link
-                                to="/ai-tools/statement-decoder"
+                                to="/ai-tools/statement-explainer"
                                 data-testid="about-cta-decode"
                                 className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold shadow-md transition-transform"
                                 style={{ color: CLAY }}

@@ -83,7 +83,7 @@ function AccountMenu({ user, onLogout }) {
  */
 const aiToolItems = TOOLS_ORDERED.map((t) => ({
     to: t.route,
-    label: t.name,
+    label: t.shortName || t.name,
     icon: t.IconComponent,
     badge: isBadgeActive(t) ? "new" : null,
 }));

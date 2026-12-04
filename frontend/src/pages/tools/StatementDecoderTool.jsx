@@ -283,7 +283,7 @@ export default function StatementDecoderTool() {
                     await api.post("/me/free-results/save", {
                         type: "statement",
                         result: final,
-                        title: final?.summary?.provider || final?.provider_name || "Statement decode",
+                        title: final?.summary?.provider || final?.provider_name || "Statement explained",
                         subtitle: null,
                     });
                     setSavedToAccount(true);
@@ -348,14 +348,14 @@ export default function StatementDecoderTool() {
                             </span>
                             <div>
                                 <div className="text-sm text-primary-k">
-                                    <strong>{usage.remaining} of 1</strong> free decode{usage.remaining === 1 ? "" : "s"} remaining in your 120-day window
+                                    <strong>{usage.remaining} of 1</strong> free statement{usage.remaining === 1 ? "" : "s"} remaining in your 120-day window
                                 </div>
                                 <div className="text-xs text-muted-k mt-0.5">
                                     {usage.remaining > 0
-                                        ? "Start a free trial to unlock unlimited decodes and every Wayly tool."
+                                        ? "Start a free trial to unlock unlimited statements and every Wayly tool."
                                         : (usage.reset_at && usage.days_until_next_use > 0
-                                            ? `Your next free decode opens in ${usage.days_until_next_use} day${usage.days_until_next_use === 1 ? "" : "s"}, or start a plan to keep going now.`
-                                            : "Start a plan to keep decoding right away.")}
+                                            ? `Your next free statement opens in ${usage.days_until_next_use} day${usage.days_until_next_use === 1 ? "" : "s"}, or start a plan to keep going now.`
+                                            : "Start a plan to keep going right away.")}
                                 </div>
                             </div>
                         </div>
@@ -492,7 +492,7 @@ export default function StatementDecoderTool() {
                         className="mt-4 w-full bg-primary-k text-white rounded-full py-3 hover:bg-[#091D33] transition-colors disabled:opacity-60 inline-flex items-center justify-center gap-2"
                     >
                         {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
-                        {loading ? "Reading your statement…" : "Decode this statement"}
+                        {loading ? "Reading your statement…" : "Explain my statement"}
                     </button>
 
                     {loading && <DecoderProgress active={loading} />}
@@ -502,11 +502,11 @@ export default function StatementDecoderTool() {
                             <div className="flex items-start gap-3">
                                 <Clock className="h-5 w-5 text-primary-k mt-0.5 flex-shrink-0" />
                                 <div className="flex-1">
-                                    <div className="font-medium text-primary-k">You have used your free decode.</div>
+                                    <div className="font-medium text-primary-k">You have used your free statement.</div>
                                     <p className="text-sm text-muted-k mt-1">
                                         {limitInfo?.days_until_next_use > 0
-                                            ? `The next free one is available in ${limitInfo.days_until_next_use} day${limitInfo.days_until_next_use === 1 ? "" : "s"}. Or start a 7-day free trial to run unlimited decodes.`
-                                            : "Start a 7-day free trial to run unlimited decodes."}
+                                            ? `The next free one is available in ${limitInfo.days_until_next_use} day${limitInfo.days_until_next_use === 1 ? "" : "s"}. Or start a 7-day free trial to run unlimited statements.`
+                                            : "Start a 7-day free trial to run unlimited statements."}
                                     </p>
                                     {countdown && (
                                         <p className="text-xs text-muted-k mt-2 tabular-nums">Resets in: <span className="font-semibold text-primary-k">{countdown}</span></p>
@@ -628,7 +628,7 @@ export default function StatementDecoderTool() {
                                 );
                             })()}
 
-                            <ReportIssueButton variant="inline" toolName="Statement Decoder" toolOutput={result} />
+                            <ReportIssueButton variant="inline" toolName="Statement Decoder" toolLabel="Statement Explainer" toolOutput={result} />
 
                             {/* UXF-1 v3 spec 3.23, automated decision disclosure. */}
                             {isEnabled("uxf_v3.disclosure") && (
@@ -655,8 +655,8 @@ export default function StatementDecoderTool() {
                                     </div>
                                     <div className="mt-4 pt-4 border-t border-kindred">
                                         <EmailResultButton
-                                            tool="Statement Decoder"
-                                            headline={result.summary?.slice(0, 200) || "Your statement, decoded"}
+                                            tool="Statement Explainer"
+                                            headline={result.summary?.slice(0, 200) || "Your statement, explained"}
                                             bodyHtml={`<h3 style="font-family:Georgia,serif;color:#0E2A47">Plain-English summary</h3><p>${(result.summary || "").replace(/</g, "&lt;")}</p><h3 style="font-family:Georgia,serif;color:#0E2A47;margin-top:24px">Line items</h3><ul>${(result.line_items || []).map(li => `<li>${li.date}, ${li.service_name} (${li.stream}), $${(li.total || 0).toFixed(2)}</li>`).join("")}</ul>${(result.anomalies || []).length ? `<h3 style="font-family:Georgia,serif;color:#E07A5F;margin-top:24px">Things to check</h3><ul>${(result.anomalies || []).map(a => `<li><strong>${a.headline || a.title}</strong>, ${a.detail || ""}${a.suggested_action ? ` → <em>${a.suggested_action}</em>` : ""}</li>`).join("")}</ul>` : ""}`}
                                         />
                                     </div>
@@ -665,12 +665,12 @@ export default function StatementDecoderTool() {
 
                             {isPaidUser && (
                                 <div className="bg-surface-2 rounded-xl p-5 border border-kindred mt-6">
-                                    <div className="font-medium text-primary-k">Save this decode to your account</div>
+                                    <div className="font-medium text-primary-k">Save this statement to your account</div>
                                     <p className="text-sm text-muted-k mt-1">Wayly will keep it with your other statements so you can compare month-to-month.</p>
                                     <div className="mt-4">
                                         <EmailResultButton
-                                            tool="Statement Decoder"
-                                            headline={result.summary?.slice(0, 200) || "Your statement, decoded"}
+                                            tool="Statement Explainer"
+                                            headline={result.summary?.slice(0, 200) || "Your statement, explained"}
                                             bodyHtml={`<h3 style="font-family:Georgia,serif;color:#0E2A47">Plain-English summary</h3><p>${(result.summary || "").replace(/</g, "&lt;")}</p><h3 style="font-family:Georgia,serif;color:#0E2A47;margin-top:24px">Line items</h3><ul>${(result.line_items || []).map(li => `<li>${li.date}, ${li.service_name} (${li.stream}), $${(li.total || 0).toFixed(2)}</li>`).join("")}</ul>${(result.anomalies || []).length ? `<h3 style="font-family:Georgia,serif;color:#E07A5F;margin-top:24px">Things to check</h3><ul>${(result.anomalies || []).map(a => `<li><strong>${a.headline || a.title}</strong>, ${a.detail || ""}${a.suggested_action ? ` → <em>${a.suggested_action}</em>` : ""}</li>`).join("")}</ul>` : ""}`}
                                         />
                                     </div>
@@ -679,12 +679,12 @@ export default function StatementDecoderTool() {
 
                             {!isPaidUser && (
                                 <div className="bg-primary-k text-white rounded-2xl p-7 mt-6" data-testid="sd-conversion-panel">
-                                    <p className="text-[11px] uppercase tracking-[0.18em] text-gold">One free decode every 120 days</p>
+                                    <p className="text-[11px] uppercase tracking-[0.18em] text-gold">1 free statement every 120 days</p>
                                     <h3 className="font-heading text-2xl mt-2 leading-snug">Want to keep an eye on every statement?</h3>
-                                    <p className="mt-3 text-white/85 leading-relaxed">Solo and Family plans include unlimited Statement Decoder runs, so Wayly can watch every statement automatically and alert you the moment something looks wrong.</p>
+                                    <p className="mt-3 text-white/85 leading-relaxed">Solo and Family plans include unlimited statements, so you can run every statement through Wayly and see anything worth raising.</p>
                                     <ul className="mt-5 space-y-2 text-sm text-white/90">
                                         <li className="flex items-start gap-2"><span className="text-gold">✦</span> All {TOOL_COUNT} AI tools, unlimited</li>
-                                        <li className="flex items-start gap-2"><span className="text-gold">✦</span> Anomaly detection on every statement</li>
+                                        <li className="flex items-start gap-2"><span className="text-gold">✦</span> Checks for possible issues on every statement</li>
                                         <li className="flex items-start gap-2"><span className="text-gold">✦</span> Budget tracking plus lifetime cap monitor</li>
                                         <li className="flex items-start gap-2"><span className="text-gold">✦</span> Family sharing (Family plan)</li>
                                     </ul>
@@ -701,11 +701,11 @@ export default function StatementDecoderTool() {
                 {!result && <DecoderSampleResult />}
 
                 {/* How-to walkthrough video, plays for everyone (authed or not), web + mobile. */}
-                <section className="mt-16" data-testid="sd-how-to-video" aria-label="How to use the Statement Decoder">
+                <section className="mt-16" data-testid="sd-how-to-video" aria-label="How to use the Statement Explainer">
                     <div className="text-center max-w-2xl mx-auto">
                         <span className="overline">Watch the walkthrough</span>
-                        <h2 className="font-heading text-3xl text-primary-k tracking-tight mt-3">How to use the Statement Decoder</h2>
-                        <p className="mt-3 text-muted-k leading-relaxed">A quick walkthrough: paste or upload a Support at Home statement, then read the plain-English summary, line items, and anomaly flags Wayly pulls out for you.</p>
+                        <h2 className="font-heading text-3xl text-primary-k tracking-tight mt-3">How to use the Support at Home Statement Explainer</h2>
+                        <p className="mt-3 text-muted-k leading-relaxed">A quick walkthrough: paste or upload a Support at Home statement, then read the plain-English summary, line items, and possible issues Wayly points out for you.</p>
                     </div>
                     <div className="mt-10 max-w-4xl mx-auto">
                         <div className="rounded-2xl overflow-hidden shadow-[0_24px_64px_rgba(0,0,0,0.18)] border border-kindred bg-black">
@@ -727,11 +727,11 @@ export default function StatementDecoderTool() {
                 <div className="mt-6 grid sm:grid-cols-2 gap-4">
                     <Link to="/ai-tools/budget-calculator" className="bg-sage/10 border border-sage/30 rounded-xl p-4 hover:bg-sage/20 transition-colors" data-testid="related-tool-budget-calculator">
                         <div className="overline">Related tool</div>
-                        <div className="font-heading text-lg text-primary-k mt-1">Budget Calculator →</div>
+                        <div className="font-heading text-lg text-primary-k mt-1">Support at Home Budget Calculator →</div>
                     </Link>
                     <Link to="/ai-tools/provider-price-checker" className="bg-gold/10 border border-gold/30 rounded-xl p-4 hover:bg-gold/20 transition-colors" data-testid="related-tool-provider-price-checker">
                         <div className="overline">Related tool</div>
-                        <div className="font-heading text-lg text-primary-k mt-1">Provider Price Checker →</div>
+                        <div className="font-heading text-lg text-primary-k mt-1">Aged Care Provider Price Checker →</div>
                     </Link>
                 </div>
             </section>

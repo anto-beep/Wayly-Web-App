@@ -135,8 +135,8 @@ export default function ReassessmentLetter() {
                     ? drivers.map((d) => `- ${d.answer.toLowerCase()} in ${_domainLabel(d.domain).toLowerCase()}`).join("\n")
                     : "";
                 const summary = drivers.length
-                    ? `Based on a recent Classification Self-Check on Wayly, my daily-life answers suggest higher needs than my current Classification ${current || "?"} typically covers. In particular:\n${driverText}\n\nI would like the assessor to review these functional changes and confirm whether the current classification still fits.`
-                    : `A recent Classification Self-Check on Wayly indicates my needs are at Classification ${primary}, above my current Classification ${current || "?"}. I would like a reassessment.`;
+                    ? `Based on a recent Support at Home Classification Level Checker on Wayly, my daily-life answers suggest higher needs than my current Classification ${current || "?"} typically covers. In particular:\n${driverText}\n\nI would like the assessor to review these functional changes and confirm whether the current classification still fits.`
+                    : `A recent Support at Home Classification Level Checker on Wayly indicates my needs are at Classification ${primary}, above my current Classification ${current || "?"}. I would like a reassessment.`;
                 setForm((f) => ({
                     ...f,
                     current_classification: current || primary || f.current_classification,
@@ -205,7 +205,7 @@ export default function ReassessmentLetter() {
                     <div className="mt-4 rounded-lg border border-kindred bg-surface-2 p-4 flex items-start gap-3" data-testid="rl-csc-badge">
                         <span className="inline-block h-2 w-2 rounded-full bg-[#6d907d] mt-1.5 flex-shrink-0" />
                         <div>
-                            <div className="text-sm text-primary-k font-medium">Pre-filled from your Classification Self-Check</div>
+                            <div className="text-sm text-primary-k font-medium">Pre-filled from your Support at Home Classification Level Checker</div>
                             <div className="text-xs text-muted-k mt-0.5">
                                 Your CSC pointed to <b>Classification {cscBadge.primary}</b>{cscBadge.current ? ` (current: C${cscBadge.current})` : ""}. We drafted an opening summary below. Feel free to edit before generating.
                             </div>

@@ -51,15 +51,15 @@ const CONTEXT = [
         body: "Wayly helps you make sense of the shift from Home Care Packages to Support at Home, decoding your statements and budgets so nothing catches you off guard.",
     },
     {
-        match: (p) => p.startsWith("/ai-tools/statement-decoder"),
-        icon: FileText, eyebrow: "Statement Decoder",
-        title: "Decode Any Statement",
+        match: (p) => p.startsWith("/ai-tools/statement-explainer"),
+        icon: FileText, eyebrow: "Support at Home Statement Explainer",
+        title: "Understand Any Statement",
         body: "Paste a Support at Home statement and Wayly explains every line in plain English, flagging anything that looks off.",
     },
     {
         match: (p) => p.startsWith("/ai-tools/invoice-checker"),
-        icon: ReceiptText, eyebrow: "Invoice Checker",
-        title: "Catch Every Overcharge",
+        icon: ReceiptText, eyebrow: "Aged Care Invoice Checker",
+        title: "Spot Charges Worth Questioning",
         body: "Wayly reads your Support at Home invoice and flags double charges, wrong rates and fees that shouldn't be there, before the money leaves your account.",
     },
     {
@@ -76,7 +76,7 @@ const CONTEXT = [
     },
     {
         match: (p) => p.startsWith("/ai-tools/care-plan-reviewer") || p.startsWith("/ai-tools/support-plan-reviewer"),
-        icon: ClipboardList, eyebrow: "Care Plan Reviewer",
+        icon: ClipboardList, eyebrow: "Support at Home Care Plan Reviewer",
         title: "Review Your Care Plan",
         body: "Wayly reviews your Support at Home care plan and highlights gaps, so you receive every bit of support you're entitled to.",
     },
@@ -115,13 +115,13 @@ const DEFAULT_CONTEXT = {
 // --- Rotating premium re-prompts (each a different offering) -----------------
 const ROTATION = [
     {
-        icon: FileText, eyebrow: "Statement Decoder",
-        title: "Statements, Decoded",
+        icon: FileText, eyebrow: "Support at Home Statement Explainer",
+        title: "Statements, Explained",
         body: "Wayly reads your Support at Home statement line by line and tells you what every charge really means, in seconds.",
     },
     {
-        icon: ReceiptText, eyebrow: "Invoice Checker",
-        title: "Catch Every Overcharge",
+        icon: ReceiptText, eyebrow: "Aged Care Invoice Checker",
+        title: "Spot Charges Worth Questioning",
         body: "Upload a Support at Home invoice and Wayly flags double charges, wrong rates and fees that shouldn't be there.",
     },
     {
@@ -130,12 +130,12 @@ const ROTATION = [
         body: "Compare your Support at Home provider's prices against the market, so you can spot when something is too high.",
     },
     {
-        icon: Calculator, eyebrow: "Budget Calculator",
+        icon: Calculator, eyebrow: "Support at Home Budget Calculator",
         title: "See Your Whole Budget",
         body: "Wayly maps your Support at Home funding, spending and what's left over, so there are no end-of-quarter surprises.",
     },
     {
-        icon: ClipboardList, eyebrow: "Care Plan Reviewer",
+        icon: ClipboardList, eyebrow: "Support at Home Care Plan Reviewer",
         title: "Review Your Care Plan",
         body: "Wayly reviews your Support at Home care plan and highlights the gaps, so you get the support you're entitled to.",
     },

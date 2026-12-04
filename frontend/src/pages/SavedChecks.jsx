@@ -32,7 +32,7 @@ export default function SavedChecks() {
     const reopenHref = (r) =>
         r.type === "invoice"
             ? `/ai-tools/invoice-checker?r=${encodeURIComponent(r.token)}`
-            : `/ai-tools/statement-decoder?r=${encodeURIComponent(r.id)}`;
+            : `/ai-tools/statement-explainer?r=${encodeURIComponent(r.id)}`;
 
     return (
         <div className="min-h-screen bg-kindred">
@@ -60,7 +60,7 @@ export default function SavedChecks() {
                             <Link to="/ai-tools/invoice-checker" className="inline-flex items-center gap-1.5 rounded-full bg-primary-k text-white px-5 py-2.5 text-sm font-semibold hover:bg-[#091D33]">
                                 <ReceiptText className="h-4 w-4" /> Check an invoice
                             </Link>
-                            <Link to="/ai-tools/statement-decoder" className="inline-flex items-center gap-1.5 rounded-full border border-primary-k/30 bg-surface px-5 py-2.5 text-sm font-semibold text-primary-k hover:bg-surface-2">
+                            <Link to="/ai-tools/statement-explainer" className="inline-flex items-center gap-1.5 rounded-full border border-primary-k/30 bg-surface px-5 py-2.5 text-sm font-semibold text-primary-k hover:bg-surface-2">
                                 <FileText className="h-4 w-4" /> Decode a statement
                             </Link>
                         </div>

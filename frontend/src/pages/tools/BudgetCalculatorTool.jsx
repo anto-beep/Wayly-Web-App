@@ -209,7 +209,7 @@ export default function BudgetCalculatorTool() {
                 <SeoHead {...SEO.toolBudgetCalculator} jsonLd={_toolJsonLd(SEO.toolBudgetCalculator)} />
                 <MarketingHeader />
                 <ToolHero toolKey="budget-calculator" wide />
-                <ToolGate toolName="Budget Calculator">
+                <ToolGate toolKey="budget-calculator">
                     <ScreenshotBudget />
                 </ToolGate>
                 <BudgetSampleResult />
@@ -578,7 +578,7 @@ export default function BudgetCalculatorTool() {
                                 <p className="text-sm text-muted-k mt-1">Wayly tracks your real spend against this budget every day, alerts you to rollover risk, and watches your lifetime cap.</p>
                                 <div className="mt-3 flex items-center gap-3 flex-wrap">
                                     <Link to="/signup" className="text-sm bg-primary-k text-white rounded-lg px-5 py-2.5 hover:bg-[#091D33]">Start free trial</Link>
-                                    <Link to="/ai-tools/statement-decoder" className="text-sm text-primary-k underline inline-flex items-center gap-1">
+                                    <Link to="/ai-tools/statement-explainer" className="text-sm text-primary-k underline inline-flex items-center gap-1">
                                         Decode a statement <ArrowRight className="h-3.5 w-3.5" />
                                     </Link>
                                 </div>

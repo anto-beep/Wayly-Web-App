@@ -68,11 +68,11 @@ export default function CarePlanSampleResult() {
     return (
         <ToolSampleShell
             testid="careplan-sample-output"
-            titleLead="See What a Support Plan Review"
+            titleLead="See What a Care Plan Review"
             titleAccent="Turns Up"
-            description="A worked example from a real Classification 6 support plan. This is exactly what the reviewer shows you: a plain-English read of the plan, then every point worth raising, rates above the midpoint, gaps against the plan's own goals, and mandatory items missing, each with the exact question to ask and the rule it sits under."
-            ctaTitle="Review Your Own Support Plan"
-            ctaBody="Upload your Support at Home plan and Wayly checks it against the rules, the Statement of Rights and the budget for the classification, then drafts the questions to raise with your provider."
+            description="A worked example from a real Classification 6 care plan. This is exactly what the reviewer shows you: a plain-English read of the plan, then every point worth raising, rates above the midpoint, gaps against the plan's own goals, and mandatory items missing, each with the exact question to ask and the rule it sits under."
+            ctaTitle="Review Your Own Care Plan"
+            ctaBody="Upload your Support at Home care plan and Wayly checks it against the rules, the Statement of Rights and the budget for the classification, then drafts the questions to raise with your provider."
         >
             <div className="rounded-2xl bg-surface border border-kindred p-6">
                 <div className="flex items-center gap-2">

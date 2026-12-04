@@ -27,7 +27,7 @@ export default function BudgetSampleResult() {
             testid="budget-sample-output"
             titleLead="See Your Support at Home Budget"
             titleAccent="Laid Out Clearly"
-            description="A worked example for a Classification 6 participant. This is exactly what the Budget Calculator shows you: your quarterly budget, the slice the provider takes for care management, what's left for care, and how it splits across the three streams."
+            description="A worked example for a Classification 6 participant. This is exactly what the Support at Home Budget Calculator shows you: your quarterly budget, the slice the provider takes for care management, what's left for care, and how it splits across the three streams."
             ctaTitle="Work Out Your Own Budget In Seconds"
             ctaBody="Pick your classification and Wayly shows your real quarterly budget, your usable funds, rollover room and lifetime cap, then tracks your spend against it on any paid plan."
         >

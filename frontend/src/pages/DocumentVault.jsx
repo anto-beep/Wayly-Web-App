@@ -206,7 +206,7 @@ export default function DocumentVault() {
                     eyebrow="Document Vault"
                     title="All Your Aged-Care Paperwork, in One Place"
                     description="Assessments, statements, care plans, medical letters, correspondence, everything lives here, safely encrypted and always to hand when a provider or clinician asks for it."
-                    whatItDoes="Stores every document by category and lets you send statements straight to the Statement Decoder in one tap."
+                    whatItDoes="Stores every document by category and lets you send statements straight to the Support at Home Statement Explainer in one tap."
                     howToUse={[
                         "Upload PDFs, images, or Word documents, max 25 MB each.",
                         "Tag with a category so it's easy to find later.",

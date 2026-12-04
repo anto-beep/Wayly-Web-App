@@ -95,7 +95,7 @@ function FinancialCard({ financial, personaFramingParticipantName, participantId
                 </div>
             ) : (
                 <p className="relative text-sm text-white/80">
-                    Run the Budget Calculator or upload a statement to see {personaFramingParticipantName}&apos;s live position.
+                    Run the Support at Home Budget Calculator or upload a statement to see {personaFramingParticipantName}&apos;s live position.
                 </p>
             )}
         </section>
@@ -103,14 +103,14 @@ function FinancialCard({ financial, personaFramingParticipantName, participantId
 }
 
 const ARTEFACT_META = {
-    statement: { icon: FileText, label: "Statement Decoder", tint: "sage" },
-    invoice_check: { icon: Receipt, label: "Invoice Checker", tint: "clay" },
-    care_plan_review: { icon: ClipboardList, label: "Support Plan Reviewer", tint: "teal" },
+    statement: { icon: FileText, label: "Support at Home Statement Explainer", tint: "sage" },
+    invoice_check: { icon: Receipt, label: "Aged Care Invoice Checker", tint: "clay" },
+    care_plan_review: { icon: ClipboardList, label: "Support at Home Care Plan Reviewer", tint: "teal" },
     classification_check: { icon: ListChecks, label: "Classification Check", tint: "primary" },
-    contribution_estimate: { icon: TrendingUp, label: "Contribution Estimator", tint: "primary" },
-    letter: { icon: Mail, label: "Letters & Follow-ups", tint: "clay" },
+    contribution_estimate: { icon: TrendingUp, label: "Support at Home Contribution Estimator", tint: "primary" },
+    letter: { icon: Mail, label: "Aged Care Letters & Follow-ups", tint: "clay" },
     price_check: { icon: DollarSign, label: "Price Checker", tint: "teal" },
-    budget_projection: { icon: TrendingUp, label: "Budget Calculator", tint: "sage" },
+    budget_projection: { icon: TrendingUp, label: "Support at Home Budget Calculator", tint: "sage" },
 };
 
 const ARTEFACT_CTA = {

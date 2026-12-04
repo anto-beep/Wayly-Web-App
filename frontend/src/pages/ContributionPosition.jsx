@@ -467,7 +467,7 @@ function PensionChangeModal({ pid, currentStatus, onClose, onCommitted }) {
                             {preview.no_prior_projection ? (
                                 <p className="text-xs text-primary-k/60 bg-amber-50 border border-amber-100 p-3 rounded-lg" data-testid="ce3-pension-wizard-no-projection">
                                     You haven&apos;t saved a contribution estimate yet, so we can&apos;t show an exact impact.
-                                    Save an estimate first using the Contribution Estimator, then come back here.
+                                    Save an estimate first using the Support at Home Contribution Estimator, then come back here.
                                 </p>
                             ) : (
                                 <div className="grid grid-cols-3 gap-2 text-xs">

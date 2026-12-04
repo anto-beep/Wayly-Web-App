@@ -405,10 +405,10 @@ export default function CarePlanDetail() {
             <div className="mt-4 flex items-start justify-between gap-3 flex-wrap">
                 <div className="min-w-0">
                     <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-k">
-                        Support Plan Review
+                        Care Plan Review
                     </div>
                     <h1 className="text-3xl font-serif tracking-tight text-primary-k mt-1">
-                        {plan.provider_name ? toTitleCase(plan.provider_name) : "Support Plan"}
+                        {plan.provider_name ? toTitleCase(plan.provider_name) : "Care Plan"}
                     </h1>
                     <div className="flex flex-wrap items-center gap-2 mt-3 text-xs">
                         <span

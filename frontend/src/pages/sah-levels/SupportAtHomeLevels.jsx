@@ -28,7 +28,7 @@ export default function SupportAtHomeLevels() {
     const faqs = [
         { q: "How many Support at Home levels are there?", a: "Eight ongoing classifications run from Level 1 to Level 8, with annual funding from $11,031.56 at Level 1 to $80,294.00 at Level 8 (effective 1 October 2026). Four extra transitioned levels exist for people who moved across from a Home Care Package." },
         { q: "Who decides which Support at Home level you are on?", a: "An assessor through the Single Assessment System, using the Integrated Assessment Tool. You start the process by calling My Aged Care on 1800 200 422. The assessor visits at home or in hospital, looks at daily tasks, mobility, health and goals, and recommends a classification." },
-        { q: "Can my Support at Home level change?", a: "Yes. If needs grow you can request a support plan review through My Aged Care. The Wayly Classification Self-Check helps you decide whether to ask for one, and Wayly Letters & Follow-ups drafts the formal request." },
+        { q: "Can my Support at Home level change?", a: "Yes. If needs grow you can request a support plan review through My Aged Care. The Support at Home Classification Level Checker helps you decide whether to ask for one, and Aged Care Letters & Follow-ups drafts the formal request." },
         { q: "Are these levels paid quarterly or annually?", a: "Each level's annual budget is paid as a quarterly budget. You get the full quarter's amount at the start of the quarter, with 10% set aside for care management." },
         { q: "What happens to unspent funding at the end of a quarter?", a: "You can carry over the higher of $1,000 or 10% of the quarterly budget to the next quarter. Anything above that is returned to the system." },
     ];
@@ -104,17 +104,17 @@ export default function SupportAtHomeLevels() {
                 <div className="mt-12 grid sm:grid-cols-3 gap-4">
                     <Link to="/ai-tools/classification-self-check" className="bg-surface border border-kindred rounded-2xl p-5 hover:border-primary-k transition-colors" data-testid="link-classification-tool">
                         <ClipboardCheck className="h-5 w-5 text-primary-k" />
-                        <div className="font-heading text-lg text-primary-k mt-2">Classification Self-Check</div>
+                        <div className="font-heading text-lg text-primary-k mt-2">Support at Home Classification Level Checker</div>
                         <div className="text-sm text-muted-k mt-1">Seven questions to see if your parent&apos;s level still matches their needs.</div>
                     </Link>
                     <Link to="/ai-tools/budget-calculator" className="bg-surface border border-kindred rounded-2xl p-5 hover:border-primary-k transition-colors" data-testid="link-budget-tool">
                         <Calculator className="h-5 w-5 text-primary-k" />
-                        <div className="font-heading text-lg text-primary-k mt-2">Budget Calculator</div>
+                        <div className="font-heading text-lg text-primary-k mt-2">Support at Home Budget Calculator</div>
                         <div className="text-sm text-muted-k mt-1">See how your quarterly budget is being spent across the three streams.</div>
                     </Link>
-                    <Link to="/ai-tools/statement-decoder" className="bg-surface border border-kindred rounded-2xl p-5 hover:border-primary-k transition-colors" data-testid="link-decoder-tool">
+                    <Link to="/ai-tools/statement-explainer" className="bg-surface border border-kindred rounded-2xl p-5 hover:border-primary-k transition-colors" data-testid="link-decoder-tool">
                         <FileSearch className="h-5 w-5 text-primary-k" />
-                        <div className="font-heading text-lg text-primary-k mt-2">Statement Decoder</div>
+                        <div className="font-heading text-lg text-primary-k mt-2">Support at Home Statement Explainer</div>
                         <div className="text-sm text-muted-k mt-1">Upload a monthly statement and Wayly flags anomalies in plain English.</div>
                     </Link>
                 </div>
@@ -134,8 +134,8 @@ export default function SupportAtHomeLevels() {
                 <section className="mt-14" data-testid="hub-related">
                     <h2 className="font-heading text-xl text-primary-k tracking-tight">Related Guides</h2>
                     <ul className="mt-3 space-y-2 text-sm">
-                        <li><Link className="text-primary-k underline" to="/resources/articles/wayly-classification-self-check-support-at-home-levels">Wayly Classification Self-Check</Link></li>
-                        <li><Link className="text-primary-k underline" to="/resources/articles/wayly-budget-calculator-support-at-home-quarterly-budget">Wayly Budget Calculator: how the quarterly budget works</Link></li>
+                        <li><Link className="text-primary-k underline" to="/resources/articles/wayly-classification-self-check-support-at-home-levels">Support at Home Classification Level Checker</Link></li>
+                        <li><Link className="text-primary-k underline" to="/resources/articles/wayly-budget-calculator-support-at-home-quarterly-budget">Support at Home Budget Calculator: how the quarterly budget works</Link></li>
                         <li><Link className="text-primary-k underline" to="/resources/articles/support-at-home-costs-and-contributions">Support at Home costs and contributions</Link></li>
                         <li data-testid="hub-related-chsp"><Link className="text-primary-k underline" to="/chsp/vs-support-at-home">On CHSP, not Support at Home? See how the two programs compare</Link></li>
                     </ul>

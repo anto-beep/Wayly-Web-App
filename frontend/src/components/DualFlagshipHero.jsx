@@ -30,9 +30,9 @@ const COPY = {
     caregiver: {
         eyebrow: "Aged Care, Made Clear",
         headline: "Read the statement. Check the invoice. Pay with confidence.",
-        subhead: "Wayly is the calm command centre for aged care: decode any statement or invoice, catch overcharges before you pay, track every dollar of funding, compare providers and get plain-English answers to anything, all in one place.",
-        flagship_statement_sub: "Upload the monthly statement. Get a plain-English breakdown of every stream, every rate, every flag.",
-        flagship_invoice_sub: "Upload the contribution invoice. Wayly runs the C1 to C12 rule engine and tells you what to raise before you pay.",
+        subhead: "Wayly is the calm home for your aged care admin: understand any statement or invoice, spot charges worth questioning before you pay, track every dollar of funding, compare providers and get plain-English answers to anything, all in one place.",
+        flagship_statement_sub: "Upload the monthly statement. Get a plain-English breakdown of every stream, every rate, and anything worth checking.",
+        flagship_invoice_sub: "Upload the contribution invoice. Wayly checks it against the program rules and tells you what to raise before you pay.",
     },
     participant: {
         eyebrow: "Aged Care, Made Clear",
@@ -98,17 +98,17 @@ export default function DualFlagshipHero() {
                     </p>
                 </Reveal>
 
-                {/* Dual-flagship card row, Statement Decoder + Invoice Checker */}
+                {/* Dual-flagship card row, Support at Home Statement Explainer + Aged Care Invoice Checker */}
                 <div className="mt-10 grid lg:grid-cols-2 gap-5" data-testid="dual-flagship-cards">
                     <FlagshipCard
                         testid="hero-flagship-statement-decoder"
                         Icon={FileSearch}
                         eyebrow="Free"
-                        title="Statement Decoder"
+                        title="Support at Home Statement Explainer"
                         sub={copy.flagship_statement_sub}
-                        note="1 free decode every 120 days. Unlimited with a Wayly plan."
-                        cta="Decode a statement"
-                        to="/ai-tools/statement-decoder"
+                        note="1 free statement every 120 days. Unlimited with a Wayly plan."
+                        cta="Explain a statement"
+                        to="/ai-tools/statement-explainer"
                         onClick={() => onFlagshipClick("statement_decoder")}
                         accent="teal"
                     />
@@ -116,7 +116,7 @@ export default function DualFlagshipHero() {
                         testid="hero-flagship-invoice-checker"
                         Icon={ReceiptText}
                         eyebrow="7-day free trial"
-                        title="Invoice Checker"
+                        title="Aged Care Invoice Checker"
                         sub={copy.flagship_invoice_sub}
                         cta="Check an invoice"
                         to="/ai-tools/invoice-checker"

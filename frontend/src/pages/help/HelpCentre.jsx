@@ -64,7 +64,7 @@ export default function HelpCentre() {
         <div className="min-h-screen bg-kindred">
             <SeoHead
                 title="Help Centre | Wayly"
-                description="Find answers about using Wayly, plans and billing, the Statement Decoder, Invoice Checker, Ask Wayly, your account and privacy, and the Support at Home program."
+                description="Find answers about using Wayly, plans and billing, the Support at Home Statement Explainer, Aged Care Invoice Checker, Ask Wayly, your account and privacy, and the Support at Home program."
                 path="/help"
                 jsonLd={jsonLd}
             />

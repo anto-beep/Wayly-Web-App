@@ -34,7 +34,7 @@ import {
 import { useTheme } from "@/uxf/theme";
 
 /* =========================================================================
-   CE-2 v1.1, Contribution Estimator
+   CE-2 v1.1, Support at Home Contribution Estimator
    Workstreams C (input form), D (result sections 1-4), E (result 5-8).
    Backend: POST /api/ce2/calculate.
    ========================================================================= */
@@ -214,7 +214,7 @@ export default function ContributionEstimator() {
             <SeoHead {...SEO.toolContribution} jsonLd={_toolJsonLd(SEO.toolContribution)} />
             <MarketingHeader />
             <ToolHero toolKey="contribution-estimator" wide />
-            <ToolGate toolName="Contribution Estimator"><ScreenshotStatement /></ToolGate>
+            <ToolGate toolKey="contribution-estimator"><ScreenshotStatement /></ToolGate>
             <ContributionSampleResult />
             <ToolWalkthroughVideo slug="contribution-estimator" />
             <section className="max-w-5xl mx-auto px-4 sm:px-8"><ToolExplainer toolKey="contribution-estimator" /></section>
@@ -1206,8 +1206,8 @@ function AlsoWorthKnowing({ result }) {
                             <a href="https://www.servicesaustralia.gov.au/financial-hardship-for-people-getting-aged-care" target="_blank" rel="noopener noreferrer" className="text-primary-k underline" data-testid="ce-hardship-link">Read the criteria on Services Australia.</a>
                         </li>
                         <li className="leading-relaxed">
-                            <strong>Reassessment.</strong>{" If your care needs change, your classification can be reassessed at any time. Wayly's Letters & Follow-ups tool can draft the request for you. "}
-                            <Link to="/ai-tools/letters-and-follow-ups" className="text-primary-k underline">{"Open Letters & Follow-ups"}</Link>
+                            <strong>Reassessment.</strong>{" If your care needs change, your classification can be reassessed at any time. Wayly's Aged Care Letters & Follow-ups tool can draft the request for you. "}
+                            <Link to="/ai-tools/letters-and-follow-ups" className="text-primary-k underline">{"Open Aged Care Letters & Follow-ups"}</Link>
                         </li>
                         {result.show_hcp_comparison === "always" && !result.hcp_comparison && (
                             <li className="leading-relaxed" data-testid="ce-hcp-comparison-hint">

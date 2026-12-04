@@ -30,11 +30,11 @@ const TIERS = [
         href: "/signup?plan=solo",
         highlights: [
             "All nine Wayly tools",
-            "Statement Decoder for monthly statements",
-            "Invoice Checker for contribution invoices",
-            "Budget Calculator with forecast alerts",
-            "Care Plan Reviewer with meeting artefacts",
-            "Classification Self-Check and Reassessment Letter Generator",
+            "Support at Home Statement Explainer for monthly statements",
+            "Aged Care Invoice Checker for contribution invoices",
+            "Support at Home Budget Calculator with forecast alerts",
+            "Support at Home Care Plan Reviewer with meeting artefacts",
+            "Support at Home Classification Level Checker and Aged Care Letters & Follow-ups",
             "Ask Wayly conversational assistant",
             "Data stays in Australia",
         ],
@@ -63,9 +63,9 @@ const TIERS = [
 
 const SECTIONS = [
     {
-        label: "Statement Decoder",
+        label: "Support at Home Statement Explainer",
         rows: [
-            ["Statement Decoder", "Unlimited", "Unlimited", "Unlimited"],
+            ["Support at Home Statement Explainer", "Unlimited", "Unlimited", "Unlimited"],
             ["PDF, photo, DOCX, TXT formats", true, true, true],
             ["Anomaly detection (15 rules)", true, true, true],
             ["Save decoded results to vault", true, true, true],
@@ -76,14 +76,14 @@ const SECTIONS = [
     {
         label: "Tools",
         rows: [
-            ["Statement Decoder", true, true, true],
-            ["Invoice Checker", true, true, true],
-            ["Budget Calculator", true, true, true],
-            ["Provider Price Checker", true, true, true],
-            ["Classification Self-Check", true, true, true],
-            ["Letters & Follow-ups", true, true, true],
-            ["Contribution Estimator", true, true, true],
-            ["Support Plan Reviewer", true, true, true],
+            ["Support at Home Statement Explainer", true, true, true],
+            ["Aged Care Invoice Checker", true, true, true],
+            ["Support at Home Budget Calculator", true, true, true],
+            ["Aged Care Provider Price Checker", true, true, true],
+            ["Support at Home Classification Level Checker", true, true, true],
+            ["Aged Care Letters & Follow-ups", true, true, true],
+            ["Support at Home Contribution Estimator", true, true, true],
+            ["Support at Home Care Plan Reviewer", true, true, true],
             ["Aged Care Q&A", true, true, true],
             ["Ask Wayly (AI chat)", true, true, true],
         ],
@@ -262,7 +262,7 @@ export default function Pricing() {
         ],
         brand: { "@type": "Brand", name: "Wayly" },
         offers: [
-            { "@type": "Offer", name: "Solo", price: String(INDEX1.plans.solo.price_aud), priceCurrency: "AUD", priceSpecification: { "@type": "UnitPriceSpecification", price: String(INDEX1.plans.solo.price_aud), priceCurrency: "AUD", unitText: "MONTH" }, availability: "https://schema.org/InStock", url: "https://wayly.com.au/pricing", description: `All ${TOOL_COUNT} AI tools, unlimited Statement Decoder, one participant. 7-day free trial.`, shippingDetails: _digitalShipping, hasMerchantReturnPolicy: _saasReturnPolicy },
+            { "@type": "Offer", name: "Solo", price: String(INDEX1.plans.solo.price_aud), priceCurrency: "AUD", priceSpecification: { "@type": "UnitPriceSpecification", price: String(INDEX1.plans.solo.price_aud), priceCurrency: "AUD", unitText: "MONTH" }, availability: "https://schema.org/InStock", url: "https://wayly.com.au/pricing", description: `All ${TOOL_COUNT} AI tools, unlimited Support at Home Statement Explainer, one participant. 7-day free trial.`, shippingDetails: _digitalShipping, hasMerchantReturnPolicy: _saasReturnPolicy },
             { "@type": "Offer", name: "Family", price: String(INDEX1.plans.family.price_aud), priceCurrency: "AUD", priceSpecification: { "@type": "UnitPriceSpecification", price: String(INDEX1.plans.family.price_aud), priceCurrency: "AUD", unitText: "MONTH" }, availability: "https://schema.org/InStock", url: "https://wayly.com.au/pricing", description: "Up to four participants, family thread, weekly digest, audit log, household coordination.", shippingDetails: _digitalShipping, hasMerchantReturnPolicy: _saasReturnPolicy },
         ],
     };

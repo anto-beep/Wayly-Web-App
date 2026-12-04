@@ -1,0 +1,46 @@
+{
+  "summary": "NAMING-1 v3 focused retest (web only) of 4 leaks from iteration_426 + 2 follow-on fixes. Logged-out /ai-tools/statement-explainer STILL leaks the legacy 'Statement Decoder' label in the visible Related Help cards ('How the Statement Decoder Works', 'Do I Need an Account to Use the Statement Decoder?') — FIX 1 regression persists. Fixes 2, 3, 4 and the gated-tool ToolGate spot-check all pass. Verified ReportIssue modal decoupling end-to-end on Budget Calculator (modal opens, display label short, POST /support/tickets body carries the stored tool_name). Source review confirms Statement Decoder, Support Plan Reviewer, Classification Self-Check all pass toolLabel (short) + toolName (legacy stored) correctly.",
+  "platforms_tested": ["web"],
+  "backend_issues": { "critical": [], "minor": [] },
+  "frontend_issues": {
+    "web": {
+      "ui_bugs": [
+        {
+          "component": "ToolRelatedLinks on /ai-tools/statement-explainer",
+          "issue": "FIX 1 REGRESSION: Related Help cards still show the legacy name 'Statement Decoder'. Visible strings on the page: 'How the Statement Decoder Works' and 'Do I Need an Account to Use the Statement Decoder?'. Spec says ToolRelatedLinks cards must read fully-qualified e.g. 'How the Support at Home Statement Explainer reads a Support at Home statement'. These are rendered as visible <a> cards (not JSON-LD). The page currently shows 7 ld+json scripts — those are fine; the visible card titles are the bug.",
+          "selector": "a in the 'Related Help' panel on /ai-tools/statement-explainer",
+          "priority": "HIGH"
+        }
+      ],
+      "integration_issues": [],
+      "design_issues": []
+    },
+    "mobile": {
+      "ui_bugs": [],
+      "integration_issues": [],
+      "design_issues": [],
+      "react_native_issues": []
+    }
+  },
+  "parity_issues": [],
+  "test_report_links": [
+    "/app/test_reports/naming_iter427_playwright.py"
+  ],
+  "action_items": [
+    "FIX 1 (STILL OPEN): Replace legacy 'Statement Decoder' copy in the two 'Related Help' link cards on /ai-tools/statement-explainer (the visible ToolRelatedLinks list, NOT the FAQ JSON-LD). Expected fully-qualified copy per spec e.g. 'How the Support at Home Statement Explainer reads a Support at Home statement'. Trace: visible card titles are 'How the Statement Decoder Works' and 'Do I Need an Account to Use the Statement Decoder?'."
+  ],
+  "critical_code_review_comments": [
+    "FIX 4 decoupling verified in source: /app/frontend/src/pages/tools/StatementDecoderTool.jsx:631, CarePlanReviewer.jsx:929+1051, ClassificationCheck.jsx:1215 all pass toolName=<legacy stored> + toolLabel=<short display>. ReportIssueButton.jsx:222 renders {toolLabel || toolName}, and ReportIssueButton.jsx:129 sends toolName (legacy) in the POST — decoupling is correct and intentional.",
+    "ToolGate.jsx:36 resolves displayName correctly (fully-qualified when logged-out, shortName when logged-in).",
+    "CarePlanSampleResult.jsx heading is 'See What a Care Plan Review Turns Up' (no 'Support Plan Review' leak).",
+    "Pricing.jsx:37 Solo highlights now read 'Support at Home Classification Level Checker and Aged Care Letters & Follow-ups' — no 'Reassessment Letter Generator'."
+  ],
+  "updated_files": [],
+  "success_rate": { "backend": "n/a (skipped per request)", "frontend": "83% (5/6 checks pass; FIX 1 fails)" },
+  "test_credentials": "samburke@test.com / CarTest123$ (ACTIVE Family) — login worked, lands on /app, Budget Calculator ran, Report Issue modal opens.",
+  "seed_data_creation": "None.",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "FIX 1 is a VISIBLE regression — not JSON-LD. The two Related Help card titles on /ai-tools/statement-explainer still say 'Statement Decoder'. Search for ToolRelatedLinks data source for statement-explainer. FIX 2, 3, 4 all pass. The invoice-checker spot-check differs from the other gated tools: /ai-tools/invoice-checker does not render ToolGate for logged-out users — it renders the full public invoice-checker UI (free-check). That's a PAGE DESIGN DIFFERENCE, not a regression. The in-app Statement Explainer route is /app/statements/upload — upload-first — so the ReportIssue modal there requires a real upload. I verified the decoupling via Budget Calculator runtime + source review of Statement Decoder / Care Plan Reviewer / Classification Self-Check usages.",
+  "rca of the issue": "FIX 1: Iteration 426 switched the FAQ accordion to JSON-LD only, but the ToolRelatedLinks list on /ai-tools/statement-explainer still ships two visible link cards hard-coded with the legacy 'Statement Decoder' label. The ToolGate heading + hero copy are correct ('Support at Home Statement Explainer'), the regression is isolated to the two Related Help cards."
+}

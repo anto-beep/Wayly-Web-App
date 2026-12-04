@@ -40,7 +40,7 @@ export const GLOSSARY = [
     { term: "Statement of Rights", def: "The 14 rights of every participant under the Aged Care Act 2024. Dignity, autonomy, information, choice, refusal, complaint and others." },
     { term: "Stream", def: "One of three buckets (Clinical, Independence, Everyday Living) that services are categorised into. Streams cannot cross subsidise." },
     { term: "Support at Home", def: "The federal program (effective 1 November 2025) that replaced Home Care Packages." },
-    { term: "Wedge", def: "Industry term for the entry product that gets a customer in the door. For Wayly, the Statement Decoder is the wedge." },
+    { term: "Wedge", def: "Industry term for the entry product that gets a customer in the door. For Wayly, the Support at Home Statement Explainer is the wedge." },
     { term: "Advance Care Directive", def: "A legal document recording a person's wishes for future medical care and end of life preferences. The rules and the exact name differ by state and territory. Not financial or aged care advice." },
     { term: "Allied Health", def: "Clinical services such as occupational therapy, physiotherapy, podiatry, speech pathology and dietetics. Delivered under the Clinical Care stream at no participant contribution." },
     { term: "Care Management Fee", def: "The charge for coordinating a participant's services. Under Support at Home it is capped at 10% of the quarterly budget. Anything higher is not compliant." },
@@ -129,7 +129,7 @@ export const ARTICLES = [
             "New entrants pay up to $135,318.69. Grandfathered participants, those on a package on or before 12 September 2024, pay up to $84,571.66. Both figures are indexed twice a year.",
             "How long does it take to reach the cap? It depends on classification, pension status and service mix. A full pension Classification 4 participant on a typical mix usually pays around $1,200 to $2,000 a year, which works out to between 50 and 70 years to hit the cap. In practice they will never get there.",
             "A self funded Classification 7 participant using a lot of Independence and Everyday Living services can pay $8,000 to $12,000 a year, which means the cap can be reached in 11 to 17 years. That is the situation where lifetime cap planning actually starts to matter.",
-            "Use the Contribution Estimator to see your specific number, and the Budget Calculator to project years to cap.",
+            "Use the Support at Home Contribution Estimator to see your specific number, and the Support at Home Budget Calculator to project years to cap.",
         ],
     },
     {

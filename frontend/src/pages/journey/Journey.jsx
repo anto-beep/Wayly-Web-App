@@ -29,10 +29,10 @@ const STEP_STYLE = {
 
 const STEP_LABELS = {
     persona: "Who is this for",
-    csc:     "Classification Self-Check",
-    ce2:     "Contribution Estimator",
-    budget:  "Budget Calculator",
-    cpr:     "Support Plan Reviewer",
+    csc:     "Support at Home Classification Level Checker",
+    ce2:     "Support at Home Contribution Estimator",
+    budget:  "Support at Home Budget Calculator",
+    cpr:     "Support at Home Care Plan Reviewer",
 };
 
 const STEP_DESCRIPTIONS_PARTICIPANT = {
@@ -386,7 +386,7 @@ function StepList({ journey, onOpen, onSkip, onFinish, saving }) {
                     {journey.variant === "october_2026" && (
                         <div className="mt-5 rounded-xl bg-white/10 border border-white/20 p-4 text-sm text-white/90" data-testid="journey-october-banner">
                             <strong className="text-white">A note for October 2026:</strong>{" "}
-                            Personal-care funding is changing. The Contribution Estimator step below uses the current
+                            Personal-care funding is changing. The Support at Home Contribution Estimator step below uses the current
                             published rates.
                         </div>
                     )}

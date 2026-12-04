@@ -24,8 +24,8 @@ import {
 /** Full index. `quick: true` promotes an item into the shortcut grid. */
 export const DASHBOARD_DESTINATIONS = [
     {
-        label: "Upload a statement", hint: "Decode your monthly Support at Home statement",
-        route: "/ai-tools/statement-decoder", icon: Upload, quick: true,
+        label: "Upload a statement", hint: "Read your monthly Support at Home statement",
+        route: "/ai-tools/statement-explainer", icon: Upload, quick: true,
         concepts: ["statement", "upload"],
         aliases: ["statement decoder", "decode statement", "decode my statement", "read statement", "statement reader"],
         keywords: "upload statement decode read explain understand monthly support at home what does this mean plain english translate scan document new statement add statement",
@@ -68,35 +68,35 @@ export const DASHBOARD_DESTINATIONS = [
 
     // ---- Tools (searchable, not promoted into the shortcut grid) ----
     {
-        label: "Budget & Lifetime Cap Calculator", hint: "Annual budget, allocation and lifetime-cap projection",
+        label: "Support at Home Budget Calculator", hint: "Annual budget, allocation and lifetime-cap projection",
         route: "/ai-tools/budget-calculator", icon: Calculator,
         concepts: ["budget", "calculator"],
         aliases: ["budget and lifetime cap calculator", "budget calculator", "lifetime cap calculator", "cap calculator", "cap tracker", "lifetime cap"],
         keywords: "budget calculator lifetime cap annual budget per stream allocation projection how much funding classification work out calculate caps tracker",
     },
     {
-        label: "Provider Price Checker", hint: "Compare your provider's charge against published medians",
+        label: "Aged Care Provider Price Checker", hint: "Compare your provider's charge against published medians",
         route: "/ai-tools/provider-price-checker", icon: BarChart3,
         concepts: ["compare", "provider"],
         aliases: ["provider price checker", "price checker", "price check", "check prices", "compare prices", "rate checker", "compare providers"],
         keywords: "compare providers price prices pricing rate rates median quality rating switch cheaper better provider versus vs side by side too pricey expensive overpriced find a new provider shop around price check am i paying too much",
     },
     {
-        label: "Classification Self-Check", hint: "See which Support at Home classification is likely for you",
+        label: "Support at Home Classification Level Checker", hint: "See which Support at Home classification is likely for you",
         route: "/ai-tools/classification-self-check", icon: ListChecks,
         concepts: ["classification"],
         aliases: ["classification self check", "classification check", "classification self-check", "level check", "band check", "classification tool"],
         keywords: "classification level band reassessment assessment score higher needs more funding wrong level upgrade downgrade need more help getting worse which level self check",
     },
     {
-        label: "Contribution Estimator", hint: "How much you will actually pay each quarter",
+        label: "Support at Home Contribution Estimator", hint: "How much you will actually pay each quarter",
         route: "/ai-tools/contribution-estimator", icon: ReceiptText,
         concepts: ["contribution", "budget"],
         aliases: ["contribution estimator", "estimate contribution", "contribution calculator", "what will i pay", "my contribution"],
         keywords: "contribution estimate pay cost how much do i pay quarter fee my share means tested out of pocket what will it cost estimator",
     },
     {
-        label: "Support Plan Reviewer", hint: "Check a support plan against your rights",
+        label: "Support at Home Care Plan Reviewer", hint: "Check a care plan against your rights",
         route: "/ai-tools/care-plan-reviewer", icon: ClipboardCheck,
         concepts: ["careplan"],
         aliases: ["support plan reviewer", "care plan reviewer", "review support plan", "review care plan", "plan reviewer", "check my support plan"],
@@ -105,7 +105,7 @@ export const DASHBOARD_DESTINATIONS = [
 
     // ---- Dashboard pages & records ----
     {
-        label: "My statements", hint: "Every statement you have decoded",
+        label: "My statements", hint: "Every statement you have read",
         route: "/app/statements", icon: FileText,
         concepts: ["statement"],
         aliases: ["my statements", "statements", "statement history", "decoded statements"],

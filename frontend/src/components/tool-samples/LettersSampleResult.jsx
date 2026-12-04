@@ -30,7 +30,7 @@ export default function LettersSampleResult() {
             testid="letters-sample-output"
             titleLead="See the Follow-Up Letter"
             titleAccent="Wayly Writes"
-            description="A worked example for a common situation, replying to a provider's fee-increase notice. This is exactly what Letters & Follow-ups hands you: a calm, clear letter that asks the right questions and references your agreement and the rules, ready to copy, download or email."
+            description="A worked example for a common situation, replying to a provider's fee-increase notice. This is exactly what Aged Care Letters & Follow-ups hands you: a calm, clear letter that asks the right questions and references your agreement and the rules, ready to copy, download or email."
             ctaTitle="Draft Your Own Letter"
             ctaBody="Pick a situation, a reply, a complaint, a request, add a few notes, and Wayly drafts a considered letter in the right tone, every time."
         >

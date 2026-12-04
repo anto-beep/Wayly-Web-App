@@ -488,7 +488,9 @@ function App() {
                     <Route path="/verify-email-change" element={<VerifyEmailChange />} />
                     <Route path="/view/:token" element={<SharedParticipantView />} />
                     <Route path="/ai-tools" element={<AIToolsRoute><AIToolsIndex /></AIToolsRoute>} />
-                    <Route path="/ai-tools/statement-decoder" element={<AIToolsRoute><StatementDecoderTool /></AIToolsRoute>} />
+                    <Route path="/ai-tools/statement-explainer" element={<AIToolsRoute><StatementDecoderTool /></AIToolsRoute>} />
+                    {/* NAMING-1 v3 §12.2: statement-decoder renamed to statement-explainer. Old URL redirects (SPA; prod edge should serve a real 301), query params preserved. */}
+                    <Route path="/ai-tools/statement-decoder" element={<StubRedirect to="/ai-tools/statement-explainer" />} />
                     <Route path="/ai-tools/invoice-checker" element={<AIToolsRoute><InvoiceCheckerTool /></AIToolsRoute>} />
                     <Route path="/ai-tools/budget-calculator" element={<AIToolsRoute><BudgetCalculatorTool /></AIToolsRoute>} />
                     <Route path="/ai-tools/provider-price-checker" element={<AIToolsRoute><PriceCheckerTool /></AIToolsRoute>} />

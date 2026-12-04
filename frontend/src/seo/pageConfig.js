@@ -17,7 +17,7 @@ export const SEO = {
     features: {
         title: "Features · Wayly",
         description:
-            "Statement Decoder, Budget Calculator, Classification Self-Check and 5 more tools to make Support at Home (and legacy Home Care Package) admin simpler.",
+            "Support at Home Statement Explainer, Budget Calculator, Classification Level Checker and more tools to make Support at Home (and legacy Home Care Package) admin simpler.",
         path: "/features",
     },
     pricing: {
@@ -83,36 +83,36 @@ export const SEO = {
 
     // ----- AI TOOLS (each is a SoftwareApplication) -----
     toolStatementDecoder: {
-        title: "Decode a Support at Home Statement Free | Wayly",
+        title: "Support at Home Statement Explained | Wayly",
         description:
-            "Decode a Support at Home statement in plain English and spot charges worth questioning. One free decode every 120 days, no signup, unlimited on a Wayly plan.",
-        path: "/ai-tools/statement-decoder",
-        toolName: "Statement Decoder",
+            "Understand your monthly Support at Home statement in plain English, see where your funding went, and find charges worth raising with your provider.",
+        path: "/ai-tools/statement-explainer",
+        toolName: "Support at Home Statement Explainer",
         toolDesc:
-            "Plain-English breakdown of any Australian Support at Home (or Home Care Package) statement. Spot anomalies, double-charges and unfair fees.",
+            "Understand your monthly Support at Home statement in plain English. See what the services and charges mean, where your funding went, and anything worth raising with your provider.",
         howTo: {
-            name: "How to decode a Support at Home statement",
-            description: "Three-step process to understand any aged-care statement.",
+            name: "How to understand your Support at Home statement",
+            description: "Three steps to make sense of any aged care statement.",
             steps: [
-                { name: "Upload statement", text: "Upload your Support at Home or HCP statement (PDF or photo)." },
-                { name: "Review plain-English summary", text: "Wayly shows what each line means and flags possible anomalies." },
-                { name: "Take action", text: "Use Wayly's suggested questions to query unclear charges with your provider." },
+                { name: "Upload statement", text: "Upload your Support at Home or HCP monthly statement (PDF or photo)." },
+                { name: "Review plain-English summary", text: "Wayly explains what each line means and points out anything worth checking." },
+                { name: "Take action", text: "Use Wayly's suggested questions to raise unclear charges with your provider." },
             ],
         },
         faqs: [
             { q: "Does Wayly work with old Home Care Package statements?", a: "Yes. Wayly understands both legacy Home Care Package statements and the new Support at Home statements that replaced them on 1 November 2025." },
             { q: "Is my data shared with my provider?", a: "No. Your statements are private to you and anyone you invite to your Wayly household. Wayly does not share data with providers." },
-            { q: "What anomalies does Wayly flag?", a: "Wayly highlights duplicate charges, fees outside your classification budget, missing rollover credits, services billed during a hospital stay, brokered service premiums, and care management above the 10% quarterly cap." },
+            { q: "What does Wayly point out?", a: "Wayly highlights possible issues worth checking, such as duplicate charges, charges outside your classification budget, missing rollover credits, services billed during a hospital stay, and care management above the 10% quarterly figure." },
         ],
     },
     toolBudgetCalculator: {
-        title: "Budget Calculator: Support At Home Quarterly Budget",
+        title: "Support at Home Budget Calculator | Wayly",
         description:
-            "Estimate your Support at Home quarterly budget by classification, see rollover allowances and plan care spending, works for legacy HCP budgets too.",
+            "Work out your quarterly Support at Home budget, see the funding available to you, and explore how adding a service changes what is left.",
         path: "/ai-tools/budget-calculator",
-        toolName: "Budget Calculator",
+        toolName: "Support at Home Budget Calculator",
         toolDesc:
-            "Estimate your Support at Home quarterly budget by classification level, see what rolls over, and plan care spending across the year.",
+            "See your Support at Home funding based on your classification and circumstances. Work out your quarterly budget, plan your services, and see how different spending changes what you have left.",
         howTo: {
             name: "Plan your Support at Home budget",
             description: "Quick walkthrough of Wayly's budget planner.",
@@ -128,11 +128,11 @@ export const SEO = {
         ],
     },
     toolPriceChecker: {
-        title: "Aged Care Provider Price Checker · Wayly",
+        title: "Aged Care Provider Price Checker | Wayly",
         description:
-            "Compare your aged-care provider's rates against published prices and the Wayly Provider Quality Index. Spot brokered service premiums before they hit your budget.",
+            "Compare what your aged care provider charges against published indicative prices, and understand what is worth asking them about.",
         path: "/ai-tools/provider-price-checker",
-        toolName: "Provider Price Checker",
+        toolName: "Aged Care Provider Price Checker",
         toolDesc:
             "Check your provider's hourly rates against published prices and the Wayly Provider Quality Index, and surface any brokered service premiums.",
         faqs: [
@@ -140,20 +140,20 @@ export const SEO = {
         ],
     },
     toolClassification: {
-        title: "Classification Self-Check: Which Level Fits? | Wayly",
+        title: "Support at Home Classification Level Checker | Wayly",
         description:
-            "Quick self-check tool, answer 10 plain-English questions and Wayly estimates which Support at Home classification (1, 8) you'd likely be assessed at.",
+            "Explore which Support at Home classification level may fit your current needs, and whether it is worth asking about a reassessment.",
         path: "/ai-tools/classification-self-check",
-        toolName: "Classification Self-Check",
+        toolName: "Support at Home Classification Level Checker",
         toolDesc:
             "Estimate your likely Support at Home classification (1, 8) with a 5-minute self-assessment.",
     },
     toolReassessment: {
-        title: "Letters & Follow-ups · Wayly",
+        title: "Letters to Your Aged Care Provider | Wayly",
         description:
-            "Draft a polished letter to My Aged Care, your provider, ACQSC, or the Ombudsman. Wayly matches the tone to the recipient, tracks the reply, and knows when to escalate.",
+            "Write clear letters and emails to your aged care provider about charges, services or a reassessment, and keep track of the replies.",
         path: "/ai-tools/letters-and-follow-ups",
-        toolName: "Letters & Follow-ups",
+        toolName: "Aged Care Letters & Follow-ups",
         toolDesc:
             "Draft letters to My Aged Care, providers, ACQSC, or the Ombudsman. Track responses and escalate on time.",
     },
@@ -167,36 +167,36 @@ export const SEO = {
             "Draft a clear, editable Support at Home reassessment request to My Aged Care in minutes, and organise the next steps.",
     },
     toolContribution: {
-        title: "Contribution Estimator: Support At Home Fees | Wayly",
+        title: "Support at Home Contribution Estimator | Wayly",
         description:
-            "Estimate your Support at Home means-tested contributions before your assessment, Wayly walks you through the income and assets test in plain English.",
+            "Estimate what you may contribute towards Support at Home services, and see how service type and your circumstances change what you pay.",
         path: "/ai-tools/contribution-estimator",
-        toolName: "Contribution Estimator",
+        toolName: "Support at Home Contribution Estimator",
         toolDesc:
             "Estimate your means-tested contributions for Support at Home before assessment.",
     },
     toolCarePlan: {
-        title: "Aged Support Plan Reviewer · Wayly",
+        title: "Support at Home Care Plan Reviewer | Wayly",
         description:
-            "Wayly's AI reviews your aged-care plan, highlights gaps, suggests questions and explains every clinical term, designed for non-clinical family carers.",
+            "Understand the care and services plan from your provider, check it still matches your needs, and prepare questions for your next review.",
         path: "/ai-tools/care-plan-reviewer",
-        toolName: "Support Plan Reviewer",
-        toolDesc: "Plain-English review of any Support at Home or HCP care plan.",
+        toolName: "Support at Home Care Plan Reviewer",
+        toolDesc: "Plain-English review of any Support at Home or HCP care and services plan.",
     },
     toolFamilyCoordinator: {
-        title: "Aged Care Q&A · Wayly",
+        title: "Ask Wayly About Support at Home and Aged Care | Wayly",
         description:
-            "Plain-English answers about the Support at Home program, grounded in the Aged Care Act 2024. A free Wayly tool, no account required.",
+            "Ask questions about aged care, Support at Home funding, contributions and services, and get clear answers in everyday language.",
         path: "/ai-tools/family-coordinator",
         toolName: "Aged Care Q&A",
         toolDesc: "Plain-English answers about the Support at Home program, grounded in the Aged Care Act 2024.",
     },
     toolInvoiceChecker: {
-        title: "Invoice Checker: Check An Aged Care Invoice | Wayly",
+        title: "Aged Care Invoice Checker | Wayly",
         description:
-            "Upload the separate contribution invoice your Support at Home provider sends. Wayly checks it against your funding, expected contribution and the program rules, and flags anything worth raising before you pay.",
+            "Check the invoice from your aged care provider, understand what you are being asked to pay, and find charges worth questioning before you pay it.",
         path: "/ai-tools/invoice-checker",
-        toolName: "Invoice Checker",
+        toolName: "Aged Care Invoice Checker",
         toolDesc:
             "Check the separate contribution invoice your provider sends. Wayly compares it line by line against your funding, expected contribution and program rules.",
         howTo: {

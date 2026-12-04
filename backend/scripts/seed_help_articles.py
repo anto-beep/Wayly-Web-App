@@ -71,7 +71,7 @@ ARTICLES = [
         "- The trial is for **brand-new accounts**. If you have used Wayly before, "
         "reactivating starts your plan straight away rather than giving another free trial.\n"
         "- You can **cancel anytime** during the trial from **Settings → Plan & Billing**.\n"
-        "- The free **Statement Decoder** does not need a trial or an account at all.\n\n"
+        "- The free **Statement Explainer** does not need a trial or an account at all.\n\n"
         "You can always see how many days remain in your trial on your dashboard and in "
         "Settings.",
     ),
@@ -92,7 +92,7 @@ ARTICLES = [
     (
         "wayly-plans-and-pricing", "billing-subscriptions",
         "Wayly Plans and Pricing",
-        "Solo is $24.50 per fortnight and Family is $49.50 per fortnight, both with a 7-day free trial. The Statement Decoder is free to try without signing up.",
+        "Solo is $24.50 per fortnight and Family is $49.50 per fortnight, both with a 7-day free trial. The Statement Explainer is free to try without signing up.",
         ["pricing", "plans", "solo", "family"], [],
         "Wayly offers two paid plans, both with a **7-day free trial** and **cancel "
         "anytime**:\n\n"
@@ -100,7 +100,7 @@ ARTICLES = [
         "| --- | --- | --- |\n"
         "| **Solo** | $24.50 per fortnight | One person managing care for one recipient |\n"
         "| **Family** | $49.50 per fortnight | Families sharing the load (up to 5 members, each with a role-based view) |\n\n"
-        "You can also use the **Statement Decoder for free** without signing up.\n\n"
+        "You can also use the **Statement Explainer for free** without signing up.\n\n"
         "Prices are shown in Australian dollars. For the current details of your own plan, "
         "open **Settings → Plan & Billing**.",
     ),
@@ -119,25 +119,25 @@ ARTICLES = [
     ),
     (
         "how-statement-decoder-works", "statement-decoder",
-        "How the Statement Decoder Works",
+        "How the Support at Home Statement Explainer Works",
         "Upload a provider statement and Wayly reads the line items, flags anomalies, and explains the charges in plain English.",
         ["statement", "decoder", "anomalies"], ["statement-decoder"],
-        "The **Statement Decoder** turns a confusing provider statement into something you "
+        "The **Statement Explainer** turns a confusing provider statement into something you "
         "can actually read.\n\n"
         "1. Upload your statement (PDF or image).\n"
         "2. Wayly extracts the line items and totals.\n"
         "3. It explains each charge in plain English and flags anything that looks unusual, "
         "such as rates above the published rate or unexpected brokered services.\n\n"
-        "The Decoder is a co-pilot: it is highly accurate on figures it extracts correctly, "
+        "The Statement Explainer is a co-pilot: it is highly accurate on figures it extracts correctly, "
         "but **always verify dollar amounts with your provider** before acting. Wayly is not "
         "a substitute for your case manager.",
     ),
     (
         "decoder-no-account", "statement-decoder",
-        "Do I Need an Account to Use the Statement Decoder?",
-        "No. You can try the Statement Decoder for free without signing up. Creating a free account gives you more use and saves your results.",
+        "Do I Need an Account to Use the Support at Home Statement Explainer?",
+        "No. You can try the Statement Explainer for free without signing up. Creating a free account gives you more use and saves your results.",
         ["statement", "decoder", "free"], ["statement-decoder"],
-        "No account is needed to try the **Statement Decoder** — it is free to use.\n\n"
+        "No account is needed to try the **Statement Explainer** — it is free to use.\n\n"
         "- Anonymous use is limited to help keep the free tool available to everyone.\n"
         "- Creating an account lets you save and revisit your results and removes that "
         "limit.\n\n"
@@ -227,10 +227,10 @@ ARTICLES = [
     (
         "wayly-tools-overview", "other-tools",
         "Wayly Tools at a Glance",
-        "A quick tour of Wayly's tools: Statement Decoder, Invoice Checker, Ask Wayly, and the independent Provider Quality Index and Price Checker.",
+        "A quick tour of Wayly's tools: Statement Explainer, Invoice Checker, Ask Wayly, and the independent Provider Quality Index and Price Checker.",
         ["tools", "overview"], [],
         "Here's what each Wayly tool does:\n\n"
-        "- **Statement Decoder** — reads a provider statement and flags anomalies (free to "
+        "- **Statement Explainer** — reads a provider statement and flags anomalies (free to "
         "try).\n"
         "- **Invoice Checker** — reviews an invoice line by line before you accept it.\n"
         "- **Ask Wayly** — plain-English answers about the program and your account.\n"

@@ -282,7 +282,7 @@ export default function PriceCheckerTool() {
                 <CapDeferralNote note={result?.cap_deferral_note} />
             </section>
             <ToolHero toolKey="provider-price-checker" wide />
-            <ToolGate toolName="Provider Price Checker"><ScreenshotStatement /></ToolGate>
+            <ToolGate toolKey="provider-price-checker"><ScreenshotStatement /></ToolGate>
             <PriceSampleResult />
             <ToolWalkthroughVideo slug="provider-price-checker" />
             <section className="max-w-5xl mx-auto px-4 sm:px-8">
@@ -469,7 +469,7 @@ export default function PriceCheckerTool() {
                             </div>
                             <div className="mt-3 text-xs">
                                 <Link to="/ai-tools/contribution-estimator" className="text-primary-k underline inline-flex items-center gap-1" data-testid="pc-ce-link">
-                                    Run full Contribution Estimator <ArrowRight className="h-3 w-3" />
+                                    Run full Support at Home Contribution Estimator <ArrowRight className="h-3 w-3" />
                                 </Link>
                             </div>
                         </div>
@@ -478,7 +478,7 @@ export default function PriceCheckerTool() {
                     {/* Stale CE state prompt (§4.3, >12mo) */}
                     {ceState && isStale(ceState.created_at) && (
                         <div className="bg-clay/10 border border-clay/25 rounded-xl p-4 text-xs text-primary-k" data-testid="pc-ce-stale">
-                            Your Contribution Estimator inputs are from {formatDate(ceState.created_at)}. Contribution rates change each year on 1 July. <Link to="/ai-tools/contribution-estimator" className="underline">Update your inputs</Link> to confirm the current rate applies.
+                            Your Support at Home Contribution Estimator inputs are from {formatDate(ceState.created_at)}. Contribution rates change each year on 1 July. <Link to="/ai-tools/contribution-estimator" className="underline">Update your inputs</Link> to confirm the current rate applies.
                         </div>
                     )}
 
@@ -879,7 +879,7 @@ function ResultCard({ result, onAdmOpen, provider, selectedSnapshot, ceState, in
                 <p className="text-sm text-muted-k mt-1">Wayly compares every line on every statement against the DoH indicative range plus our anonymised network, and tells you the moment something looks off.</p>
                 <div className="mt-3 flex items-center gap-3 flex-wrap">
                     <Link to="/signup" className="text-sm bg-primary-k text-white rounded-lg px-5 py-2.5 hover:bg-[#091D33]" data-testid="pc-signup-cta">Start free trial</Link>
-                    <Link to="/ai-tools/statement-decoder" className="text-sm text-primary-k underline inline-flex items-center gap-1" data-testid="pc-decoder-link">
+                    <Link to="/ai-tools/statement-explainer" className="text-sm text-primary-k underline inline-flex items-center gap-1" data-testid="pc-decoder-link">
                         Decode a full statement <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                 </div>

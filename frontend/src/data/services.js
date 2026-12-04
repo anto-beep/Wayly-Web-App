@@ -44,7 +44,7 @@ export const SERVICES = [
                     "Pet care, including walking dogs or cleaning pet bedding",
                     "Cleaning rooms not used by the participant, for example a flatmate's space",
                 ],
-                note: "If your statement shows cleaning rates above the published median or charges for unfunded work, run a free check with the [Provider Price Checker](/ai-tools/provider-price-checker).",
+                note: "If your statement shows cleaning rates above the published median or charges for unfunded work, run a free check with the [Aged Care Provider Price Checker](/ai-tools/provider-price-checker).",
             },
             {
                 heading: "How the contribution works",
@@ -59,7 +59,7 @@ export const SERVICES = [
                     "Keep the schedule consistent. Same day each week is easier on the participant and the provider.",
                     "Group services where possible. If a personal care worker is in the home, ask whether they can change linen at the end of the visit.",
                     "Track rate creep. Decode each monthly statement and compare the rate per hour over time.",
-                    "Use the [Budget Calculator](/ai-tools/budget-calculator) to see how many cleaning hours your classification can support.",
+                    "Use the [Support at Home Budget Calculator](/ai-tools/budget-calculator) to see how many cleaning hours your classification can support.",
                 ],
             },
             {
@@ -82,8 +82,8 @@ export const SERVICES = [
         related: [
             { href: "/services/personal-care", label: "Personal care", sub: "Becomes fully government funded on 1 October 2026" },
             { href: "/services/gardening", label: "Gardening", sub: "What it covers and what it does not" },
-            { href: "/ai-tools/provider-price-checker", label: "Provider Price Checker", sub: "Compare your hourly rate against the network median" },
-            { href: "/ai-tools/budget-calculator", label: "Budget Calculator", sub: "Project your quarterly cleaning capacity" },
+            { href: "/ai-tools/provider-price-checker", label: "Aged Care Provider Price Checker", sub: "Compare your hourly rate against the network median" },
+            { href: "/ai-tools/budget-calculator", label: "Support at Home Budget Calculator", sub: "Project your quarterly cleaning capacity" },
         ],
     },
     {
@@ -140,7 +140,7 @@ export const SERVICES = [
         related: [
             { href: "/services/cleaning", label: "Cleaning", sub: "Light domestic help inside the home" },
             { href: "/services/personal-care", label: "Personal care", sub: "Showering, dressing, and daily routines" },
-            { href: "/ai-tools/budget-calculator", label: "Budget Calculator", sub: "Project how much your quarterly budget covers" },
+            { href: "/ai-tools/budget-calculator", label: "Support at Home Budget Calculator", sub: "Project how much your quarterly budget covers" },
         ],
     },
     {
@@ -174,7 +174,7 @@ export const SERVICES = [
                     "Errands the participant could safely manage themselves",
                     "Petrol reimbursement to family members who drive privately",
                 ],
-                note: "Some statements show short trips charged at a one hour minimum. Decode your statement with the [Statement Decoder](/ai-tools/statement-decoder) to catch this pattern early.",
+                note: "Some statements show short trips charged at a one hour minimum. Decode your statement with the [Support at Home Statement Explainer](/ai-tools/statement-explainer) to catch this pattern early.",
             },
             {
                 heading: "How transport is charged",
@@ -199,7 +199,7 @@ export const SERVICES = [
         related: [
             { href: "/services/social-support", label: "Social support", sub: "Companionship and group activities" },
             { href: "/services/personal-care", label: "Personal care", sub: "Daily routines and dignity support" },
-            { href: "/ai-tools/statement-decoder", label: "Statement Decoder", sub: "Catch transport pricing surprises" },
+            { href: "/ai-tools/statement-explainer", label: "Support at Home Statement Explainer", sub: "Catch transport pricing surprises" },
         ],
     },
     {
@@ -252,7 +252,7 @@ export const SERVICES = [
         related: [
             { href: "/services/cleaning", label: "Cleaning", sub: "Light domestic help in the home" },
             { href: "/services/transport", label: "Transport", sub: "Grocery and appointment trips" },
-            { href: "/ai-tools/budget-calculator", label: "Budget Calculator", sub: "Project how meals fit your quarterly budget" },
+            { href: "/ai-tools/budget-calculator", label: "Support at Home Budget Calculator", sub: "Project how meals fit your quarterly budget" },
         ],
     },
     {
@@ -302,14 +302,14 @@ export const SERVICES = [
             },
         ],
         faqs: [
-            { q: "How does the personal care change affect my budget?", a: "Your quarterly Independence budget will support more hours from October 2026 because personal care no longer reduces the available pool. Use the Budget Calculator from October to project your new capacity." },
+            { q: "How does the personal care change affect my budget?", a: "Your quarterly Independence budget will support more hours from October 2026 because personal care no longer reduces the available pool. Use the Support at Home Budget Calculator from October to project your new capacity." },
             { q: "Will my provider notify me of the change?", a: "Yes. Providers must reflect the new contribution rate on the statement immediately. If your October statement still shows a contribution on personal care lines, raise it with your case manager." },
             { q: "Are private personal care arrangements affected?", a: "No. The change only applies to services delivered through your registered Support at Home provider. Privately paid carers are unchanged." },
         ],
         related: [
             { href: "/policy/personal-care-free-1-october-2026", label: "Personal care policy explainer", sub: "Full detail of the 1 October 2026 change" },
             { href: "/services/nursing", label: "Nursing", sub: "Clinical Care stream, fully government funded" },
-            { href: "/ai-tools/contribution-estimator", label: "Contribution Estimator", sub: "See your contribution rate for each service" },
+            { href: "/ai-tools/contribution-estimator", label: "Support at Home Contribution Estimator", sub: "See your contribution rate for each service" },
         ],
     },
     {
@@ -341,7 +341,7 @@ export const SERVICES = [
                 paragraphs: [
                     "Nursing must be written into the participant's care plan. A GP referral is helpful but not always required. Your case manager arranges the nurse visit schedule and which Clinical Care provider attends. Nursing visits run from 30 to 90 minutes depending on the task.",
                 ],
-                note: "If your monthly statement shows charges in the Clinical Care section for items that look more like personal care, run a check with the [Statement Decoder](/ai-tools/statement-decoder).",
+                note: "If your monthly statement shows charges in the Clinical Care section for items that look more like personal care, run a check with the [Support at Home Statement Explainer](/ai-tools/statement-explainer).",
             },
             {
                 heading: "Coordinating nursing with the GP and pharmacy",
@@ -357,7 +357,7 @@ export const SERVICES = [
         related: [
             { href: "/services/personal-care", label: "Personal care", sub: "Becomes fully government funded on 1 October 2026" },
             { href: "/services/respite", label: "Respite", sub: "Planned breaks for family carers" },
-            { href: "/ai-tools/care-plan-reviewer", label: "Support Plan Reviewer", sub: "Check your care plan is up to date" },
+            { href: "/ai-tools/care-plan-reviewer", label: "Support at Home Care Plan Reviewer", sub: "Check your care plan is up to date" },
         ],
     },
     {

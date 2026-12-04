@@ -19,7 +19,7 @@ import { ArrowRight, BookOpen, Layers, FileText } from "lucide-react";
 const TOOL_LINKS = {
     "statement-decoder": {
         articleSlug: "wayly-statement-decoder-support-at-home-statement-explained",
-        articleTitle: "How the Wayly Statement Decoder reads a Support at Home statement",
+        articleTitle: "How the Support at Home Statement Explainer reads a Support at Home statement",
         articleSub: "Rule-by-rule walk-through of every audit check",
         pillarHref: "/services/personal-care",
         pillarLabel: "Personal care service",
@@ -30,7 +30,7 @@ const TOOL_LINKS = {
     },
     "budget-calculator": {
         articleSlug: "wayly-budget-calculator-support-at-home-quarterly-budget",
-        articleTitle: "The Wayly Budget Calculator explained",
+        articleTitle: "The Support at Home Budget Calculator explained",
         articleSub: "Quarterly windows, rollover cap, lifetime cap",
         pillarHref: "/support-at-home-levels",
         pillarLabel: "Support at Home levels",
@@ -41,7 +41,7 @@ const TOOL_LINKS = {
     },
     "provider-price-checker": {
         articleSlug: "wayly-provider-price-checker-support-at-home-prices",
-        articleTitle: "Inside the Wayly Provider Price Checker",
+        articleTitle: "Inside the Aged Care Provider Price Checker",
         articleSub: "Network medians and brokered-rate detection",
         pillarHref: "/policy/price-caps-status",
         pillarLabel: "Service price caps status",
@@ -52,13 +52,13 @@ const TOOL_LINKS = {
     },
     "classification-self-check": {
         articleSlug: "wayly-classification-self-check-support-at-home-levels",
-        articleTitle: "Inside the Wayly Classification Self-Check",
+        articleTitle: "Inside the Support at Home Classification Level Checker",
         articleSub: "How the self-check maps to Levels 1 through 8",
         pillarHref: "/support-at-home-levels",
         pillarLabel: "Support at Home levels",
         pillarSub: "Every classification explained",
         guideHref: "/ai-tools/letters-and-follow-ups",
-        guideLabel: "Letters & Follow-ups",
+        guideLabel: "Aged Care Letters & Follow-ups",
         guideSub: "Draft a request if you need a higher level",
     },
     "reassessment-letter": {

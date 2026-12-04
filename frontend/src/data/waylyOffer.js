@@ -5,11 +5,11 @@
 export const WAYLY_OFFER = {
     free_decode: {
         label: "Decode my statement free",
-        href: "/ai-tools/statement-decoder",
+        href: "/ai-tools/statement-explainer",
         disclosure: "One free statement decode every 120 days. No sign-up or card required.",
     },
     estimator: {
-        label: "Explore the Contribution Estimator",
+        label: "Explore the Support at Home Contribution Estimator",
         href: "/ai-tools/contribution-estimator",
     },
     trial: {
@@ -23,29 +23,29 @@ export const WAYLY_OFFER = {
         disclosure: "Free. No card required.",
     },
     letters: {
-        label: "Explore Letters & Follow-ups",
+        label: "Explore Aged Care Letters & Follow-ups",
         href: "/ai-tools/letters-and-follow-ups",
         disclosure: "Part of the separate 7-day trial. Card required; cancel before your first charge in Settings → Billing.",
     },
     invoice_checker: {
-        label: "Explore the Invoice Checker",
+        label: "Explore the Aged Care Invoice Checker",
         href: "/ai-tools/invoice-checker",
         disclosure: "Part of the separate 7-day trial. Card required. After 7 days, Solo is A$24.50 per fortnight or Family is A$49.50 per fortnight unless you cancel.",
     },
     budget_calculator: {
-        label: "Explore the Budget Calculator",
+        label: "Explore the Support at Home Budget Calculator",
         href: "/ai-tools/budget-calculator",
     },
     price_checker: {
-        label: "Explore the Provider Price Checker",
+        label: "Explore the Aged Care Provider Price Checker",
         href: "/ai-tools/provider-price-checker",
     },
     classification: {
-        label: "Explore the Classification Self-Check",
+        label: "Explore the Support at Home Classification Level Checker",
         href: "/ai-tools/classification-self-check",
     },
     support_plan_reviewer: {
-        label: "Explore the Support Plan Reviewer",
+        label: "Explore the Support at Home Care Plan Reviewer",
         href: "/ai-tools/support-plan-reviewer",
     },
     family_hub: {

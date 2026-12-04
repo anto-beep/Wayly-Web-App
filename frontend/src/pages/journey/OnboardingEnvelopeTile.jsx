@@ -6,7 +6,7 @@
  * Behaviour:
  *   - Fetches /api/journeys/current on mount. If status === "completed",
  *     renders the tile. Otherwise renders nothing.
- *   - Links to /ai-tools/statement-decoder with the journey id in the
+ *   - Links to /ai-tools/statement-explainer with the journey id in the
  *     querystring so the decoder can carry forward context.
  *   - The user can dismiss the tile locally (localStorage flag) without
  *     touching backend state.
@@ -96,15 +96,15 @@ export default function OnboardingEnvelopeTile() {
                 </div>
                 <p className="mt-2 text-sm text-primary-k/85 leading-relaxed">
                     You&apos;ve finished the walk-through. The quarterly pacing view is on its way. In the meantime,
-                    open the Statement Decoder with the details you just captured.
+                    open the Support at Home Statement Explainer with the details you just captured.
                 </p>
                 <div className="mt-3 flex flex-wrap items-center gap-3">
                     <Link
-                        to={`/ai-tools/statement-decoder?journey=${journey.id}`}
+                        to={`/ai-tools/statement-explainer?journey=${journey.id}`}
                         className="inline-flex items-center gap-1 text-sm text-primary-k underline hover:no-underline"
                         data-testid="oj1-envelope-cta"
                     >
-                        Open Statement Decoder <ArrowRight className="h-3.5 w-3.5" />
+                        Open Support at Home Statement Explainer <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                 </div>
             </div>

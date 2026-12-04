@@ -127,7 +127,7 @@ export default function ToolHero({ toolKey, wide = false }) {
                             style={{ borderColor: bannerBorder, color: eyebrowColor }}
                         >
                             {toolKey === "statement-decoder"
-                                ? "1 free decode every 120 days \u00b7 Unlimited with a Wayly plan"
+                                ? "1 free statement every 120 days \u00b7 Unlimited with a Wayly plan"
                                 : "Included in your 7-day free trial"}
                         </span>
                     </div>

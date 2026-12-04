@@ -72,7 +72,7 @@ export const SUPPORT_AT_HOME_LEVELS = [
             "Assistive technology and home modification budgets carried separately",
         ],
         intro: "Level 4 is the most common classification for participants with moderately complex needs. The annual budget of $30,528.15 (effective 1 October 2026) is paid as a quarterly budget of roughly $7,632.",
-        examples: "A typical Level 4 plan funds daily personal care, a weekly cleaner, fortnightly podiatry and physiotherapy, and a quarterly review by an occupational therapist. The Wayly Budget Calculator helps families confirm the plan actually uses the funding rather than leaving an underspend at quarter end.",
+        examples: "A typical Level 4 plan funds daily personal care, a weekly cleaner, fortnightly podiatry and physiotherapy, and a quarterly review by an occupational therapist. The Wayly Support at Home Budget Calculator helps families confirm the plan actually uses the funding rather than leaving an underspend at quarter end.",
     },
     {
         number: 5, slug: "level-5",
@@ -102,7 +102,7 @@ export const SUPPORT_AT_HOME_LEVELS = [
             "Significant respite budget to support family carers",
         ],
         intro: "Level 6 funds high-need home support and is paid as a quarterly budget of roughly $12,365 from the annual amount of $49,461.91 (effective 1 October 2026).",
-        examples: "A Level 6 plan often funds twice-daily personal care, a weekly registered nurse, fortnightly allied health, a weekly cleaner and a regular respite block. The Wayly Statement Decoder is especially useful at this level because the monthly statement runs to dozens of line items.",
+        examples: "A Level 6 plan often funds twice-daily personal care, a weekly registered nurse, fortnightly allied health, a weekly cleaner and a regular respite block. The Wayly Support at Home Statement Explainer is especially useful at this level because the monthly statement runs to dozens of line items.",
     },
     {
         number: 7, slug: "level-7",

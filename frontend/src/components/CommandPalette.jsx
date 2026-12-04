@@ -47,13 +47,13 @@ export default function CommandPalette() {
         { label: "Appearance", to: "/settings/appearance", icon: SettingsIcon },
     ];
     const toolItems = [
-        { label: "Statement Decoder", to: "/ai-tools/statement-decoder", icon: Sparkles },
-        { label: "Budget Calculator", to: "/ai-tools/budget-calculator", icon: Sparkles },
-        { label: "Provider Price Checker", to: "/ai-tools/provider-price-checker", icon: Sparkles },
+        { label: "Support at Home Statement Explainer", to: "/ai-tools/statement-explainer", icon: Sparkles },
+        { label: "Support at Home Budget Calculator", to: "/ai-tools/budget-calculator", icon: Sparkles },
+        { label: "Aged Care Provider Price Checker", to: "/ai-tools/provider-price-checker", icon: Sparkles },
         { label: "Classification Self-check", to: "/ai-tools/classification-self-check", icon: Sparkles },
-        { label: "Letters & Follow-ups", to: "/ai-tools/letters-and-follow-ups", icon: Sparkles },
-        { label: "Contribution Estimator", to: "/ai-tools/contribution-estimator", icon: Sparkles },
-        { label: "Support Plan Reviewer", to: "/ai-tools/care-plan-reviewer", icon: Sparkles },
+        { label: "Aged Care Letters & Follow-ups", to: "/ai-tools/letters-and-follow-ups", icon: Sparkles },
+        { label: "Support at Home Contribution Estimator", to: "/ai-tools/contribution-estimator", icon: Sparkles },
+        { label: "Support at Home Care Plan Reviewer", to: "/ai-tools/care-plan-reviewer", icon: Sparkles },
         { label: "Aged Care Q&A", to: "/ai-tools/family-coordinator", icon: Sparkles },
     ];
     const resourcesItems = [

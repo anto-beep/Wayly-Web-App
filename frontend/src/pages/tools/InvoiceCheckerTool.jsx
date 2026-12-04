@@ -474,11 +474,11 @@ export default function InvoiceCheckerTool() {
                 <SeoHead {...SEO.toolInvoiceChecker} jsonLd={_toolJsonLd(SEO.toolInvoiceChecker)} />
                 <MarketingHeader />
                 <ToolHero toolKey="invoice-checker" wide />
-                <ToolGate toolName="Invoice Checker">
+                <ToolGate toolKey="invoice-checker">
                     <div className="mx-auto max-w-3xl rounded-2xl border border-kindred bg-surface p-8 text-center">
                         <ReceiptText className="h-10 w-10 text-primary-k mx-auto" />
                         <p className="mt-4 text-sm text-muted-k">
-                            Invoice Checker verifies every line on your provider&apos;s contribution invoice, flags anything worth raising, and drafts the question to ask before you pay.
+                            Aged Care Invoice Checker verifies every line on your provider&apos;s contribution invoice, flags anything worth raising, and drafts the question to ask before you pay.
                         </p>
                     </div>
                 </ToolGate>
@@ -617,7 +617,7 @@ export default function InvoiceCheckerTool() {
                     <div className="mt-4">
                         <AutomatedDecisionDisclosure
                             toolName="Invoice Checker"
-                            body="Invoice Checker reads your invoice automatically and compares it against the program rules and what you have told us. It points out things worth checking, but it does not make decisions for you and it can be wrong, so always confirm anything important with your provider."
+                            body="Aged Care Invoice Checker reads your invoice automatically and compares it against the program rules and what you have told us. It points out things worth checking, but it does not make decisions for you and it can be wrong, so always confirm anything important with your provider."
                         />
                     </div>
                 )}
@@ -700,11 +700,11 @@ export default function InvoiceCheckerTool() {
                                 </p>
                                 <div className="mt-4 flex flex-wrap items-center gap-3">
                                     <Link
-                                        to="/ai-tools/statement-decoder"
+                                        to="/ai-tools/statement-explainer"
                                         className="inline-flex items-center gap-1.5 rounded-lg bg-primary-k text-white text-sm font-medium px-4 py-2"
                                         data-testid="inv1-open-statement-decoder"
                                     >
-                                        Open Statement Decoder <ArrowRight className="h-3.5 w-3.5" />
+                                        Open Support at Home Statement Explainer <ArrowRight className="h-3.5 w-3.5" />
                                     </Link>
                                     <button
                                         type="button"
@@ -887,7 +887,7 @@ export default function InvoiceCheckerTool() {
                                 Check another invoice
                             </button>
                             <Link
-                                to="/ai-tools/statement-decoder"
+                                to="/ai-tools/statement-explainer"
                                 className="inline-flex items-center gap-1.5 rounded-lg border border-kindred bg-surface text-primary-k text-sm font-medium px-4 py-2 hover:bg-surface-2"
                                 data-testid="inv1-open-statement-decoder-cross"
                             >
@@ -902,14 +902,14 @@ export default function InvoiceCheckerTool() {
                 </div>
 
                 <div className="mt-8 grid sm:grid-cols-2 gap-4">
-                    <Link to="/ai-tools/statement-decoder" className="bg-[rgba(14,77,82,0.08)] border border-[rgba(14,77,82,0.25)] rounded-xl p-4 hover:bg-[rgba(14,77,82,0.14)] transition-colors" data-testid="inv1-related-statement-decoder">
+                    <Link to="/ai-tools/statement-explainer" className="bg-[rgba(14,77,82,0.08)] border border-[rgba(14,77,82,0.25)] rounded-xl p-4 hover:bg-[rgba(14,77,82,0.14)] transition-colors" data-testid="inv1-related-statement-decoder">
                         <div className="overline">Related tool</div>
-                        <div className="font-heading text-lg text-primary-k mt-1">Statement Decoder →</div>
+                        <div className="font-heading text-lg text-primary-k mt-1">Support at Home Statement Explainer →</div>
                         <p className="mt-1 text-sm text-muted-k">The information-only statement, decoded line by line.</p>
                     </Link>
                     <Link to="/ai-tools/contribution-estimator" className="bg-gold/10 border border-gold/30 rounded-xl p-4 hover:bg-gold/20 transition-colors" data-testid="inv1-related-contribution-estimator">
                         <div className="overline">Related tool</div>
-                        <div className="font-heading text-lg text-primary-k mt-1">Contribution Estimator →</div>
+                        <div className="font-heading text-lg text-primary-k mt-1">Support at Home Contribution Estimator →</div>
                         <p className="mt-1 text-sm text-muted-k">Work out what you should be paying each quarter.</p>
                     </Link>
                 </div>

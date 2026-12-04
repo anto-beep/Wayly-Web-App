@@ -1,5 +1,5 @@
 import React from "react";
-import { Navigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { canonicalFor } from "@/seo/SeoHead";
 
@@ -13,9 +13,15 @@ import { canonicalFor } from "@/seo/SeoHead";
  * server-side 301, this at least tells crawlers to drop the source URL
  * and consolidate ranking signals onto the destination.
  *
+ * Query string and hash are carried across to the destination so campaign
+ * attribution, referral codes and deep-link params survive the redirect
+ * (NAMING-1 v3 §12.2). The canonical stays the clean destination path.
+ *
  * ``to`` is expected to be an in-app path (leading slash).
  */
 export default function StubRedirect({ to }) {
+    const { search, hash } = useLocation();
+    const dest = (to || "/") + (search || "") + (hash || "");
     const canonicalUrl = canonicalFor(to || "/");
     return (
         <>
@@ -23,7 +29,7 @@ export default function StubRedirect({ to }) {
                 <meta name="robots" content="noindex, follow" />
                 <link rel="canonical" href={canonicalUrl} />
             </Helmet>
-            <Navigate to={to} replace />
+            <Navigate to={dest} replace />
         </>
     );
 }

@@ -41,7 +41,7 @@ const SECTIONS = [
     {
         id: "statement-looks-different",
         heading: "Your statement looks different now",
-        body: "Support at Home statements are laid out differently from the old Home Care Package statements, with new service categories and a quarterly budget. If your first statements have been hard to read, that is exactly what Wayly's Statement Decoder is for.",
+        body: "Support at Home statements are laid out differently from the old Home Care Package statements, with new service categories and a quarterly budget. If your first statements have been hard to read, that is exactly what Wayly's Support at Home Statement Explainer is for.",
         cta: true,
     },
 ];

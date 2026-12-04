@@ -10,7 +10,7 @@ const SESSION_KEY = "wayly_help_chat_session_v1";
 
 const PUBLIC_SUGGESTIONS = [
     "What's included in the Family plan?",
-    "How does the Statement Decoder work?",
+    "How does the Support at Home Statement Explainer work?",
     "Do I need to sign up to try it?",
     "What is the Support at Home program?",
 ];
@@ -173,7 +173,7 @@ export default function FloatingHelpChat() {
                                 <p className="text-muted-k text-xs mt-1">
                                     {isAuthed
                                         ? "I can answer questions about your statements, budget, anomalies, and the Support at Home program."
-                                        : "Ask about plans, the Statement Decoder, the Support at Home program, or anything else about Wayly."}
+                                        : "Ask about plans, the Support at Home Statement Explainer, the Support at Home program, or anything else about Wayly."}
                                 </p>
                             </div>
                         )}

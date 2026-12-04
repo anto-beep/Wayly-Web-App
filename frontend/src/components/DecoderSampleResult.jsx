@@ -123,7 +123,7 @@ export default function DecoderSampleResult() {
                         <div className="min-w-0">
                             <p className="font-heading text-lg leading-snug text-white">Free To Try, No Account Needed</p>
                             <p className="mt-1 text-sm leading-relaxed text-white/85">
-                                Your first decode is free. After that it is one free decode every 120 days, or unlimited
+                                Your first statement is free. After that it is 1 free statement every 120 days, or unlimited
                                 on any Wayly plan with a 7-day free trial.
                             </p>
                         </div>
@@ -134,7 +134,7 @@ export default function DecoderSampleResult() {
                             className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-gold px-5 py-3 text-sm font-semibold text-white shadow-sm hover:opacity-90 transition-opacity"
                             data-testid="decoder-sample-decode-cta"
                         >
-                            Decode your own statement <ArrowRight className="h-4 w-4" />
+                            Explain your own statement <ArrowRight className="h-4 w-4" />
                         </a>
                         <Link
                             to="/signup?plan=solo"

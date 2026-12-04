@@ -6,24 +6,24 @@
 
 export const TOOL_CONTENT = {
     "statement-decoder": {
-        name: "Statement Decoder",
-        h1: "Decode Your Support at Home Statement: Free to Try",
+        name: "Statement Explainer",
+        h1: "Support at Home Statement Explainer",
         heroCtas: [
-            { label: "Decode a statement free", href: "#decode", primary: true },
+            { label: "Explain my statement for free", href: "#decode", primary: true },
             { label: "Try Wayly free for 7 days", href: "/signup?plan=solo", primary: false },
         ],
         heroOneLiner:
-            "Upload a Support at Home statement (formerly a Home Care Package) and get a plain-English read on every charge, with anything unusual flagged for you.",
+            "Upload your monthly Support at Home statement (formerly a Home Care Package) and Wayly explains the services, charges and contributions in plain English, then points out anything worth raising with your provider.",
         whatItDoes: [
             "Your monthly Support at Home statement lists the services you received, what the government paid, and what you contributed. It is meant to be clear, but the line items, service IDs and contribution rates can be hard to follow.",
-            "Statement Decoder reads your statement and explains it in plain English. It tells you what each charge is for, which service category it sits in (clinical, independence or everyday living), and how your contribution was worked out. Clinical care should show a $0 contribution, so if it does not, the tool points that out.",
+            "Support at Home Statement Explainer reads your statement and explains it in plain English. It tells you what each charge is for, which service category it sits in (clinical, independence or everyday living), and how your contribution was worked out. Clinical care should show a $0 contribution, so if it does not, the tool points that out.",
             "It also flags anything that looks off, like a charge for a service you do not recognise, a contribution rate that seems high for your situation, or a possible duplicate. Flagged items are prompts to ask a question, not conclusions. You always check anything important with your provider or My Aged Care.",
         ],
         howItWorks: [
             { title: "Upload Your Statement", body: "Add a recent monthly statement as a PDF or a clear photo. Your provider must send you one each month." },
             { title: "Wayly Reads It", body: "The tool pulls out each line item, the service category, the price, and your contribution." },
             { title: "See It in Plain English", body: "Every charge is explained in plain words, with clinical, independence and everyday living grouped clearly." },
-            { title: "Review the Flags", body: "Anything unusual is highlighted with a short note on why, so you know what to ask your provider." },
+            { title: "See What's Worth Checking", body: "Anything unusual is highlighted with a short note on why, so you know what to ask your provider." },
         ],
         whatYouNeed: [
             "A recent monthly Support at Home statement (PDF or a clear photo)",
@@ -47,11 +47,12 @@ export const TOOL_CONTENT = {
 
     "budget-calculator": {
         name: "Budget Calculator",
+        h1: "Support at Home Budget Calculator",
         heroOneLiner:
             "Work out what your classification provides each quarter and what is left to spend across your services.",
         whatItDoes: [
             "Under Support at Home, your assessed classification (1 to 8) sets an annual budget that is delivered as four quarterly budgets. Up to 10% of each quarter is set aside for care management, and you can carry over unspent funds up to $1,000 or 10% of the quarter, whichever is greater.",
-            "Budget Calculator helps you see how your quarterly budget breaks down: what goes to care management, what is left for services, and how that might spread across clinical, independence and everyday living supports. It also notes the separate AT-HM scheme for equipment and home modifications, which does not come out of your quarterly budget.",
+            "Support at Home Budget Calculator helps you see how your quarterly budget breaks down: what goes to care management, what is left for services, and how that might spread across clinical, independence and everyday living supports. It also notes the separate AT-HM scheme for equipment and home modifications, which does not come out of your quarterly budget.",
             "All amounts are indicative and indexed each 1 July, so the tool points you to the current Schedule of Subsidies and Supplements for confirmed figures. It is here to help you plan and ask better questions, not to set your budget. Your provider sets your individualised budget.",
         ],
         howItWorks: [
@@ -81,12 +82,13 @@ export const TOOL_CONTENT = {
     },
 
     "classification-self-check": {
-        name: "Classification Self-Check",
+        name: "Classification Level Checker",
+        h1: "Support at Home Classification Level Checker",
         heroOneLiner:
             "Get a sense of which classification level (1 to 8) might apply, based on common assessment indicators.",
         whatItDoes: [
             "Your Support at Home classification (1 to 8) is decided through the Single Assessment System, where a trained assessor looks at your needs, your daily routine and your goals. Wayly cannot make that decision, and neither can this tool.",
-            "Classification Self-Check helps a family understand how classifications generally work and which level might be in the picture, based on common indicators like help needed with daily tasks, mobility, and clinical needs. Lower classifications (1 to 3) suit mostly independent people, mid-range (4 to 6) cover regular personal and household support, and higher (7 to 8) cover complex, often daily, care.",
+            "This tool helps a family understand how classifications generally work and which level might be in the picture, based on common indicators like help needed with daily tasks, mobility, and clinical needs. Lower classifications (1 to 3) suit mostly independent people, mid-range (4 to 6) cover regular personal and household support, and higher (7 to 8) cover complex, often daily, care.",
             "This is information only, not a substitute for an assessment. It is meant to help you feel prepared for a conversation with My Aged Care, not to predict an outcome.",
         ],
         howItWorks: [
@@ -117,6 +119,7 @@ export const TOOL_CONTENT = {
 
     "provider-price-checker": {
         name: "Provider Price Checker",
+        h1: "Aged Care Provider Price Checker",
         heroOneLiner:
             "Compare what your provider charges for common services against the Department of Health's indicative price ranges.",
         whatItDoes: [
@@ -155,7 +158,7 @@ export const TOOL_CONTENT = {
         heroOneLiner:
             "Tell us what's changed and we'll draft a clear, polite letter for My Aged Care or your provider, including Restorative Care Pathway and care-plan amendment requests.",
         whatItDoes: [
-            "When a parent's care needs a written response, a reassessment request, a fee dispute, a service complaint, a hardship notification, or a formal complaint to a regulator, Letters & Follow-ups drafts the letter for you, matches the tone to the recipient, and keeps every letter in a persistent correspondence log.",
+            "When a parent's care needs a written response, a reassessment request, a fee dispute, a service complaint, a hardship notification, or a formal complaint to a regulator, Aged Care Letters & Follow-ups drafts the letter for you, matches the tone to the recipient, and keeps every letter in a persistent correspondence log.",
             "Pick the situation that fits (twelve on the front door, from 'Mum's condition has changed' through to 'I need to respond to something they sent') and Wayly assembles the right archetype, evidence checklist, and cover-note. You always review the draft before sending. Wayly never sends anything on your behalf.",
             "Every letter is saved. Follow-up dates populate automatically per archetype (14 days for a provider, 28 for MAC, 90 for ACQSC, 42 for the Ombudsman). Missed the response window? The tool surfaces the next step, and, for provider letters, offers to escalate straight to ACQSC with the correspondence chronology already attached.",
         ],
@@ -180,7 +183,7 @@ export const TOOL_CONTENT = {
             { q: "Does Wayly send the letter?", a: "No. The tool drafts; you send. You stay in control of every word and every recipient." },
             { q: "Where do I send it?", a: "The cover note that comes with every letter tells you which channel to use, MAC portal, provider email, ACQSC online form, or postal address. Wayly maintains a directory of national contacts so you don't have to look them up." },
             { q: "What about elder abuse?", a: "That situation opens a guided phone-first pathway, not a letter. Wayly surfaces the 1800ELDERHelp phone line, OPAN advocacy, and (for imminent danger) the police. A written safeguarding record can be built after, but only if you still want one." },
-            { q: "Can I still send a reassessment request?", a: "Yes. That's situation 1 on the front door. Letters & Follow-ups covers everything the old Reassessment Letter tool did, plus every other correspondence scenario families run into." },
+            { q: "Can I still send a reassessment request?", a: "Yes. That's situation 1 on the front door. Aged Care Letters & Follow-ups covers everything the old Reassessment Letter tool did, plus every other correspondence scenario families run into." },
         ],
         ctaHeading: "Every Letter, Every Reply, One Case File",
         ctaBody: "Drafting, follow-ups, and escalation in one place.",
@@ -188,10 +191,11 @@ export const TOOL_CONTENT = {
 
     "letters-and-follow-ups": {
         name: "Letters & Follow-ups",
+        h1: "Aged Care Letters & Follow-ups",
         heroOneLiner:
             "Draft polished letters to My Aged Care, your provider, ACQSC, or the Ombudsman. Track responses and escalate on time.",
         whatItDoes: [
-            "When a parent's care needs a written response, a reassessment request, a fee dispute, a service complaint, a hardship notification, or a formal complaint to a regulator, Letters & Follow-ups drafts the letter for you, matches the tone to the recipient, and keeps every letter in a persistent correspondence log.",
+            "When a parent's care needs a written response, a reassessment request, a fee dispute, a service complaint, a hardship notification, or a formal complaint to a regulator, Aged Care Letters & Follow-ups drafts the letter for you, matches the tone to the recipient, and keeps every letter in a persistent correspondence log.",
             "Pick the situation that fits (twelve on the front door) and Wayly assembles the right archetype, evidence checklist, and cover-note. You always review the draft before sending. Wayly never sends anything on your behalf.",
             "Every letter is saved. Follow-up dates populate automatically per archetype.",
         ],
@@ -223,11 +227,12 @@ export const TOOL_CONTENT = {
 
     "contribution-estimator": {
         name: "Contribution Estimator",
+        h1: "Support at Home Contribution Estimator",
         heroOneLiner:
             "Estimate what you would contribute towards Support at Home services based on your income, your assets, and the service category.",
         whatItDoes: [
             "Under Support at Home, your contribution depends on your income, your assets, and which category a service sits in. Clinical care is fully government funded, no contribution. Independence and everyday living services attract a contribution that scales with your means.",
-            "The Contribution Estimator walks through the common inputs (income, assets, partnered status, and Commonwealth Seniors Health Card status) and shows what your contribution rate is likely to be. It also explains the no-worse-off guarantee, which protects people who transitioned from a Home Care Package or were on the National Priority Queue before 12 September 2024.",
+            "The Support at Home Contribution Estimator walks through the common inputs (income, assets, partnered status, and Commonwealth Seniors Health Card status) and shows what your contribution rate is likely to be. It also explains the no-worse-off guarantee, which protects people who transitioned from a Home Care Package or were on the National Priority Queue before 12 September 2024.",
             "This is an estimate, not an assessment. Services Australia decides your real contribution rate based on your means assessment. The tool exists to help you plan, not to replace that assessment.",
         ],
         howItWorks: [
@@ -258,11 +263,12 @@ export const TOOL_CONTENT = {
     },
 
     "care-plan-reviewer": {
-        name: "Support Plan Reviewer",
+        name: "Care Plan Reviewer",
+        h1: "Support at Home Care Plan Reviewer",
         heroOneLiner: "Paste your care plan and get a plain-English read on what each service does and where the gaps might be.",
         whatItDoes: [
             "A Support at Home care plan lists the services your provider thinks you need, how often you will get them, and who delivers each one. It is the spine of your everyday life with the program, but it is often written in service-codes and acronyms that families find hard to parse.",
-            "Support Plan Reviewer reads your care plan and explains it in plain English. Each service is grouped into clinical, independence or everyday living, and the tool notes anything that looks unusual: a service you would expect to see and don't, hours that look light for your classification, or a service category that is fully missing.",
+            "This tool reads your care plan and explains it in plain English. Each service is grouped into clinical, independence or everyday living, and the tool notes anything that looks unusual: a service you would expect to see and don't, hours that look light for your classification, or a service category that is fully missing.",
             "It does not change your care plan. Only your provider can do that. The tool is here to help you prepare for the conversation: which questions to ask, which goals to revisit, and which services to query.",
         ],
         howItWorks: [
@@ -318,7 +324,7 @@ export const TOOL_CONTENT = {
         faqs: [
             { q: "Is this advice?", a: "No. It is information. For anything that affects your funding, confirm with My Aged Care, your provider, or Services Australia before acting." },
             { q: "Is my conversation private?", a: "Yes. Your chat history is stored in your account and is not shared. See our privacy information for detail." },
-            { q: "Can it answer questions about my specific statement?", a: "For statement-specific questions, the Statement Decoder is more accurate. Use Aged Care Q&A for general questions about the program." },
+            { q: "Can it answer questions about my specific statement?", a: "For statement-specific questions, the Support at Home Statement Explainer is more accurate. Use Aged Care Q&A for general questions about the program." },
             { q: "Does it know about the 1 October 2026 changes?", a: "Yes. Personal care becoming fully government funded, the lifetime cap framework, and the CHSP transition timeline are all in the assistant's working knowledge." },
         ],
         ctaHeading: "Ask Anything About Support at Home",
@@ -326,11 +332,12 @@ export const TOOL_CONTENT = {
     },
     "invoice-checker": {
         name: "Invoice Checker",
+        h1: "Aged Care Invoice Checker",
         heroOneLiner:
             "Upload the separate contribution invoice your provider sends and Wayly checks it against your funding, the current program rules and your expected contribution.",
         whatItDoes: [
             "Your Support at Home provider sends you two documents each month: a statement (information only) and a separate invoice for the contribution you actually pay. The invoice is where overcharging, stale rates and billing errors live, and it carries your dispute and refund rights.",
-            "Invoice Checker reads your invoice line by line and checks eleven things: clinical care contributions should be nil, personal-care contributions dated on or after 1 October 2026 should be nil, care management should be a flat 10% with no separate admin or exit fees, contributions should only be billed after a service is delivered, the total should reconcile to your statement, GST should not appear on ordinary care lines, and no line should be duplicated or priced above your provider's published rate.",
+            "Aged Care Invoice Checker reads your invoice line by line and checks eleven things: clinical care contributions should be nil, personal-care contributions dated on or after 1 October 2026 should be nil, care management should be a flat 10% with no separate admin or exit fees, contributions should only be billed after a service is delivered, the total should match your statement, GST should not appear on ordinary care lines, and no line should be duplicated or priced above your provider's published rate.",
             "Every flag is framed as a question to ask, never an accusation. If a flag is not resolved, Wayly points you to the Aged Care Quality and Safety Commission on 1800 951 822.",
         ],
         howItWorks: [
@@ -342,13 +349,13 @@ export const TOOL_CONTENT = {
         whatYouNeed: [
             "The contribution invoice your provider sent (PDF, photo or screenshot)",
             "Optional: your most recent monthly statement, for a full invoice-to-statement reconciliation",
-            "Optional: a recent Contribution Estimator run, so Wayly can compare against your expected rate",
+            "Optional: a recent Support at Home Contribution Estimator run, so Wayly can compare against your expected rate",
         ],
         whatYouGet: [
             "A plain-language verdict for the whole invoice",
             "A prioritised list of anything worth raising, with the exact question to ask",
             "A clean summary of everything that checked out, so you can see the tool was thorough",
-            "A one-tap bridge to the Letters & Follow-ups tool to draft the query to your provider",
+            "A one-tap bridge to the Aged Care Letters & Follow-ups tool to draft the query to your provider",
         ],
         faqs: [
             { q: "Is the invoice the same as the monthly statement?", a: "No. The monthly statement is information only. The invoice is what you actually pay, and your provider sends it as a separate document. Wayly checks the two against each other when both are available." },

@@ -473,7 +473,7 @@ export default function CarePlanReviewer() {
             <MarketingHeader /><div className="mx-auto max-w-4xl px-6 py-20 flex items-center justify-center text-muted-k"><Loader2 className="h-5 w-5 animate-spin" /></div><ToolRelatedLinks slug="care-plan-reviewer" />
             <Footer /></div>);
     if (access === "blocked") return (<div className="min-h-screen bg-kindred"><SeoHead {...SEO.toolCarePlan} jsonLd={_toolJsonLd(SEO.toolCarePlan)} />
-    <MarketingHeader /><ToolHero toolKey="care-plan-reviewer" wide /><ToolGate toolName="Support Plan Reviewer"><ScreenshotStatement /></ToolGate><CarePlanSampleResult /><ToolWalkthroughVideo slug="care-plan-reviewer" /><section className="max-w-5xl mx-auto px-4 sm:px-8"><ToolExplainer toolKey="care-plan-reviewer" /></section><ToolRelatedLinks slug="care-plan-reviewer" />
+    <MarketingHeader /><ToolHero toolKey="care-plan-reviewer" wide /><ToolGate toolKey="care-plan-reviewer"><ScreenshotStatement /></ToolGate><CarePlanSampleResult /><ToolWalkthroughVideo slug="care-plan-reviewer" /><section className="max-w-5xl mx-auto px-4 sm:px-8"><ToolExplainer toolKey="care-plan-reviewer" /></section><ToolRelatedLinks slug="care-plan-reviewer" />
             <Footer /></div>);
 
     return (
@@ -926,7 +926,7 @@ export default function CarePlanReviewer() {
                             </div>
                         )}
 
-                        <ReportIssueButton variant="inline" toolName="Support Plan Reviewer" toolOutput={fileResult} />
+                        <ReportIssueButton variant="inline" toolName="Support Plan Reviewer" toolLabel="Care Plan Reviewer" toolOutput={fileResult} />
 
                         {access === "allowed" && (
                             <div className="bg-cream border border-kindred rounded-xl p-5" data-testid="cp-save-file-cta">
@@ -1048,7 +1048,7 @@ export default function CarePlanReviewer() {
                             </div>
                         )}
 
-                        <ReportIssueButton variant="inline" toolName="Support Plan Reviewer" toolOutput={result} />
+                        <ReportIssueButton variant="inline" toolName="Support Plan Reviewer" toolLabel="Care Plan Reviewer" toolOutput={result} />
 
                         {/* UXF-1 v3 spec 3.23, automated decision disclosure. */}
                         {isEnabled("uxf_v3.disclosure") && (

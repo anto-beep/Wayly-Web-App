@@ -50,7 +50,7 @@ If your parent's assessed contribution is genuinely beyond what the household ca
 
 It is deliberately not advertised. No provider makes money by telling you about it, and the eligibility tests look intimidating from the outside. This article takes them apart in plain English: who qualifies, the two tests that matter (what you keep each fortnight and what you own), exactly what [form SA462](https://www.servicesaustralia.gov.au/sa462) asks for, and what happens to your contributions while you wait for a decision.
 
-If you are not yet sure what the contribution should even be, start with the [Wayly Contribution Estimator](/ai-tools/contribution-estimator) and our guide on [how much you will actually pay](/resources/articles/how-much-will-i-pay-for-support-at-home). Hardship assistance is the last step, for when the correct, assessed contribution is still unaffordable, not a way around doing the SA456 assessment.`,
+If you are not yet sure what the contribution should even be, start with the [Wayly Support at Home Contribution Estimator](/ai-tools/contribution-estimator) and our guide on [how much you will actually pay](/resources/articles/how-much-will-i-pay-for-support-at-home). Hardship assistance is the last step, for when the correct, assessed contribution is still unaffordable, not a way around doing the SA456 assessment.`,
         sections: [
             {
                 heading: "What financial hardship assistance actually is",
@@ -107,7 +107,7 @@ Only once the assessed contribution is confirmed, and it is still unaffordable, 
 5. **Tell your provider you have applied.** Ask them to **pause collection** of the contributions under review while the claim is assessed.
 6. **Wait for the decision.** Services Australia aims to assess a complete claim **within 28 days** of receiving everything it needs.
 
-If something about the contribution itself looks wrong, not just unaffordable, Wayly's [Letters & Follow-ups](/ai-tools/letters-and-follow-ups) tool drafts the message to your provider or to Services Australia, citing the relevant rule, so you are not staring at a blank page.`,
+If something about the contribution itself looks wrong, not just unaffordable, Wayly's [Aged Care Letters & Follow-ups](/ai-tools/letters-and-follow-ups) tool drafts the message to your provider or to Services Australia, citing the relevant rule, so you are not staring at a blank page.`,
             },
             {
                 heading: "What happens to your contributions while you wait",
@@ -204,7 +204,7 @@ A rate charged above the price you agreed. A service invoiced that was never del
 
 These are provider obligations, not preferences. In May 2026 the government set out new consumer protections for Support at Home and signalled closer regulatory attention to pricing and charging. If your provider will not fix a billing problem, it is a legitimate complaint.
 
-If you are not sure whether a charge is wrong before you raise it, Wayly's Invoice Checker will [check the rates on an invoice](/ai-tools/invoice-checker) against what you were told you would pay.`,
+If you are not sure whether a charge is wrong before you raise it, Wayly's Aged Care Invoice Checker will [check the rates on an invoice](/ai-tools/invoice-checker) against what you were told you would pay.`,
             },
             {
                 heading: "The Order That Usually Works",
@@ -355,7 +355,7 @@ But the prescription and the wraparound services are classified as clinical supp
 
 In plain terms: if an occupational therapist assesses your mother and prescribes a shower chair, that assessment should cost her nothing. If the training to use the equipment safely is billed, that should cost her nothing. The contribution applies to the item, not to the clinician who prescribed it.
 
-If your statement shows a contribution against a prescription, an assessment or a wraparound support line, that is worth questioning before you pay. Wayly's Invoice Checker will [check the rates on an invoice](/ai-tools/invoice-checker), and there is a template to [ask about a charge that looks wrong](/resources/templates/rate-query-letter). For the wider picture of which services carry a contribution, read [what the three streams cover](/resources/articles/three-streams-clinical-independence-everyday-living).`,
+If your statement shows a contribution against a prescription, an assessment or a wraparound support line, that is worth questioning before you pay. Wayly's Aged Care Invoice Checker will [check the rates on an invoice](/ai-tools/invoice-checker), and there is a template to [ask about a charge that looks wrong](/resources/templates/rate-query-letter). For the wider picture of which services carry a contribution, read [what the three streams cover](/resources/articles/three-streams-clinical-independence-everyday-living).`,
             },
             {
                 heading: "AT-HM Funding Expires, And That Should Be On Your Statement",
@@ -363,7 +363,7 @@ If your statement shows a contribution against a prescription, an assessment or 
 
 Funding is generally available for 12 months from the participant signing the service agreement, and it must be shown on the monthly statement. High tier home modifications funding may be extended to 24 months if evidence of progress is given to Services Australia. Participants with specific progressive conditions automatically have 24 months to spend the funds, and can apply for a further 24 month extension, giving 48 months in total.
 
-Your provider is required to indicate when funding expires on the monthly statement. If you cannot find that date on yours, ask for it. An expiry date you did not know about is how a bathroom modification gets quoted, delayed and then unfunded. Wayly's Statement Decoder will [check your statement line by line](/ai-tools/statement-decoder), including the AT-HM lines and expiry dates.`,
+Your provider is required to indicate when funding expires on the monthly statement. If you cannot find that date on yours, ask for it. An expiry date you did not know about is how a bathroom modification gets quoted, delayed and then unfunded. Wayly's Support at Home Statement Explainer will [check your statement line by line](/ai-tools/statement-explainer), including the AT-HM lines and expiry dates.`,
             },
             {
                 heading: "If You Transitioned From A Home Care Package",
@@ -477,25 +477,25 @@ If you want to understand which category a service sits in, the [three streams e
 | 7 | {{quarterly:7}} | {{annual:7}} |
 | 8 | {{quarterly:8}} | {{annual:8}} |
 
-There are also short-term supports: the Restorative Care Pathway, the End-of-Life Pathway and the Assistive Technology and Home Modifications scheme. People who moved across from a Home Care Package keep a transitioned budget. See the [Support at Home levels](/support-at-home-levels) pages for a breakdown of each level, and the [Classification Self-Check](/ai-tools/classification-self-check) to see your likely level.`,
+There are also short-term supports: the Restorative Care Pathway, the End-of-Life Pathway and the Assistive Technology and Home Modifications scheme. People who moved across from a Home Care Package keep a transitioned budget. See the [Support at Home levels](/support-at-home-levels) pages for a breakdown of each level, and the [Support at Home Classification Level Checker](/ai-tools/classification-self-check) to see your likely level.`,
             },
             {
                 heading: "How does the quarterly budget work?",
                 body_md: `Your annual amount is split into 4 quarterly budgets, available from the first day of each quarter. {{pct:care_management}} of each quarterly budget goes to care management. You can carry forward up to $1,000 or 10% of your quarterly budget, whichever is higher. Anything above that is lost at the end of the quarter.
 
-The [Budget & Lifetime Cap Calculator](/ai-tools/budget-calculator) shows how fast you are spending and whether funds may go unused.`,
+The [Support at Home Budget Calculator](/ai-tools/budget-calculator) shows how fast you are spending and whether funds may go unused.`,
             },
             {
                 heading: "What will I pay?",
                 body_md: `Nothing for clinical supports such as nursing and physiotherapy, and since 01/10/2026, nothing for approved personal care. For independence and everyday living services you pay a percentage of each price, set by a Services Australia income and assets assessment. A lifetime cap limits your total contributions.
 
-See [Support at Home contributions explained](/resources/articles/support-at-home-costs-and-contributions) for the rates, and the [Contribution Estimator](/ai-tools/contribution-estimator) for what a typical quarter should cost.`,
+See [Support at Home contributions explained](/resources/articles/support-at-home-costs-and-contributions) for the rates, and the [Support at Home Contribution Estimator](/ai-tools/contribution-estimator) for what a typical quarter should cost.`,
             },
             {
                 heading: "What changed on 01/10/2026?",
                 body_md: `Personal care moved into clinical supports. If it is approved in your support plan and you have funding available, you pay no contribution for personal care delivered on or after 01/10/2026. Your October statement, due by 30/11/2026, should show $0 on those lines.
 
-Read [Personal care is now free under Support at Home](/resources/articles/support-at-home-personal-care-free-1-october-2026), and check your own statement free with the [Statement Decoder](/ai-tools/statement-decoder).`,
+Read [Personal care is now free under Support at Home](/resources/articles/support-at-home-personal-care-free-1-october-2026), and check your own statement free with the [Support at Home Statement Explainer](/ai-tools/statement-explainer).`,
             },
             {
                 heading: "How is Support at Home different from a Home Care Package?",
@@ -505,7 +505,7 @@ If you had a package on or before 12/09/2024, the [no worse off rule](/resources
             },
             {
                 heading: "Are there price caps on Support at Home services?",
-                body_md: `Not yet. Caps were due on 01/07/2026 but were deferred on 19/05/2026. Providers set and publish their own prices, and the government publishes a quarterly National Summary of Support at Home Prices, which the [Provider Price Checker](/ai-tools/provider-price-checker) uses as a guide.
+                body_md: `Not yet. Caps were due on 01/07/2026 but were deferred on 19/05/2026. Providers set and publish their own prices, and the government publishes a quarterly National Summary of Support at Home Prices, which the [Aged Care Provider Price Checker](/ai-tools/provider-price-checker) uses as a guide.
 
 Wayly explains statements in plain English. This article is general information, not financial, legal or clinical advice. Check anything important with your provider, My Aged Care on 1800 200 422, or a qualified professional.`,
             },
@@ -513,7 +513,7 @@ Wayly explains statements in plain English. This article is general information,
         faqs: [
             { q: "Who decides my classification?", a: "Your aged care assessor, through My Aged Care. You cannot choose it yourself." },
             { q: "Is CHSP part of Support at Home?", a: "No. The Commonwealth Home Support Programme is extended to 30/06/2029 and stays separate." },
-            { q: "Can someone check my statement?", a: "Yes. Wayly's free Statement Decoder explains every line in about 60 seconds, with no signup needed." },
+            { q: "Can someone check my statement?", a: "Yes. Wayly's free Support at Home Statement Explainer explains every line in about 60 seconds, with no signup needed." },
         ],
     },
     {
@@ -555,7 +555,7 @@ Wayly explains statements in plain English. This article is general information,
                 heading: "How do I check I am charged correctly?",
                 body_md: `Find your rate on your Services Australia letter and check every invoice line uses it, or shows $0 if you paid no income-tested care fee before. Remember that since 01/10/2026 personal care is fully government funded for everyone, so those lines should be $0 regardless of your cohort.
 
-The [Invoice Checker](/ai-tools/invoice-checker) flags lines that do not match your rate or category, and [Letters & Follow-ups](/ai-tools/letters-and-follow-ups) drafts the message to your provider if something needs correcting.
+The [Aged Care Invoice Checker](/ai-tools/invoice-checker) flags lines that do not match your rate or category, and [Aged Care Letters & Follow-ups](/ai-tools/letters-and-follow-ups) drafts the message to your provider if something needs correcting.
 
 Wayly explains statements in plain English. This article is general information, not financial, legal or clinical advice. Check anything important with your provider, My Aged Care on 1800 200 422, or a qualified professional.`,
             },
@@ -643,7 +643,7 @@ It does not merge CHSP into Support at Home at some later date automatically. Th
                 heading: "What Wayly does about all this",
                 body_md: `Wayly is built for Support at Home participants and family caregivers, so the immediate operational impact of the 20/08/2026 announcement on our tools is small. What changes is the medium term picture: there is no longer a firm 01/07/2027 sunset date for CHSP, and households with one person on CHSP and another on Support at Home will be dealing with two systems for longer.
 
-Practically, that means our Support at Home Invoice Checker and Statement Decoder continue as designed, our CHSP tooling continues with an updated horizon out to 30/06/2029, and the 2026 consultation on long term CHSP design is the thing worth watching.
+Practically, that means our Support at Home Invoice Checker and Support at Home Statement Explainer continue as designed, our CHSP tooling continues with an updated horizon out to 30/06/2029, and the 2026 consultation on long term CHSP design is the thing worth watching.
 
 For the average family, the honest headline is: no drama this month, more certainty for the next three years, and the real financial change coming out of Canberra is the personal care reclassification on 01/10/2026, not this one.`,
             },
@@ -755,9 +755,9 @@ It does not fix invoice quality across the sector. The Aged Care Quality and Saf
             },
             {
                 heading: "What Wayly does with this",
-                body_md: `Wayly's SAH Invoice Checker and Statement Decoder are designed for exactly this kind of transition. Both tools reflect the 01/10/2026 change automatically from that date, and both flag mismatches such as personal care wrongly charged at the old rate, or personal care delivered on 30/09/2026 wrongly shown as free.
+                body_md: `Wayly's SAH Invoice Checker and Support at Home Statement Explainer are designed for exactly this kind of transition. Both tools reflect the 01/10/2026 change automatically from that date, and both flag mismatches such as personal care wrongly charged at the old rate, or personal care delivered on 30/09/2026 wrongly shown as free.
 
-Upload a contribution invoice to the SAH Invoice Checker and Wayly runs it against the rule engine and flags anything to raise before you pay. Upload the monthly statement to the Statement Decoder and Wayly explains it line by line so you can see how the personal care reclassification is being applied. Neither tool is a substitute for Services Australia or your provider. Both exist to give you a second set of eyes on what lands in your inbox.`,
+Upload a contribution invoice to the SAH Invoice Checker and Wayly runs it against the rule engine and flags anything to raise before you pay. Upload the monthly statement to the Support at Home Statement Explainer and Wayly explains it line by line so you can see how the personal care reclassification is being applied. Neither tool is a substitute for Services Australia or your provider. Both exist to give you a second set of eyes on what lands in your inbox.`,
             },
         ],
         howto: {
@@ -880,7 +880,7 @@ When an invoice arrives, before paying: check that it matches the statement, tha
                 heading: "How Wayly's tools work with each document",
                 body_md: `Wayly's two most used tools are built directly around this distinction.
 
-The Statement Decoder takes your monthly statement, parses it line by line, and explains what each entry means in plain English. It flags anything that looks off, including services in the wrong category, contribution rates that do not match your assessed rate, and care management calculated other than at a flat 10%.
+The Support at Home Statement Explainer takes your monthly statement, parses it line by line, and explains what each entry means in plain English. It flags anything that looks off, including services in the wrong category, contribution rates that do not match your assessed rate, and care management calculated other than at a flat 10%.
 
 The SAH Invoice Checker takes your contribution invoice and runs it through Wayly's rule engine. It compares the invoice to your statement, flags contributions that do not reconcile, catches ABN mismatches, and identifies any lines that should be $0.00 but are not. Neither tool is a substitute for Services Australia, your provider, or an aged care advocate.`,
             },
@@ -1305,7 +1305,7 @@ Before 1 October 2026, Dorothy's family contributes 15% of each visit. That is $
 
 From 1 October 2026, that contribution drops to zero. Same visits, same care worker, same provider. The government covers the full cost.
 
-Every household's numbers are different because contribution rates are means tested. A full pensioner pays the lowest rates, while a self funded retiree without a Commonwealth Seniors Health Card can pay up to 50% on Independence services today. The higher your current contribution rate, the bigger your saving from October. If you want to see your own household's numbers, the [Wayly Contribution Estimator](/articles/wayly-contribution-estimator-support-at-home-fees) models contributions for your situation, and our [costs and contributions guide](/articles/support-at-home-costs-and-contributions) explains how the rates work.`,
+Every household's numbers are different because contribution rates are means tested. A full pensioner pays the lowest rates, while a self funded retiree without a Commonwealth Seniors Health Card can pay up to 50% on Independence services today. The higher your current contribution rate, the bigger your saving from October. If you want to see your own household's numbers, the [Wayly Support at Home Contribution Estimator](/articles/wayly-contribution-estimator-support-at-home-fees) models contributions for your situation, and our [costs and contributions guide](/articles/support-at-home-costs-and-contributions) explains how the rates work.`,
             },
             {
                 heading: "There is a second, quieter benefit",
@@ -1331,7 +1331,7 @@ Second, look closely at your October statement when it arrives in November. Ever
 
 Third, check the category labels. Personal care should appear under Clinical Care from October, not under Independence. A service sitting in the wrong category is one of the most common ways families end up paying contributions they do not owe.
 
-If reading the statement line by line sounds like hard work, that is the exact job the [Wayly Statement Decoder](/articles/wayly-statement-decoder-support-at-home-statement-explained) does. Drop in the statement and it checks every line, flags anything still carrying a personal care contribution after 1 October, and drafts the query to your provider for you. Our guide on [how to read your Support at Home statement](/articles/how-to-read-your-support-at-home-statement) walks through the statement format in detail.`,
+If reading the statement line by line sounds like hard work, that is the exact job the [Wayly Support at Home Statement Explainer](/articles/wayly-statement-decoder-support-at-home-statement-explained) does. Drop in the statement and it checks every line, flags anything still carrying a personal care contribution after 1 October, and drafts the query to your provider for you. Our guide on [how to read your Support at Home statement](/articles/how-to-read-your-support-at-home-statement) walks through the statement format in detail.`,
             },
             {
                 heading: "What to do between now and October",
@@ -1339,7 +1339,7 @@ If reading the statement line by line sounds like hard work, that is the exact j
 
 That said, there are three sensible steps to take now.
 
-Review the care plan. If your parent has been holding back on personal care hours because of the contribution cost, October changes that equation. It may be worth talking to your provider about whether the care plan still reflects what your parent actually needs. The [Wayly Budget Calculator](/articles/wayly-budget-calculator-support-at-home-quarterly-budget) can show you how a change in hours fits within the quarterly budget.
+Review the care plan. If your parent has been holding back on personal care hours because of the contribution cost, October changes that equation. It may be worth talking to your provider about whether the care plan still reflects what your parent actually needs. The [Wayly Support at Home Budget Calculator](/articles/wayly-budget-calculator-support-at-home-quarterly-budget) can show you how a change in hours fits within the quarterly budget.
 
 Know your current contribution rate. Dig out the most recent letter from Services Australia that sets out your parent's contribution rates. That letter tells you exactly how much you are paying on personal care today, which is the amount you will stop paying in October.
 
@@ -1416,7 +1416,7 @@ That question deserves a straight answer, and the government's own pages do not 
 
 This article does that. We work through the three service categories, the percentage bands that apply to each cohort, the [income and assets assessment](https://www.servicesaustralia.gov.au/sa456) that decides where you sit, the lifetime cap, and, most importantly, the ways you can legitimately lower what you pay. Every dollar figure on this page is the current post-20-March-2026 indexed number. If you're reading this after 20 September 2026, the caps and thresholds may have moved slightly. Check the "Where these numbers come from" section at the bottom before quoting anything to a provider.
 
-If you'd rather run the numbers on your parent's real situation instead of a worked example, the [Wayly Contribution Estimator](/ai-tools/contribution-estimator) does exactly that. But it helps to understand the rules first.`,
+If you'd rather run the numbers on your parent's real situation instead of a worked example, the [Wayly Support at Home Contribution Estimator](/ai-tools/contribution-estimator) does exactly that. But it helps to understand the rules first.`,
         sections: [
             {
                 heading: "The short answer, in plain English",
@@ -1460,7 +1460,7 @@ If your parent is a full pensioner and it's obvious from the pension itself that
 
 Note two things. First, the difference between a full pensioner and a self-funded retiree on the same care plan is roughly **$8,000 a year**. That is why the assessment matters so much. Second, from 1 October 2026 personal care drops to 0% for everyone. The full pensioner example above falls to about $56 a fortnight from that date. The self-funded retiree drops from about $399 to $256.
 
-These are illustrative numbers only. Your actual rates depend on your provider's published prices (which must sit within the Department of Health's [range](https://www.myagedcare.gov.au)), the care management deduction discussed below, and whether your quarterly budget covers the plan. The [Wayly Contribution Estimator](/ai-tools/contribution-estimator) will do this arithmetic for your parent's specific circumstances.`,
+These are illustrative numbers only. Your actual rates depend on your provider's published prices (which must sit within the Department of Health's [range](https://www.myagedcare.gov.au)), the care management deduction discussed below, and whether your quarterly budget covers the plan. The [Wayly Support at Home Contribution Estimator](/ai-tools/contribution-estimator) will do this arithmetic for your parent's specific circumstances.`,
             },
             {
                 heading: "The Lifetime Cap, and the 'No Worse Off' Principle",
@@ -1624,7 +1624,7 @@ The one thing you cannot do is switch to a provider that is not registered under
 
 **6. Confirm the transfer.** Between the two exit and start dates, confirm with the new provider that they have received your care records, your AT-HM approvals (if any), and any restorative or end-of-life pathway status. Confirm with My Aged Care that the classification and quarterly budget have transferred.
 
-**7. Check the first statement carefully.** The first statement from the new provider is the one most likely to contain teething errors. Line-check it against the care plan. If anything looks off, our [Statement Decoder](/ai-tools/statement-decoder) will spot common issues in about 60 seconds.`,
+**7. Check the first statement carefully.** The first statement from the new provider is the one most likely to contain teething errors. Line-check it against the care plan. If anything looks off, our [Statement Explainer](/ai-tools/statement-explainer) will spot common issues in about 60 seconds.`,
             },
             {
                 heading: "The 70-Day Rule for Unspent Funds",
@@ -1778,7 +1778,7 @@ Support at Home was designed to address all three. It caps care management at a 
                 heading: "The single biggest win: care management is capped at 10%",
                 body_md: `Under the Aged Care Act 2024, no provider can charge more than **10% of the quarterly budget** on care management, regardless of how they label it. Care management now covers everything the provider does to plan, coordinate and monitor your parent's care, no more separate "package administration" line, no more "co-ordination" surcharge, no more "financial reporting" fee.
 
-If you're used to reading HCP statements, this is the change you'll feel first. A Classification 4 participant with a quarterly budget of $7,424 should see no more than $742 of care management charged that quarter. If your provider's statement shows $1,100, that's Tier 3, worth raising with your provider in writing before you pay. Wayly's [Statement Decoder](/ai-tools/statement-decoder) and [Invoice Checker](/ai-tools/invoice-checker) both flag this automatically, but even without a tool, it's a five-minute mental check every month.`,
+If you're used to reading HCP statements, this is the change you'll feel first. A Classification 4 participant with a quarterly budget of $7,424 should see no more than $742 of care management charged that quarter. If your provider's statement shows $1,100, that's Tier 3, worth raising with your provider in writing before you pay. Wayly's [Support at Home Statement Explainer](/ai-tools/statement-explainer) and [Aged Care Invoice Checker](/ai-tools/invoice-checker) both flag this automatically, but even without a tool, it's a five-minute mental check every month.`,
             },
             {
                 heading: "The three streams: clinical, independence, everyday living",
@@ -1792,7 +1792,7 @@ If you're used to reading HCP statements, this is the change you'll feel first. 
 
 The contribution rate for the last two streams follows a sliding scale set by Services Australia and depends on the participant's income and assets. A full pensioner pays the floor rate (5% independence, 17.5% everyday living). A self-funded retiree pays the ceiling (50%, 80%). Part-pensioners land somewhere in between, and the rate is worked out from the Services Australia assessment letter, which the participant should have received with their Support at Home entry pack.
 
-The stream split is one of the most confusing parts of the reform. Wayly's [Contribution Estimator](/ai-tools/contribution-estimator) walks through it with your parent's actual numbers if you'd like a shortcut.`,
+The stream split is one of the most confusing parts of the reform. Wayly's [Support at Home Contribution Estimator](/ai-tools/contribution-estimator) walks through it with your parent's actual numbers if you'd like a shortcut.`,
             },
             {
                 heading: "Quarterly budgets and the greater-of $1,000 or 10% carryover",
@@ -1800,7 +1800,7 @@ The stream split is one of the most confusing parts of the reform. Wayly's [Cont
 
 For a Classification 4 quarterly budget of $7,424, the rollover cap is about $742. If your parent racks up $2,000 of unspent funds in Q1 because of a hospital stay, roughly $1,258 of that will be forfeited when Q2 starts. This is a real change from HCP, where unspent Home Care Package balances could grow indefinitely (and, in fact, sat as a $1.4 billion national float when the reform was designed).
 
-The practical takeaway: if you see a big unspent balance mid-quarter, use it. Book that overdue home modification, extra hours of respite, or the podiatrist visit that has been delayed. This is exactly why Wayly's [Budget & Lifetime Cap Calculator](/ai-tools/budget-calculator) shows families the balance before it forfeits, not after.`,
+The practical takeaway: if you see a big unspent balance mid-quarter, use it. Book that overdue home modification, extra hours of respite, or the podiatrist visit that has been delayed. This is exactly why Wayly's [Support at Home Budget Calculator](/ai-tools/budget-calculator) shows families the balance before it forfeits, not after.`,
             },
             {
                 heading: "What the No Worse Off principle actually protects",
@@ -1821,7 +1821,7 @@ If you think No Worse Off applies to your parent and you're not seeing it reflec
 
 From 01/05/2026 the ACQSC also has the power to order providers to refund overcharged money directly to participants. This is new and worth knowing about, because it changes the risk calculation for providers. The safer your paper trail (statements, invoices, service agreements), the stronger any refund claim.
 
-Wayly's [Letters & Follow-ups](/ai-tools/letters-and-follow-ups) tool drafts the exact letter you'd send to a provider or to the ACQSC if you find a fee that looks non-compliant. It's not legal advice, but it saves you the "where do I start" moment.`,
+Wayly's [Aged Care Letters & Follow-ups](/ai-tools/letters-and-follow-ups) tool drafts the exact letter you'd send to a provider or to the ACQSC if you find a fee that looks non-compliant. It's not legal advice, but it saves you the "where do I start" moment.`,
             },
             {
                 heading: "What actually stayed the same",
@@ -1832,7 +1832,7 @@ Wayly's [Letters & Follow-ups](/ai-tools/letters-and-follow-ups) tool drafts the
 - **Care plans are still central.** The individualised care plan negotiated with the provider still governs what services get delivered week to week.
 - **Advocacy is still free.** The Older Persons Advocacy Network (OPAN) still runs a free national advocacy line on 1800 700 600 for anyone dealing with a provider dispute.
 
-If you'd like to know exactly what you might pay under the new streams, our [Contribution Estimator](/ai-tools/contribution-estimator) runs the numbers with your actual pension status and classification in about a minute.`,
+If you'd like to know exactly what you might pay under the new streams, our [Support at Home Contribution Estimator](/ai-tools/contribution-estimator) runs the numbers with your actual pension status and classification in about a minute.`,
             },
         ],
         faqs: [
@@ -1842,7 +1842,7 @@ If you'd like to know exactly what you might pay under the new streams, our [Con
             },
             {
                 q: "Will my parent pay more under Support at Home than under HCP?",
-                a: "Not if they were on HCP as at 12/09/2024, the No Worse Off principle guarantees the same or lower participant contribution for the rest of their life on the program. For new participants from 01/07/2025 onwards, the answer depends on pension status and which streams they use. Full pensioners typically pay less because of the low floor rates; self-funded retirees can pay more on the Everyday Living stream. Wayly's Contribution Estimator gives an exact figure in a minute.",
+                a: "Not if they were on HCP as at 12/09/2024, the No Worse Off principle guarantees the same or lower participant contribution for the rest of their life on the program. For new participants from 01/07/2025 onwards, the answer depends on pension status and which streams they use. Full pensioners typically pay less because of the low floor rates; self-funded retirees can pay more on the Everyday Living stream. Wayly's Support at Home Contribution Estimator gives an exact figure in a minute.",
             },
             {
                 q: "What happens to the money I had left over in my Home Care Package?",
@@ -1903,7 +1903,7 @@ The streams also stop cross-subsidisation. Unused Independence dollars cannot pa
                 heading: "Clinical care, the free stream",
                 body_md: `Clinical care includes registered nursing, physiotherapy, occupational therapy, dietetics, podiatry, wound care and continence support. From 01/10/2026, participant contribution on this stream is **$0** for every classification level.
 
-If your parent's monthly statement shows a personal contribution against a clinical line dated after that cutoff, that's a Tier 4 finding in the Wayly Invoice Checker, worth raising with the provider before you pay, and if unresolved, worth escalating to the Aged Care Quality and Safety Commission on 1800 951 822.`,
+If your parent's monthly statement shows a personal contribution against a clinical line dated after that cutoff, that's a Tier 4 finding in the Wayly Aged Care Invoice Checker, worth raising with the provider before you pay, and if unresolved, worth escalating to the Aged Care Quality and Safety Commission on 1800 951 822.`,
             },
             {
                 heading: "Independence, the middle stream",
@@ -1915,7 +1915,7 @@ If your parent's monthly statement shows a personal contribution against a clini
 | Part pensioner | 5%, 50% (sliding scale) |
 | Self-funded retiree | 50% |
 
-Services Australia sets the exact rate based on income and assets. The participant should have received an assessment letter with the exact percentage when they enrolled, Wayly's [Contribution Estimator](/ai-tools/contribution-estimator) plugs in those figures and shows the monthly cost.`,
+Services Australia sets the exact rate based on income and assets. The participant should have received an assessment letter with the exact percentage when they enrolled, Wayly's [Support at Home Contribution Estimator](/ai-tools/contribution-estimator) plugs in those figures and shows the monthly cost.`,
             },
             {
                 heading: "Everyday Living, the highest-contribution stream",
@@ -1931,7 +1931,7 @@ For a self-funded retiree, a $100 gardening service means $80 out of pocket. Thi
             },
             {
                 heading: "How to check the stream on your statement",
-                body_md: `Every line item on a Support at Home statement must show which stream it belongs to. If it doesn't, the provider isn't compliant with the Aged Care Rules 2025 and you're within your rights to ask. Wayly's [Statement Decoder](/ai-tools/statement-decoder) automatically maps each line to its stream and flags any line that's missing a category.
+                body_md: `Every line item on a Support at Home statement must show which stream it belongs to. If it doesn't, the provider isn't compliant with the Aged Care Rules 2025 and you're within your rights to ask. Wayly's [Support at Home Statement Explainer](/ai-tools/statement-explainer) automatically maps each line to its stream and flags any line that's missing a category.
 
 Common misclassifications we see: personal care billed under Everyday Living (should be Independence), transport billed under Independence (should be Everyday Living). Both cause the wrong contribution rate to fire.`,
             },
@@ -1941,7 +1941,7 @@ Common misclassifications we see: personal care billed under Everyday Living (sh
             { q: "Can unused funds move between streams?", a: "No. Each stream has a ring-fenced quarterly balance. Leftover Independence dollars can't pay for Clinical services or Everyday Living." },
             { q: "Does the No Worse Off principle change the stream contribution rates?", a: "Yes for anyone on HCP as at 12/09/2024, their contribution can't exceed the HCP equivalent, even if the stream rate says otherwise." },
             { q: "What if my parent's pension status changes mid-year?", a: "Services Australia sends an updated assessment letter; the provider recalculates the contribution from the effective date. Ask the provider to show working if you're not sure the change was applied." },
-            { q: "Do all providers charge the same stream percentages?", a: "The percentages are set by the government, they don't vary by provider. What can vary is the hourly rate for the underlying service, which is why Wayly's Provider Price Checker matters." },
+            { q: "Do all providers charge the same stream percentages?", a: "The percentages are set by the government, they don't vary by provider. What can vary is the hourly rate for the underlying service, which is why Wayly's Aged Care Provider Price Checker matters." },
             { q: "Where can I see the current sliding-scale rates?", a: "Services Australia publishes them; they update at each indexation event. Wayly's INDEX-1 constants track them." },
         ],
         related: [
@@ -1984,7 +1984,7 @@ Once the running total hits $140,653, the participant's contribution drops to $0
             },
             {
                 heading: "How is the cap actually tracked?",
-                body_md: `The provider is required to include a "cap tracker" section on the monthly statement showing the cumulative participant contribution and the remaining headroom to the cap. Wayly's Statement Decoder pulls this figure and shows it on the dashboard alongside the quarterly budget so you always know where you stand.
+                body_md: `The provider is required to include a "cap tracker" section on the monthly statement showing the cumulative participant contribution and the remaining headroom to the cap. Wayly's Support at Home Statement Explainer pulls this figure and shows it on the dashboard alongside the quarterly budget so you always know where you stand.
 
 The Aged Care Rules 2025 also require the provider to notify the participant in writing at least 30 days before the cap is reached, so families can plan for the change.`,
             },
@@ -2002,7 +2002,7 @@ If you think your parent is grandfathered, the provider must be able to show whi
             },
             {
                 heading: "What to do if you're approaching the cap",
-                body_md: `The 30-day notice period is your prompt to plan. Wayly's Contribution Estimator can project the exact month the cap will be hit based on your parent's current service usage. Once hit, there's no contribution, the participant continues receiving services at $0 to them.
+                body_md: `The 30-day notice period is your prompt to plan. Wayly's Support at Home Contribution Estimator can project the exact month the cap will be hit based on your parent's current service usage. Once hit, there's no contribution, the participant continues receiving services at $0 to them.
 
 Some families ask whether the cap should influence care choices earlier (e.g. delay non-essential Everyday Living services to preserve headroom). That's a legitimate financial planning question and worth talking through with a financial adviser familiar with aged care.`,
             },
@@ -2051,7 +2051,7 @@ Some families ask whether the cap should influence care choices earlier (e.g. de
                 heading: "Before you switch, is it actually the right move?",
                 body_md: `A few questions worth asking first: Is the issue with the provider fundamental (billing, staff, communication) or fixable (one particular care worker, one recurring service)? Have you raised the issue formally in writing? Providers must respond to written complaints within 28 days under the Aged Care Rules 2025.
 
-If you decide switching is right, the Wayly [Provider Price Checker](/ai-tools/provider-price-checker) shows the current rates for other providers in your suburb.`,
+If you decide switching is right, the Wayly [Aged Care Provider Price Checker](/ai-tools/provider-price-checker) shows the current rates for other providers in your suburb.`,
             },
             {
                 heading: "Step 1, Sign the new service agreement first",
@@ -2065,7 +2065,7 @@ If you decide switching is right, the Wayly [Provider Price Checker](/ai-tools/p
                 heading: "Step 3, Give written notice to the current provider",
                 body_md: `Most service agreements require 14-30 days written notice. Send it by email so you have a timestamped record. Include the switch date and ask them to confirm: (a) all outstanding statements will arrive within 30 days of exit, (b) any provider-held unspent contributions will be finalised within 70 days, (c) care records will be transferred to the new provider within 28 days.
 
-The [Letters & Follow-ups](/ai-tools/letters-and-follow-ups) tool drafts this exact notice.`,
+The [Aged Care Letters & Follow-ups](/ai-tools/letters-and-follow-ups) tool drafts this exact notice.`,
             },
             {
                 heading: "Step 4, Confirm the fund transfer",
@@ -2113,7 +2113,7 @@ Ask the new provider to confirm receipt of both types of funds on their first st
             "Care management above 10% of the quarterly budget is always worth raising.",
             "Exit fees, personal care contributions after 01/10/2026, and stream misclassifications are Tier 4, worth escalating.",
             "Statement delays of up to 30 days after month-end are normal; longer delays are worth chasing.",
-            "Small hourly-rate variations (under $2) are usually harmless; larger gaps against the Provider Price Checker are worth checking.",
+            "Small hourly-rate variations (under $2) are usually harmless; larger gaps against the Aged Care Provider Price Checker are worth checking.",
             "Rounding differences at the cent level are ignored by every regulator and not worth raising.",
         ],
         intro_md: `Your parent's monthly statement lands. Something looks off. The temptation is to email the provider immediately, but not every anomaly is worth the phone call. This guide walks through what genuinely matters, what's borderline, and what's usually a false alarm.`,
@@ -2132,12 +2132,12 @@ Ask the new provider to confirm receipt of both types of funds on their first st
                 heading: "Worth a polite question, Tier 3 anomalies",
                 body_md: `These are worth asking about but rarely a compliance issue:
 
-- **Hourly rate variations of $5+ against the Provider Price Checker snapshot.** Could be a legitimate weekend/public-holiday loading or a mistake.
+- **Hourly rate variations of $5+ against the Aged Care Provider Price Checker snapshot.** Could be a legitimate weekend/public-holiday loading or a mistake.
 - **Service dates outside the billing period.** If the invoice covers October but shows a November service, ask.
 - **Duplicate line items.** Two identical entries on the same day, could be shift split, could be an error.
 - **Invoice missing from statement or vice versa.** Cross-reconciliation is a rule under Aged Care Rules 2025.
 
-The Wayly Statement Decoder catches all four of these automatically.`,
+The Wayly Support at Home Statement Explainer catches all four of these automatically.`,
             },
             {
                 heading: "Usually harmless, Tier 1 and Tier 2 informational",
@@ -2150,7 +2150,7 @@ The Wayly Statement Decoder catches all four of these automatically.`,
             },
             {
                 heading: "How to raise a Tier 3 or Tier 4 finding",
-                body_md: `Always in writing (email is fine). Include: the exact line item, the amount, the date, and the specific rule you think it breaches. Ask for a response within 21 days. Wayly's Letters & Follow-ups tool drafts these automatically and cites the relevant section of the Aged Care Rules 2025.
+                body_md: `Always in writing (email is fine). Include: the exact line item, the amount, the date, and the specific rule you think it breaches. Ask for a response within 21 days. Wayly's Aged Care Letters & Follow-ups tool drafts these automatically and cites the relevant section of the Aged Care Rules 2025.
 
 If the provider doesn't respond within 21 days, or responds inadequately, escalate to the ACQSC on 1800 951 822. From 01/05/2026 the ACQSC can order provider refunds directly.`,
             },
@@ -2158,9 +2158,9 @@ If the provider doesn't respond within 21 days, or responds inadequately, escala
         faqs: [
             { q: "How long can a statement be delayed before I chase it?", a: "The Aged Care Rules 2025 allow up to 30 days after month-end. Anything longer is worth chasing." },
             { q: "Is a $50 rounding variation worth raising?", a: "Only if it's on care management (which has a hard cap). Rounding at cent level is ignored; small dollar-level variations rarely lead anywhere." },
-            { q: "What's the fastest way to check every line?", a: "Wayly's Statement Decoder, upload the PDF and every anomaly is flagged with its tier level." },
+            { q: "What's the fastest way to check every line?", a: "Wayly's Support at Home Statement Explainer, upload the PDF and every anomaly is flagged with its tier level." },
             { q: "Do I need a solicitor to raise a Tier 4 finding?", a: "No, start with a written letter to the provider. Involve OPAN or a solicitor only if the amount is significant and unresolved after escalation." },
-            { q: "How do I know if a rate is above the market?", a: "Check the Wayly Provider Price Checker for the current rate for that service in your suburb." },
+            { q: "How do I know if a rate is above the market?", a: "Check the Wayly Aged Care Provider Price Checker for the current rate for that service in your suburb." },
             { q: "What if my provider ignores my query?", a: "You have grounds to escalate to the ACQSC after 21 days. Keep every timestamped email as evidence." },
         ],
         related: [
@@ -2191,7 +2191,7 @@ If the provider doesn't respond within 21 days, or responds inadequately, escala
             "Trigger events worth reassessing for: new diagnosis, hospital discharge, fall, carer availability change, home environment change.",
             "Reassessment is free and typically takes 4-8 weeks from request to outcome.",
             "You can request through My Aged Care on 1800 200 422 or online via myagedcare.gov.au.",
-            "Wayly's Letters & Follow-ups tool drafts the reassessment request letter automatically.",
+            "Wayly's Aged Care Letters & Follow-ups tool drafts the reassessment request letter automatically.",
         ],
         intro_md: `A reassessment is a formal reappraisal of your parent's care needs by My Aged Care. It can move them up a classification (more funding) or down (less funding). The decision to request one shouldn't be automatic, here's when it's worth asking and when it's better to hold off.`,
         sections: [
@@ -2221,7 +2221,7 @@ If none of these apply, the participant's classification probably still fits.`,
                 heading: "How to request the reassessment",
                 body_md: `Call My Aged Care on 1800 200 422 or log in to myagedcare.gov.au. Include: the trigger event, the date it occurred, and what has changed in your parent's daily function.
 
-Wayly's [Letters & Follow-ups](/ai-tools/letters-and-follow-ups) tool drafts this request letter automatically, citing the trigger event with clinical language that assessors recognise.`,
+Wayly's [Aged Care Letters & Follow-ups](/ai-tools/letters-and-follow-ups) tool drafts this request letter automatically, citing the trigger event with clinical language that assessors recognise.`,
             },
             {
                 heading: "What the assessment process looks like",
@@ -2304,7 +2304,7 @@ There is also a protection for people who were already in the system, often call
                 heading: "Why Your Statement Looks Different Now",
                 body_md: `This is the part most families actually notice. Support at Home statements are laid out differently from the old Home Care Package statements. Services are grouped into new categories, the budget is shown on a quarterly cycle, and the contribution line may be calculated differently depending on your situation.
 
-The information is still there. It is just presented in a new shape, and the first one or two statements can be hard to read while you get used to the layout. If your first Support at Home statement left you unsure what most of it meant, that is exactly what Wayly's free [Statement Decoder](/ai-tools/statement-decoder) is for. Paste or upload a statement and get a plain-English read on every line in about 60 seconds.`,
+The information is still there. It is just presented in a new shape, and the first one or two statements can be hard to read while you get used to the layout. If your first Support at Home statement left you unsure what most of it meant, that is exactly what Wayly's free [Support at Home Statement Explainer](/ai-tools/statement-explainer) is for. Paste or upload a statement and get a plain-English read on every line in about 60 seconds.`,
             },
             {
                 heading: "What To Check On Your First Support at Home Statement",
@@ -2319,7 +2319,7 @@ If something does not add up, it is reasonable to ask your provider about it bef
             },
             {
                 heading: "Where To Get Help",
-                body_md: `For questions about your assessment or services, My Aged Care is the place to start, on 1800 200 422. For free, independent advocacy if something feels wrong, the Older Persons Advocacy Network (OPAN) is on 1800 700 600. And to make sense of a statement line by line before you decide anything, Wayly's [Statement Decoder](/ai-tools/statement-decoder) is free to try with no signup for your first decode.`,
+                body_md: `For questions about your assessment or services, My Aged Care is the place to start, on 1800 200 422. For free, independent advocacy if something feels wrong, the Older Persons Advocacy Network (OPAN) is on 1800 700 600. And to make sense of a statement line by line before you decide anything, Wayly's [Support at Home Statement Explainer](/ai-tools/statement-explainer) is free to try with no signup for your first decode.`,
             },
         ],
         faqs: [
@@ -2340,7 +2340,7 @@ If something does not add up, it is reasonable to ask your provider about it bef
         reviewer: { name: "Wayly Editorial", role: "" },
         category: "Home Care Package transition",
         hero_alt: "Older Australian and adult child comparing aged care funding levels on paper",
-        tags: ["home care package levels", "Support at Home classifications", "level 2", "level 4", "transitioned classification", "Classification Self-Check"],
+        tags: ["home care package levels", "Support at Home classifications", "level 2", "level 4", "transitioned classification", "Support at Home Classification Level Checker"],
         related: ["what-happened-to-my-home-care-package", "home-care-package-statement-vs-support-at-home-statement"],
         meta: {
             title: "Home Care Package Levels And The New Support at Home Classifications | Wayly",
@@ -2392,7 +2392,7 @@ A reassessment is driven by a change in need, not by the program change itself. 
             },
             {
                 heading: "How To Check Your Likely Classification",
-                body_md: `If you are not sure which Support at Home classification fits your situation, Wayly's [Classification Self-Check](/ai-tools/classification-self-check) walks through the government's own criteria and gives you a plain-English read on which classification looks likely, and why. It is indicative only. Only an aged care assessor can decide an actual classification, but it can help you understand where you might sit before any conversation with My Aged Care or a provider.`,
+                body_md: `If you are not sure which Support at Home classification fits your situation, Wayly's [Support at Home Classification Level Checker](/ai-tools/classification-self-check) walks through the government's own criteria and gives you a plain-English read on which classification looks likely, and why. It is indicative only. Only an aged care assessor can decide an actual classification, but it can help you understand where you might sit before any conversation with My Aged Care or a provider.`,
             },
         ],
         faqs: [
@@ -2400,7 +2400,7 @@ A reassessment is driven by a change in need, not by the program change itself. 
             { q: "How many Support at Home classifications are there?", a: "Eight, from Classification 1 for the lowest support needs to Classification 8 for the highest, most complex care. Home Care Packages had four levels." },
             { q: "Did my funding change when the levels became classifications?", a: "No. Existing recipients kept equivalent funding through a transitioned classification set to match their old Home Care Package." },
             { q: "Can I ask for a higher classification?", a: "You can request a reassessment through My Aged Care if your care needs have changed. A classification is set by assessment based on need, not by request alone." },
-            { q: "How do I find out my classification?", a: "Your provider or My Aged Care can tell you your current classification. To get an indicative read before you ask, you can use Wayly's free Classification Self-Check." },
+            { q: "How do I find out my classification?", a: "Your provider or My Aged Care can tell you your current classification. To get an indicative read before you ask, you can use Wayly's free Support at Home Classification Level Checker." },
         ],
     },
     {
@@ -2413,7 +2413,7 @@ A reassessment is driven by a change in need, not by the program change itself. 
         reviewer: { name: "Wayly Editorial", role: "" },
         category: "Home Care Package transition",
         hero_alt: "Two aged care statements side by side showing the old and new layouts",
-        tags: ["home care package statement", "Support at Home statement", "quarterly budget", "personal care $0 contribution", "Statement Decoder"],
+        tags: ["home care package statement", "Support at Home statement", "quarterly budget", "personal care $0 contribution", "Support at Home Statement Explainer"],
         related: ["what-happened-to-my-home-care-package", "will-i-pay-more-under-support-at-home-than-home-care-package"],
         meta: {
             title: "Home Care Package Statement vs Support at Home Statement: What Changed | Wayly",
@@ -2473,7 +2473,7 @@ If all of that lines up, pay with confidence. If one thing does not, ask before 
             },
             {
                 heading: "Reading It In Plain English",
-                body_md: `If the new layout is hard to follow, you do not have to work through it alone. Wayly's free [Statement Decoder](/ai-tools/statement-decoder) reads a Support at Home statement line by line and explains each charge in plain English in about 60 seconds. Your first decode is free with no signup. Paste or upload the statement and see, in clear terms, what the services cost, what the government funded, and what you actually pay.`,
+                body_md: `If the new layout is hard to follow, you do not have to work through it alone. Wayly's free [Support at Home Statement Explainer](/ai-tools/statement-explainer) reads a Support at Home statement line by line and explains each charge in plain English in about 60 seconds. Your first decode is free with no signup. Paste or upload the statement and see, in clear terms, what the services cost, what the government funded, and what you actually pay.`,
             },
         ],
         faqs: [
@@ -2481,7 +2481,7 @@ If all of that lines up, pay with confidence. If one thing does not, ask before 
             { q: "What are the three numbers I should look for on an aged care statement?", a: "The total cost of the services delivered, the part the government funded, and the part you pay. The large figure at the top is usually the gross cost, not the amount you owe." },
             { q: "My personal care still shows a contribution after 01/10/2026. Is that right?", a: "Probably not, if the personal care is approved and funded. Since 01/10/2026, approved personal care is funded as clinical care and should show a $0 contribution. Raise it with your provider before you pay." },
             { q: "What is a quarterly budget under Support at Home?", a: "Your funding is allocated across each quarter rather than the full year. A portion of unused funding can carry into the next quarter, within limits, so a light month is not money lost." },
-            { q: "How can I understand my statement quickly?", a: "Wayly's free Statement Decoder reads a Support at Home statement and explains every line in plain English in about 60 seconds, with your first decode free and no signup." },
+            { q: "How can I understand my statement quickly?", a: "Wayly's free Support at Home Statement Explainer reads a Support at Home statement and explains every line in plain English in about 60 seconds, with your first decode free and no signup." },
         ],
     },
     {
@@ -2546,7 +2546,7 @@ If you had no income tested care fee under your Home Care Package, that position
                 heading: "How To Check It On Your Statement",
                 body_md: `The practical test is your own statement. Compare your contribution now with what you were paying before the transition. If it is the same or lower, the protection is doing its job. If it looks higher, that is worth raising with your provider, and if needed, seeking independent advice.
 
-Wayly's free [Statement Decoder](/ai-tools/statement-decoder) can help you see your contribution clearly, line by line, so you have the facts before you ask. It explains each charge in plain English in about 60 seconds, with your first decode free and no signup. Wayly helps you understand your statement. It does not give financial advice, and for your own situation a licensed adviser or My Aged Care on 1800 200 422 is the right source.`,
+Wayly's free [Support at Home Statement Explainer](/ai-tools/statement-explainer) can help you see your contribution clearly, line by line, so you have the facts before you ask. It explains each charge in plain English in about 60 seconds, with your first decode free and no signup. Wayly helps you understand your statement. It does not give financial advice, and for your own situation a licensed adviser or My Aged Care on 1800 200 422 is the right source.`,
             },
         ],
         faqs: [

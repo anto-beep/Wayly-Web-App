@@ -370,9 +370,9 @@ export default function AnonymousInvoiceCheck({ onSeeExample }) {
                             <FileText className="h-5 w-5 text-primary-k shrink-0 mt-0.5" />
                             <div>
                                 <div className="font-heading text-lg text-primary-k">That looks like your statement, not your invoice</div>
-                                <p className="mt-1.5 text-sm text-muted-k">Your statement is a summary, not a bill. Decode it with the Statement Decoder, or upload the invoice to check what you actually pay.</p>
+                                <p className="mt-1.5 text-sm text-muted-k">Your statement is a summary, not a bill. Decode it with the Support at Home Statement Explainer, or upload the invoice to check what you actually pay.</p>
                                 <div className="mt-3 flex flex-wrap gap-3">
-                                    <Link to="/ai-tools/statement-decoder" className="inline-flex items-center gap-1.5 rounded-lg bg-primary-k text-white text-sm px-4 py-2" data-testid="anon-open-statement-decoder">Open Statement Decoder <ArrowRight className="h-3.5 w-3.5" /></Link>
+                                    <Link to="/ai-tools/statement-explainer" className="inline-flex items-center gap-1.5 rounded-lg bg-primary-k text-white text-sm px-4 py-2" data-testid="anon-open-statement-decoder">Open Statement Explainer <ArrowRight className="h-3.5 w-3.5" /></Link>
                                     <button type="button" onClick={reset} className="text-sm text-primary-k underline" data-testid="anon-try-invoice-instead">Upload the invoice instead</button>
                                 </div>
                             </div>

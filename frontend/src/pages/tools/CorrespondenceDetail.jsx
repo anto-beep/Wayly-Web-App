@@ -63,7 +63,7 @@ function CrossToolProvenance({ generated }) {
     if (signals.contribution_estimator?.created_at) {
         rows.push({
             key: "ce",
-            toolName: "Contribution Estimator",
+            toolName: "Support at Home Contribution Estimator",
             date: signals.contribution_estimator.created_at,
             href: "/tools/contribution-estimator",
         });
@@ -71,7 +71,7 @@ function CrossToolProvenance({ generated }) {
     if (signals.statement_decoder?.period_label) {
         rows.push({
             key: "decoder",
-            toolName: `Statement Decoder (${signals.statement_decoder.period_label})`,
+            toolName: `Support at Home Statement Explainer (${signals.statement_decoder.period_label})`,
             date: null,
             href: `/statements/${signals.statement_decoder.statement_id}`,
         });
@@ -79,7 +79,7 @@ function CrossToolProvenance({ generated }) {
     if (signals.classification_check?.created_at) {
         rows.push({
             key: "classification",
-            toolName: "Classification Self-Check",
+            toolName: "Support at Home Classification Level Checker",
             date: signals.classification_check.created_at,
             href: "/tools/classification-check",
         });
@@ -460,11 +460,11 @@ export default function CorrespondenceDetail() {
     // Reviewer, etc.) via `source_import`. Normalise the single-finding and
     // bulk shapes into one list so we can both show them and auto-draft.
     const TOOL_LABELS = {
-        "invoice-checker": "Invoice Checker",
-        "statement-decoder": "Statement Decoder",
-        "care-plan-reviewer": "Support Plan Reviewer",
-        "support-plan-reviewer": "Support Plan Reviewer",
-        "provider-price-checker": "Provider Price Checker",
+        "invoice-checker": "Aged Care Invoice Checker",
+        "statement-decoder": "Support at Home Statement Explainer",
+        "care-plan-reviewer": "Support at Home Care Plan Reviewer",
+        "support-plan-reviewer": "Support at Home Care Plan Reviewer",
+        "provider-price-checker": "Aged Care Provider Price Checker",
     };
     const carriedIssues = useMemo(() => {
         const si = entry?.source_import;
@@ -816,7 +816,7 @@ export default function CorrespondenceDetail() {
                                     data-testid="lf1-detail-terms-checkbox"
                                 />
                                 <span className="leading-relaxed">
-                                    {"I understand Wayly's Letters & Follow-ups is a drafting assistant, not legal advice. I'm responsible for reviewing this letter before sending it."}
+                                    {"I understand Wayly's Aged Care Letters & Follow-ups is a drafting assistant, not legal advice. I'm responsible for reviewing this letter before sending it."}
                                 </span>
                             </label>
                         </div>

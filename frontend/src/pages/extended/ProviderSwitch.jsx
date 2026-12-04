@@ -47,7 +47,7 @@ const BEFORE_YOU_DECIDE_QUESTIONS = [
     {
         key: "checked_budget",
         prompt: "Do you know how much of your budget is unspent?",
-        help: "Unspent funds carry with the participant when you switch. Wayly's Budget Calculator shows the current balance.",
+        help: "Unspent funds carry with the participant when you switch. Wayly's Support at Home Budget Calculator shows the current balance.",
     },
     {
         key: "considered_continuity",
@@ -65,7 +65,7 @@ const COMPARE_TOPICS = [
     {
         key: "prices",
         title: "Per-service prices",
-        body: "Compare hourly rates and any package or admin fees. Wayly's Provider Price Checker can help.",
+        body: "Compare hourly rates and any package or admin fees. Wayly's Aged Care Provider Price Checker can help.",
     },
     {
         key: "availability",

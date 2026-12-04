@@ -20,7 +20,7 @@ export default function PrivacyPPCAggregatePage() {
         <div className="min-h-screen bg-kindred">
             <SeoHead
                 title="Privacy Policy, Provider Price Aggregate | Wayly"
-                description="How Wayly uses anonymised price data from the Provider Price Checker to build a community-price picture."
+                description="How Wayly uses anonymised price data from the Aged Care Provider Price Checker to build a community-price picture."
                 canonical="/legal/privacy/ppc-aggregate"
             />
             <MarketingHeader />
@@ -38,13 +38,13 @@ export default function PrivacyPPCAggregatePage() {
                 >
                     Provider Price Aggregate, a Plain-Language Amendment
                 </h1>
-                <p className="text-sm text-muted-k mt-3">Effective: February 2026 · Applies to: Provider Price Checker (v2)</p>
+                <p className="text-sm text-muted-k mt-3">Effective: February 2026 · Applies to: Aged Care Provider Price Checker (v2)</p>
 
                 <div className="mt-8 space-y-6 text-primary-k leading-relaxed">
                     <section>
                         <h2 className="font-heading text-2xl text-primary-k">What We Write When You Save a Price Check</h2>
                         <p className="mt-2">
-                            When you click <em>Save this result</em> in the Provider Price Checker, we write two records:
+                            When you click <em>Save this result</em> in the Aged Care Provider Price Checker, we write two records:
                         </p>
                         <ul className="mt-3 space-y-2 list-disc pl-5">
                             <li>
@@ -112,7 +112,7 @@ export default function PrivacyPPCAggregatePage() {
                     <section>
                         <h2 className="font-heading text-2xl text-primary-k">Automated Decision Making Disclosure</h2>
                         <p className="mt-2">
-                            The Provider Price Checker uses a deterministic rule (is the entered rate inside or outside
+                            The Aged Care Provider Price Checker uses a deterministic rule (is the entered rate inside or outside
                             the DoH indicative range) to categorise your result. No human reviews individual results.
                             {" Under the Privacy Act 2024 amendments (in force December 2026) we're required to tell you "}
                             this. The rule is documented in the{" "}

@@ -15,7 +15,7 @@ export default function Cookies() {
                 <li><strong>Session cookie:</strong> keeps you logged in</li>
                 <li><strong>Security cookie:</strong> CSRF protection</li>
                 <li>
-                    <strong>Rate limit cookie:</strong> tracks Statement Decoder free use (24hr TTL).
+                    <strong>Rate limit cookie:</strong> tracks Support at Home Statement Explainer free use (24hr TTL).
                     Contains only: timestamp of last use. No personal information.
                 </li>
             </ul>

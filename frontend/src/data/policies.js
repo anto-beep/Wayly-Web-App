@@ -36,7 +36,7 @@ export const POLICIES = [
                     "Before October 2026 a personal care hour at $78 costs a full age pensioner $3.90 from their pocket and $74.10 from their quarterly Independence budget. After October the same hour costs the pensioner zero. The full $78 comes from the quarterly Independence budget. Where families overpaid out of pocket before, this is now genuine cash flow relief.",
                     "Households with high personal care use should plan ahead. Many Level 4 to Level 8 households can now afford an extra one to two hours of personal care per week without raising the classification.",
                 ],
-                note: "Use the [Budget Calculator](/ai-tools/budget-calculator) to project the change. From 1 October 2026 set personal care contribution to zero and rerun.",
+                note: "Use the [Support at Home Budget Calculator](/ai-tools/budget-calculator) to project the change. From 1 October 2026 set personal care contribution to zero and rerun.",
             },
             {
                 heading: "What you need to do",
@@ -65,8 +65,8 @@ export const POLICIES = [
         ],
         related: [
             { href: "/services/personal-care", label: "Personal care service page", sub: "What it covers and what it does not" },
-            { href: "/ai-tools/budget-calculator", label: "Budget Calculator", sub: "Project your new quarterly capacity" },
-            { href: "/ai-tools/contribution-estimator", label: "Contribution Estimator", sub: "See contribution rates by service" },
+            { href: "/ai-tools/budget-calculator", label: "Support at Home Budget Calculator", sub: "Project your new quarterly capacity" },
+            { href: "/ai-tools/contribution-estimator", label: "Support at Home Contribution Estimator", sub: "See contribution rates by service" },
         ],
     },
     {
@@ -100,10 +100,10 @@ export const POLICIES = [
                 bullets: [
                     "The published per service rate sets the participant's contribution. Above that rate the participant pays the gap in full",
                     "Providers must disclose their pricing clearly in the care plan and on statements",
-                    "Network median rates are visible in tools like the Wayly Provider Price Checker",
+                    "Network median rates are visible in tools like the Wayly Aged Care Provider Price Checker",
                     "OPAN (1800 700 600) provides free advocacy if you believe your provider is charging unfairly",
                 ],
-                note: "If your statement shows rates well above the network median, run a free check with the [Provider Price Checker](/ai-tools/provider-price-checker).",
+                note: "If your statement shows rates well above the network median, run a free check with the [Aged Care Provider Price Checker](/ai-tools/provider-price-checker).",
             },
         ],
         faqs: [
@@ -113,7 +113,7 @@ export const POLICIES = [
         ],
         related: [
             { href: "/services/personal-care", label: "Personal care", sub: "Free from 1 October 2026" },
-            { href: "/ai-tools/provider-price-checker", label: "Provider Price Checker", sub: "Compare your rate to the network median" },
+            { href: "/ai-tools/provider-price-checker", label: "Aged Care Provider Price Checker", sub: "Compare your rate to the network median" },
             { href: "/policy/no-worse-off-guarantee", label: "No worse off guarantee", sub: "Your protection if you were on a Home Care Package" },
         ],
     },

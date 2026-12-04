@@ -22,13 +22,13 @@ const TABS = [
 ];
 
 const TOOLS = [
-    { slug: "statement-decoder", title: "Statement Decoder", body: "Paste any monthly statement; get a plain-English breakdown in 60 seconds.", icon: FileSearch, plan: "Free" },
-    { slug: "budget-calculator", title: "Budget & Lifetime Cap Calculator", body: "Annual + quarterly + per-stream budget, with a lifetime cap projection.", icon: Wallet, plan: "Solo+" },
-    { slug: "provider-price-checker", title: "Provider Price Checker", body: "Tell us the rate; we tell you whether it's fair against published medians.", icon: BarChart3, plan: "Solo+" },
-    { slug: "classification-self-check", title: "Classification Self-Check", body: "Sixteen questions, one likely classification range, one clear next step.", icon: ListChecks, plan: "Solo+" },
-    { slug: "letters-and-follow-ups", title: "Letters & Follow-ups", body: "Draft a polished letter to My Aged Care, your provider, ACQSC, or the Ombudsman. Track replies and escalate on time.", icon: FileEdit, plan: "Solo+" },
-    { slug: "contribution-estimator", title: "Contribution Estimator", body: "What the participant actually pays each quarter, in clear dollars.", icon: Receipt, plan: "Solo+" },
-    { slug: "care-plan-reviewer", title: "Support Plan Reviewer", body: "Checks a care plan against the Statement of Rights and the National Quality Standards.", icon: ClipboardCheck, plan: "Solo+" },
+    { slug: "statement-decoder", title: "Support at Home Statement Explainer", body: "Paste any monthly statement; get a plain-English breakdown in 60 seconds.", icon: FileSearch, plan: "Free" },
+    { slug: "budget-calculator", title: "Support at Home Budget Calculator", body: "Annual + quarterly + per-stream budget, with a lifetime cap projection.", icon: Wallet, plan: "Solo+" },
+    { slug: "provider-price-checker", title: "Aged Care Provider Price Checker", body: "Tell us the rate; we tell you whether it's fair against published medians.", icon: BarChart3, plan: "Solo+" },
+    { slug: "classification-self-check", title: "Support at Home Classification Level Checker", body: "Sixteen questions, one likely classification range, one clear next step.", icon: ListChecks, plan: "Solo+" },
+    { slug: "letters-and-follow-ups", title: "Aged Care Letters & Follow-ups", body: "Draft a polished letter to My Aged Care, your provider, ACQSC, or the Ombudsman. Track replies and escalate on time.", icon: FileEdit, plan: "Solo+" },
+    { slug: "contribution-estimator", title: "Support at Home Contribution Estimator", body: "What the participant actually pays each quarter, in clear dollars.", icon: Receipt, plan: "Solo+" },
+    { slug: "care-plan-reviewer", title: "Support at Home Care Plan Reviewer", body: "Checks a care plan against the Statement of Rights and the National Quality Standards.", icon: ClipboardCheck, plan: "Solo+" },
     { slug: "family-coordinator", title: "Aged Care Q&A", body: "Plain-English answers about the Support at Home program, grounded in the Aged Care Act 2024.", icon: MessageCircle, plan: "Solo+" },
 ];
 
@@ -314,8 +314,8 @@ export default function Features() {
                 </div>
             </div>
 
-            <Section id="tools" eyebrow="Wayly Toolkit" title="Every Tool, Grouped by the Moment You Need It." sub="Start free with the Statement Decoder and its Smart Summaries. Upgrade to Solo or Family and the rest of the toolkit unlocks, grouped by the problem you are trying to solve.">
-                {/* Featured: Statement Decoder + Smart Summaries */}
+            <Section id="tools" eyebrow="Wayly Toolkit" title="Every Tool, Grouped by the Moment You Need It." sub="Start free with the Support at Home Statement Explainer and its Smart Summaries. Upgrade to Solo or Family and the rest of the toolkit unlocks, grouped by the problem you are trying to solve.">
+                {/* Featured: Support at Home Statement Explainer + Smart Summaries */}
                 <div className="mb-12" data-testid="features-featured">
                     <Reveal>
                     <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0E4D52] to-[#10363A] p-6 sm:p-8 shadow-[0_30px_70px_rgba(10,32,34,0.28)] border border-white/10">
@@ -325,7 +325,7 @@ export default function Features() {
                             <div>
                                 <div className="flex items-center gap-3">
                                     <div className="p-2.5 rounded-xl bg-white/15"><FileSearch className="w-6 h-6 text-white" /></div>
-                                    <h3 className="text-2xl font-heading text-white">Statement Decoder + Smart Summaries</h3>
+                                    <h3 className="text-2xl font-heading text-white">Support at Home Statement Explainer + Smart Summaries</h3>
                                 </div>
                                 <p className="text-sm text-white/85 mt-4 leading-relaxed">The 12-page statement lands every month and nobody explains it. Paste it or upload the PDF and Wayly returns a plain-English breakdown in about 60 seconds, then writes a Smart Summary, your one clear note on what changed, what to watch, and what to do next.</p>
                                 <ul className="text-sm text-white mt-5 space-y-2">
@@ -333,8 +333,8 @@ export default function Features() {
                                     <li className="flex items-start gap-2"><Check className="w-4 h-4 text-[#8FBF95] mt-0.5 flex-none" /> 15 anomaly rules catch rate spikes, duplicates and missing entitlements</li>
                                     <li className="flex items-start gap-2"><Check className="w-4 h-4 text-[#8FBF95] mt-0.5 flex-none" /> Smart Summaries turn the numbers into one calm &quot;here is what matters&quot; note</li>
                                 </ul>
-                                <Link to="/ai-tools/statement-decoder" data-testid="features-featured-cta" className="inline-flex items-center gap-1 mt-6 px-5 py-2.5 rounded-lg bg-white text-[#0E4D52] text-sm font-semibold hover:bg-white/90 transition-colors">
-                                    Try Statement Decoder Free <ArrowRight className="w-4 h-4" />
+                                <Link to="/ai-tools/statement-explainer" data-testid="features-featured-cta" className="inline-flex items-center gap-1 mt-6 px-5 py-2.5 rounded-lg bg-white text-[#0E4D52] text-sm font-semibold hover:bg-white/90 transition-colors">
+                                    Try Support at Home Statement Explainer Free <ArrowRight className="w-4 h-4" />
                                 </Link>
                             </div>
                             <div className="rounded-2xl border border-white/15 bg-white/10 backdrop-blur-sm p-5 space-y-3" data-testid="features-smart-summary-preview">
@@ -352,12 +352,12 @@ export default function Features() {
                 </div>
 
                 <ToolGroup title="When the Statement Doesn't Add Up" description="Every dollar in and out, checked against medians and your budget the moment it lands." testId="features-group-money" startIndex={0} items={[
-                    { icon: Receipt, title: "Invoice Checker", body: "Verify every line item against medians and budget the moment the invoice lands.", to: "/ai-tools/invoice-checker", plan: "Solo+" },
-                    { icon: Wallet, title: "Budget & Lifetime Cap Calculator", body: "Annual budget, per-stream allocation and lifetime-cap projection in one view.", to: "/ai-tools/budget-calculator", plan: "Solo+" },
+                    { icon: Receipt, title: "Aged Care Invoice Checker", body: "Verify every line item against medians and budget the moment the invoice lands.", to: "/ai-tools/invoice-checker", plan: "Solo+" },
+                    { icon: Wallet, title: "Support at Home Budget Calculator", body: "Annual budget, per-stream allocation and lifetime-cap projection in one view.", to: "/ai-tools/budget-calculator", plan: "Solo+" },
                 ]} />
 
                 <ToolGroup title="When You Need to Get the Care Right" description="Keep the plan, the price, and the whole care team on the same page." testId="features-group-care" startIndex={1} items={[
-                    { icon: ClipboardCheck, title: "Support Plan Reviewer", body: "Checks a support plan against the Statement of Rights and the National Quality Standards.", to: "/ai-tools/support-plan-reviewer", plan: "Solo+" },
+                    { icon: ClipboardCheck, title: "Support at Home Care Plan Reviewer", body: "Checks a support plan against the Statement of Rights and the National Quality Standards.", to: "/ai-tools/support-plan-reviewer", plan: "Solo+" },
                     { icon: FileText, title: "Care Notes And Plans", body: "Support plan reviewer plus goal ledger, so every change is captured and diffed.", to: "/app/care-plans", plan: "Solo+" },
                     { icon: Wrench, title: "AT & HM Projects", body: "Track OT referrals, compare quotes side-by-side, and never miss a trial-return window.", to: "/app/athm/projects", plan: "Solo+" },
                     { icon: Repeat, title: "Provider Switcher", body: "Manage every switch end-to-end: notice, overlap, settlement, and refund tracking.", to: "/app/provider-switch", plan: "Solo+" },

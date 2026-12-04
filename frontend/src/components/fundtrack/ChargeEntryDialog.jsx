@@ -80,7 +80,7 @@ export default function ChargeEntryDialog({ pid, savedServices = [], initialTab 
             fd.append("file", file);
             const { data } = await api.post("/invoices/upload", fd, { headers: { "Content-Type": "multipart/form-data" } });
             if (data.document_shape === "statement") {
-                toast.message("That looks like a statement. Upload it in the Statement Decoder for the full read.");
+                toast.message("That looks like a statement. Upload it in the Support at Home Statement Explainer for the full read.");
             }
             const lines = (data.reconciliation?.lines) || [];
             if (lines.length === 0) {
@@ -199,7 +199,7 @@ export default function ChargeEntryDialog({ pid, savedServices = [], initialTab 
                             <label className="flex flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-primary-k/25 py-8 cursor-pointer hover:border-clay/50 transition-colors" data-testid="charge-scan-drop">
                                 {scanning ? <Loader2 className="w-7 h-7 text-primary-k animate-spin" /> : <Camera className="w-7 h-7 text-primary-k" />}
                                 <span className="text-sm font-semibold text-primary-k">{scanning ? "Reading your invoice…" : "Upload a photo or file of an invoice"}</span>
-                                <span className="text-xs text-muted-k">We read it with the Invoice Checker. Nothing saves until you confirm.</span>
+                                <span className="text-xs text-muted-k">We read it with the Aged Care Invoice Checker. Nothing saves until you confirm.</span>
                                 <input type="file" accept="image/*,application/pdf" className="hidden" onChange={onFile} disabled={scanning} data-testid="charge-scan-file" />
                             </label>
                         )}

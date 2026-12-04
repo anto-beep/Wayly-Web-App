@@ -82,7 +82,7 @@ export default function HardshipWalkthrough() {
                 to="/ai-tools/contribution-estimator"
                 className="inline-flex items-center gap-1 text-sm text-primary-k/60 hover:text-primary-k"
                 data-testid="hardship-back"
-            ><ChevronLeft className="w-4 h-4" /> Back to Contribution Estimator</Link>
+            ><ChevronLeft className="w-4 h-4" /> Back to Support at Home Contribution Estimator</Link>
 
             <PageIntro
                 eyebrow="Financial Hardship Pathway"
@@ -93,7 +93,7 @@ export default function HardshipWalkthrough() {
                     "Read each step in order, it takes about 5 minutes.",
                     "Note the evidence and forms you need to gather.",
                     "At the end, generate letter drafts for the provider and My Aged Care.",
-                    "Follow up using the Letters & Follow-ups tool.",
+                    "Follow up using the Aged Care Letters & Follow-ups tool.",
                 ]}
                 whatYouGet={[
                     "A clear understanding of whether hardship supplement is relevant.",
@@ -234,7 +234,7 @@ export default function HardshipWalkthrough() {
                         participantIdParam={params.get("participant_id")}
                         contextExtras={{ hardship_notes: notes.trim() }}
                         sourceTool="hardship"
-                        successLabel="Both letters have been drafted. Head to Letters & Follow-ups to review and send."
+                        successLabel="Both letters have been drafted. Head to Aged Care Letters & Follow-ups to review and send."
                     />
 
                     <div className="space-y-2 pt-2">

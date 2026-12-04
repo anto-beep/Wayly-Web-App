@@ -431,7 +431,7 @@ export default function CscStreamMixIat() {
                 <ChevronLeft className="w-4 h-4" /> Back
             </Link>
             <PageIntro
-                eyebrow="Classification Self-Check"
+                eyebrow="Support at Home Classification Level Checker"
                 title="Prepare for Your SAH Assessment"
                 description="Walk into your Initial Assessment Tool (IAT) knowing which Support at Home streams may fit, what documents to bring, and what to ask. No paperwork gets submitted here, this is your private prep space."
                 whatItDoes="Suggests which SAH streams to discuss with your assessor, then walks you through a guided six-step workflow to prepare your questions, evidence and advocacy notes before the appointment."

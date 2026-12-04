@@ -80,11 +80,11 @@ export const ESCALATION_LADDER = [
 ];
 
 const TOOLS = {
-    statement: { name: "Statement Decoder", url: "/ai-tools/statement-decoder", anchor: "check your statement line by line" },
-    invoice: { name: "Invoice Checker", url: "/ai-tools/invoice-checker", anchor: "check the rates on an invoice" },
-    contribution: { name: "Contribution Estimator", url: "/ai-tools/contribution-estimator", anchor: "estimate your contributions" },
-    budget: { name: "Budget Calculator", url: "/ai-tools/budget-calculator", anchor: "plan your Support at Home budget" },
-    classification: { name: "Classification Self-Check", url: "/ai-tools/classification-self-check", anchor: "see which classification fits" },
+    statement: { name: "Support at Home Statement Explainer", url: "/ai-tools/statement-explainer", anchor: "check your statement line by line" },
+    invoice: { name: "Aged Care Invoice Checker", url: "/ai-tools/invoice-checker", anchor: "check the rates on an invoice" },
+    contribution: { name: "Support at Home Contribution Estimator", url: "/ai-tools/contribution-estimator", anchor: "estimate your contributions" },
+    budget: { name: "Support at Home Budget Calculator", url: "/ai-tools/budget-calculator", anchor: "plan your Support at Home budget" },
+    classification: { name: "Support at Home Classification Level Checker", url: "/ai-tools/classification-self-check", anchor: "see which classification fits" },
 };
 
 export const TEMPLATES_LIBRARY = [
@@ -650,7 +650,7 @@ Thank you,
         h1: "Care Plan Review Question Checklist",
         cardDesc: "Questions to take to your care plan review, grouped by services, money, care management and what happens next.",
         cluster: "Assessment",
-        tool: { name: "Care Plan Reviewer", url: "/ai-tools/care-plan-reviewer", anchor: "goes through your plan with you", cta: "Wayly's Care Plan Reviewer goes through your plan with you" },
+        tool: { name: "Support at Home Care Plan Reviewer", url: "/ai-tools/care-plan-reviewer", anchor: "goes through your plan with you", cta: "Wayly's Support at Home Care Plan Reviewer goes through your plan with you" },
         disclaimer: true,
         showEscalationLadder: false,
         intro: "Your provider should review your services at least every 12 months, and sooner if your needs change. You can also ask for your service agreement to be reviewed at any time. Take this checklist to the meeting so nothing gets missed.",

@@ -20,7 +20,7 @@ const PERSONAS = [
         id: "caregiver",
         title: "I am helping a loved one",
         sub: "Caregiver",
-        blurb: "Decode statements, track funding and coordinate the whole family in one place.",
+        blurb: "Understand statements, track funding and coordinate the whole family in one place.",
         cta: "Start free trial",
         href: "/signup?role=caregiver",
         icon: Users2,
@@ -58,7 +58,7 @@ const FAQ = [
     { q: "Can multiple family members share one account?", a: "Yes, that's the Family plan: two Participants and three Caregiver seats, each with their own role-based view." },
     { q: "Does Wayly give clinical or financial advice?", a: "No. We help you understand the system. Clinical advice comes from your care team; financial advice from a licensed advisor." },
     { q: "What if my parent moves to residential care?", a: "We pause billing immediately and provide a transition guide." },
-    { q: "Can I try it with sample data first?", a: "Yes, the /demo page walks you through a sample household with no signup. Or paste a statement into the decoder above right now." },
+    { q: "Can I try it with sample data first?", a: "Yes, the /demo page walks you through a sample household with no signup. Or paste a statement into the Support at Home Statement Explainer above right now." },
 ];
 
 function useCountdown(target) {
@@ -259,7 +259,7 @@ export default function Landing() {
                     ))}
                 </ol>
                 <div className="mt-8">
-                    <Link to="/ai-tools/statement-decoder" className="inline-flex items-center gap-2 rounded-lg bg-primary-k text-white px-6 py-3 text-sm font-semibold" data-testid="how-it-works-cta">
+                    <Link to="/ai-tools/statement-explainer" className="inline-flex items-center gap-2 rounded-lg bg-primary-k text-white px-6 py-3 text-sm font-semibold" data-testid="how-it-works-cta">
                         Start your free 7-day trial <ArrowRight className="h-4 w-4" />
                     </Link>
                 </div>
@@ -273,19 +273,19 @@ export default function Landing() {
                     <div className="flex-1 min-w-0">
                         <span className="overline">Free to Try</span>
                         <h2 className="font-heading text-3xl sm:text-5xl text-primary-k mt-3 tracking-tight lg:whitespace-nowrap">
-                            Your First Decode Is Free, <span style={{ color: "#A5512B" }}>No Signup Needed</span>.
+                            Your First Statement Is Free, <span style={{ color: "#A5512B" }}>No Signup Needed</span>.
                         </h2>
                         <p className="mt-3 text-base text-muted-k leading-relaxed">
-                            Paste any Support at Home statement and get plain English in about 60 seconds. Your first decode is free with no account needed, then it is one free decode every 120 days, or unlimited on any Wayly plan. Every other Wayly tool is yours to explore during your 7-day free trial, then continues on a Solo or Family plan.
+                            Paste any Support at Home statement and get plain English in about 60 seconds. Your first statement is free with no account needed, then it is 1 free statement every 120 days, or unlimited on any Wayly plan. Every other Wayly tool is yours to explore during your 7-day free trial, then continues on a Solo or Family plan.
                         </p>
                     </div>
                     <Link to="/ai-tools" data-testid="see-all-tools-cta" className="landing-btn-clay inline-flex items-center gap-1.5 rounded-lg bg-[#A5512B] text-white px-5 py-2.5 text-sm font-semibold shadow-sm shrink-0">See all {TOOL_COUNT} tools <ArrowRight className="h-3.5 w-3.5" /></Link>
                 </div>
                 <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
                     {[
-                        { to: "/ai-tools/statement-decoder", title: "Statement Decoder", body: "Paste any monthly statement. Get plain English in 60 seconds.", free: true, icon: FileSearch, tone: "#0E4D52" },
-                        { to: "/ai-tools/budget-calculator", title: "Budget & Lifetime Cap Calculator", body: "Annual, quarterly, per-stream and lifetime-cap projection.", free: false, icon: Wallet, tone: "#A5512B" },
-                        { to: "/ai-tools/provider-price-checker", title: "Provider Price Checker", body: "See how your provider's rate compares with published medians.", free: false, icon: BarChart3, tone: "#4E6E54" },
+                        { to: "/ai-tools/statement-explainer", title: "Support at Home Statement Explainer", body: "Paste any monthly statement. Get plain English in 60 seconds.", free: true, icon: FileSearch, tone: "#0E4D52" },
+                        { to: "/ai-tools/budget-calculator", title: "Support at Home Budget Calculator", body: "Work out your quarterly funding and plan how to use it.", free: false, icon: Wallet, tone: "#A5512B" },
+                        { to: "/ai-tools/provider-price-checker", title: "Aged Care Provider Price Checker", body: "See how your provider's rate compares with published medians.", free: false, icon: BarChart3, tone: "#4E6E54" },
                     ].map((t, i) => (
                         <RevealOnScroll key={t.to} delay={i * 80}>
                         <Link to={t.to} className="group relative block h-full overflow-hidden bg-surface border border-kindred rounded-2xl p-6 transition-colors" data-testid={`tool-teaser-${t.to.split('/').pop()}`}>
@@ -299,7 +299,7 @@ export default function Landing() {
                             <h3 className="font-heading text-xl text-primary-k mt-4">{t.title}</h3>
                             <p className="mt-2 text-sm text-muted-k leading-relaxed">{t.body}</p>
                             <div className="mt-4 inline-flex items-center gap-1 text-sm font-semibold" style={{ color: "#A5512B" }}>
-                                {t.free ? "First decode free, no signup" : "7-day free trial, then Solo or Family"} <ArrowRight className="h-3.5 w-3.5" />
+                                {t.free ? "First statement free, no signup" : "7-day free trial, then Solo or Family"} <ArrowRight className="h-3.5 w-3.5" />
                             </div>
                         </Link>
                         </RevealOnScroll>
@@ -376,7 +376,7 @@ export default function Landing() {
                             <div className="bg-surface border border-kindred rounded-2xl p-6 text-center" data-testid="personal-care-live-card">
                                 <div className="font-heading text-5xl text-accent-aa tabular-nums">$0</div>
                                 <div className="text-xs text-muted-k uppercase tracking-wider mt-2">your share of approved personal care</div>
-                                <Link to="/ai-tools/statement-decoder" data-testid="personal-care-check-cta" className="mt-5 inline-flex items-center gap-1.5 rounded-lg bg-[#0E4D52] text-white px-4 py-2 text-sm font-semibold shadow-sm">Check your statement <ArrowRight className="h-3.5 w-3.5" /></Link>
+                                <Link to="/ai-tools/statement-explainer" data-testid="personal-care-check-cta" className="mt-5 inline-flex items-center gap-1.5 rounded-lg bg-[#0E4D52] text-white px-4 py-2 text-sm font-semibold shadow-sm">Check your statement <ArrowRight className="h-3.5 w-3.5" /></Link>
                             </div>
                         ) : (
                             <div className="bg-surface border border-kindred rounded-2xl p-6 grid grid-cols-3 gap-4 text-center" data-testid="countdown-card">
@@ -417,7 +417,7 @@ export default function Landing() {
                                 cadence: "per fortnight",
                                 href: "/signup?plan=solo",
                                 cta: "Get started",
-                                bullets: ["For 1 person, one Participant, one Caregiver seat", "All nine Wayly tools included", "Statement Decoder + anomaly flagging", "Budget, contribution and lifetime-cap tracking", "Ask Wayly, grounded in the Aged Care Act 2024", "Your data stays in Australia"],
+                                bullets: ["For 1 person, one Participant, one Caregiver seat", "All nine Wayly tools included", "Support at Home Statement Explainer, with checks for possible issues", "Budget, contribution and lifetime-cap tracking", "Ask Wayly, grounded in the Aged Care Act 2024", "Your data stays in Australia"],
                             },
                             {
                                 key: "family",

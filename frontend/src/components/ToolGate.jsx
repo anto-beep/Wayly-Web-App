@@ -2,20 +2,21 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Lock, ArrowRight } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import { TOOL_REGISTRY } from "@/config/toolRegistry";
 
 // Map each tool's display name to its public marketing screenshot.
 // These are real captures of the logged-in tool UI (Family-plan view).
 const SCREENSHOT_BY_TOOL = {
     "Statement Decoder":         "/marketing/ai-tool-statement-decoder.png",
-    "Budget Calculator":         "/marketing/ai-tool-budget-calculator.png",
-    "Classification Self-Check": "/marketing/ai-tool-classification-self-check.png",
-    "Provider Price Checker":    "/marketing/ai-tool-provider-price-checker.png",
+    "Support at Home Budget Calculator":         "/marketing/ai-tool-budget-calculator.png",
+    "Support at Home Classification Level Checker": "/marketing/ai-tool-classification-self-check.png",
+    "Aged Care Provider Price Checker":    "/marketing/ai-tool-provider-price-checker.png",
     "Reassessment Letter Drafter": "/marketing/ai-tool-reassessment-letter.png",
     // LF-1 uses a tool-neutral preview until the tool-specific screenshot is captured
     // (the old ai-tool-reassessment-letter.png still shows the legacy title).
-    "Letters & Follow-ups":       "/marketing/02-caregiver-dashboard.png",
-    "Contribution Estimator":    "/marketing/ai-tool-contribution-estimator.png",
-    "Support Plan Reviewer":        "/marketing/ai-tool-care-plan-reviewer.png",
+    "Aged Care Letters & Follow-ups":       "/marketing/02-caregiver-dashboard.png",
+    "Support at Home Contribution Estimator":    "/marketing/ai-tool-contribution-estimator.png",
+    "Support at Home Care Plan Reviewer":        "/marketing/ai-tool-care-plan-reviewer.png",
     "Aged Care Q&A":             "/marketing/ai-tool-family-coordinator.png",
 };
 
@@ -27,9 +28,12 @@ const SCREENSHOT_BY_TOOL = {
  * logged-in Family-plan view). Responsive on every viewport: phones get an
  * aspect-cropped preview, tablets/desktops get the full frame.
  */
-export default function ToolGate({ toolName }) {
+export default function ToolGate({ toolKey, toolName }) {
     const { user } = useAuth();
     const variantB = !!user; // logged-in but on Free plan
+    const tool = toolKey ? TOOL_REGISTRY.find((t) => t.slug === toolKey) : null;
+    // Public (logged-out) shows the fully-qualified name; the logged-in app uses the short name.
+    const displayName = tool ? (user ? (tool.shortName || tool.name) : tool.name) : toolName;
     return (
         <div className="mx-auto max-w-5xl px-6 py-12" data-testid="tool-gate">
             <div className="mx-auto max-w-[520px] bg-surface border border-kindred rounded-2xl p-8 text-center shadow-[0_24px_64px_rgba(31,58,95,0.08)]">
@@ -40,7 +44,7 @@ export default function ToolGate({ toolName }) {
                 {variantB ? (
                     <>
                         <h2 className="font-heading text-2xl text-primary-k tracking-tight">
-                            {toolName} requires a Solo or Family plan.
+                            {displayName} requires a Solo or Family plan.
                         </h2>
                         <p className="mt-3 text-sm text-muted-k">
                             You are currently on the <span className="font-medium text-primary-k">Free plan</span>.
@@ -70,7 +74,7 @@ export default function ToolGate({ toolName }) {
                 ) : (
                     <>
                         <h2 className="font-heading text-2xl text-primary-k tracking-tight">
-                            {toolName} is available on Solo and Family plans.
+                            {displayName} is available on Solo and Family plans.
                         </h2>
                         <p className="mt-3 text-sm text-muted-k">
                             Start with a 7-day free trial for full access to every Wayly tool. Cancel any time from your account.

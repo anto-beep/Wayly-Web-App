@@ -777,7 +777,7 @@ export function CrossToolImportPanel({ entryId, onImport }) {
     if (!anySignals) {
         return (
             <div className="text-xs text-muted-k italic" data-testid="lf1-cross-tool-empty">
-                {"No pre-fill data from your other tools yet. As you use Statement Decoder, Support Plan Reviewer, or Price Checker, you'll see quick-import chips here."}
+                {"No pre-fill data from your other tools yet. As you use Support at Home Statement Explainer, Support at Home Care Plan Reviewer, or Price Checker, you'll see quick-import chips here."}
             </div>
         );
     }
@@ -793,7 +793,7 @@ export function CrossToolImportPanel({ entryId, onImport }) {
                 statement_period: s.period_label,
                 statement_line_item_count: s.line_item_count,
                 statement_anomaly_count: (s.top_anomalies || []).length,
-            }, "Imported from Statement Decoder"),
+            }, "Imported from Support at Home Statement Explainer"),
         });
     }
     if (signals.care_plan_reviewer) {
@@ -805,7 +805,7 @@ export function CrossToolImportPanel({ entryId, onImport }) {
             onClick: () => attach("care_plan_reviewer", s.care_plan_id || "recent", {
                 care_plan_provider: s.provider_name,
                 care_plan_findings_count: s.findings_count,
-            }, "Imported from Support Plan Reviewer"),
+            }, "Imported from Support at Home Care Plan Reviewer"),
         });
     }
     if (signals.provider_price_checker) {
@@ -820,7 +820,7 @@ export function CrossToolImportPanel({ entryId, onImport }) {
                     ppc_provider: recent.provider,
                     ppc_rate: recent.rate,
                     ppc_position: recent.position,
-                }, "Imported from Provider Price Checker"),
+                }, "Imported from Aged Care Provider Price Checker"),
             });
         }
     }
@@ -833,7 +833,7 @@ export function CrossToolImportPanel({ entryId, onImport }) {
             onClick: () => attach("classification_self_check", "recent", {
                 current_classification: s.current_class,
                 suggested_classification: s.suggested_class,
-            }, "Imported from Classification Self-Check"),
+            }, "Imported from Support at Home Classification Level Checker"),
         });
     }
     if (signals.contribution_estimator) {
@@ -846,7 +846,7 @@ export function CrossToolImportPanel({ entryId, onImport }) {
                 pension_status: s.pension_status,
                 is_grandfathered: s.is_grandfathered,
                 ce_classification: s.classification,
-            }, "Imported from Contribution Estimator"),
+            }, "Imported from Support at Home Contribution Estimator"),
         });
     }
 

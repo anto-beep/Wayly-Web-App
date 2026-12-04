@@ -138,8 +138,8 @@ export default function GlossaryTerm() {
                 <div className="mt-12 pt-6 border-t border-kindred">
                     <p className="text-sm text-muted-k leading-relaxed">
                         Got a question about <strong>{term.term}</strong> in your statement?{" "}
-                        <Link to="/ai-tools/statement-decoder" className="text-primary-k underline">
-                            Wayly's Statement Decoder
+                        <Link to="/ai-tools/statement-explainer" className="text-primary-k underline">
+                            Wayly's Support at Home Statement Explainer
                         </Link>{" "}
                         explains every line of any Support at Home or Home Care Package statement in plain English.
                     </p>

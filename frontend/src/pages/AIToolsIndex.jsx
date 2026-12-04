@@ -36,7 +36,7 @@ export default function AIToolsIndex() {
                 {!(plan.isPaid || plan.isTrialing) && (
                 <div className="mt-6 grid sm:grid-cols-3 gap-3 max-w-3xl">
                     <div className="rounded-2xl border border-primary-k/10 bg-white/60 p-3 text-sm text-primary-k/80">
-                        <span className="font-medium text-primary-k">Try free.</span> Statement Decoder is free; every other tool comes with a 7-day trial.
+                        <span className="font-medium text-primary-k">Try free.</span> The Support at Home Statement Explainer is free; every other tool comes with a 7-day trial.
                     </div>
                     <div className="rounded-2xl border border-primary-k/10 bg-white/60 p-3 text-sm text-primary-k/80">
                         <span className="font-medium text-primary-k">Grounded in law.</span> Every answer cites the Aged Care Act 2024 rule that applies.
@@ -73,7 +73,7 @@ export default function AIToolsIndex() {
                         return (
                             <div
                                 key={t.slug}
-                                className={`rounded-xl border ${TILE.border} ${TILE.bg} p-6 transition-colors relative`}
+                                className={`rounded-xl border ${TILE.border} ${TILE.bg} p-6 relative transition-all duration-200 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary-k/10`}
                                 data-testid={`ai-tool-card-${t.slug}`}
                             >
                                 {badgeActive && (

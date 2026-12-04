@@ -36,7 +36,7 @@ export default function SupportAtHomeLevelDetail() {
     const faqs = [
         { q: `Who is Support at Home Level ${level.number} for?`, a: level.suits },
         { q: `How much funding does Support at Home Level ${level.number} provide?`, a: `Support at Home Level ${level.number} provides $${level.annual.toLocaleString()} per year, effective 1 October 2026. That is paid as a quarterly budget of roughly $${Math.round(level.quarterly).toLocaleString()}, with 10% of each quarter set aside for care management.` },
-        { q: `How do I move to a higher Support at Home level?`, a: "Request a support plan review through My Aged Care on 1800 200 422. The Wayly Classification Self-Check helps you decide if a review is worth requesting, and the Wayly Letters & Follow-ups tool drafts the formal letter to send." },
+        { q: `How do I move to a higher Support at Home level?`, a: "Request a support plan review through My Aged Care on 1800 200 422. The Support at Home Classification Level Checker helps you decide if a review is worth requesting, and the Aged Care Letters & Follow-ups tool drafts the formal letter to send." },
     ];
     const faqLd = {
         "@type": "FAQPage",
@@ -139,7 +139,7 @@ export default function SupportAtHomeLevelDetail() {
                     <p className="mt-2 text-sm text-muted-k">Needs change. If your parent&apos;s care plan keeps running short or family is filling more gaps than a year ago, it may be time to review the level.</p>
                     <div className="mt-4 grid sm:grid-cols-3 gap-3">
                         <Link to="/ai-tools/classification-self-check" className="text-sm inline-flex items-center gap-2 bg-primary-k text-white rounded-lg px-4 py-2"><ClipboardCheck className="h-4 w-4" /> Run the self-check</Link>
-                        <Link to="/ai-tools/budget-calculator" className="text-sm inline-flex items-center gap-2 border border-primary-k text-primary-k rounded-lg px-4 py-2"><Calculator className="h-4 w-4" /> Budget Calculator</Link>
+                        <Link to="/ai-tools/budget-calculator" className="text-sm inline-flex items-center gap-2 border border-primary-k text-primary-k rounded-lg px-4 py-2"><Calculator className="h-4 w-4" /> Support at Home Budget Calculator</Link>
                         <Link to="/ai-tools/reassessment-letter" className="text-sm inline-flex items-center gap-2 border border-primary-k text-primary-k rounded-lg px-4 py-2"><FilePen className="h-4 w-4" /> Reassessment letter</Link>
                     </div>
                 </section>
@@ -164,7 +164,7 @@ export default function SupportAtHomeLevelDetail() {
                 <section className="mt-12" data-testid="level-related">
                     <h2 className="font-heading text-xl text-primary-k tracking-tight">Related Guides</h2>
                     <ul className="mt-3 space-y-2 text-sm">
-                        <li><Link className="text-primary-k underline" to="/resources/articles/wayly-classification-self-check-support-at-home-levels">Wayly Classification Self-Check: are you on the right level?</Link></li>
+                        <li><Link className="text-primary-k underline" to="/resources/articles/wayly-classification-self-check-support-at-home-levels">Support at Home Classification Level Checker: are you on the right level?</Link></li>
                         <li><Link className="text-primary-k underline" to="/resources/articles/wayly-budget-calculator-support-at-home-quarterly-budget">How the Support at Home quarterly budget works</Link></li>
                         <li><Link className="text-primary-k underline" to="/resources/articles/wayly-reassessment-letter-generator-support-at-home-reassessment">How to request a Support at Home reassessment</Link></li>
                         <li data-testid="level-related-chsp"><Link className="text-primary-k underline" to="/chsp/vs-support-at-home">CHSP vs Support at Home: which one does your parent need?</Link></li>

@@ -20,6 +20,7 @@ import { AlertCircle, Loader2, X, CheckCircle2 } from "lucide-react";
  */
 export default function ReportIssueButton({
     toolName,
+    toolLabel,
     toolVersion = "v1",
     toolInput = {},
     toolOutput = {},
@@ -65,6 +66,7 @@ export default function ReportIssueButton({
                 <ReportIssuePanel
                     onClose={() => setOpen(false)}
                     toolName={toolName}
+                    toolLabel={toolLabel}
                     toolVersion={toolVersion}
                     toolInput={toolInput}
                     toolOutput={toolOutput}
@@ -92,7 +94,7 @@ const SOURCE_OPTIONS = [
     { value: "other", label: "Something else" },
 ];
 
-function ReportIssuePanel({ onClose, toolName, toolVersion, toolInput, toolOutput, statementId, mode = "tool-result", onSubmitted }) {
+function ReportIssuePanel({ onClose, toolName, toolLabel, toolVersion, toolInput, toolOutput, statementId, mode = "tool-result", onSubmitted }) {
     const isGeneral = mode === "general";
     const [category, setCategory] = useState("");
     const [claimedAnswer, setClaimedAnswer] = useState("");
@@ -199,14 +201,14 @@ function ReportIssuePanel({ onClose, toolName, toolVersion, toolInput, toolOutpu
                                     data-testid="report-issue-area"
                                 >
                                     <option value="General Support">General Support</option>
-                                    <option value="Statement Decoder">Statement Decoder</option>
+                                    <option value="Statement Decoder">Statement Explainer</option>
                                     <option value="Budget Calculator">Budget Calculator</option>
                                     <option value="Provider Price Checker">Provider Price Checker</option>
-                                    <option value="Classification Self-Check">Classification Self-Check</option>
+                                    <option value="Classification Self-Check">Support at Home Classification Level Checker</option>
                                     <option value="Letters & Follow-ups">Letters & Follow-ups</option>
                                     <option value="Reassessment Letter">Reassessment Letter (legacy)</option>
                                     <option value="Contribution Estimator">Contribution Estimator</option>
-                                    <option value="Support Plan Reviewer">Support Plan Reviewer</option>
+                                    <option value="Support Plan Reviewer">Support at Home Care Plan Reviewer</option>
                                     <option value="Aged Care Q&A">Aged Care Q&amp;A</option>
                                     <option value="Account or Billing">Account or Billing</option>
                                     <option value="Something Else">Something Else</option>
@@ -217,7 +219,7 @@ function ReportIssuePanel({ onClose, toolName, toolVersion, toolInput, toolOutpu
                                 <div className="grid grid-cols-2 gap-2">
                                     <div>
                                         <div className="text-[11px] uppercase tracking-wide text-[#6B8F71]">Tool</div>
-                                        <div className="font-medium">{toolName}</div>
+                                        <div className="font-medium">{toolLabel || toolName}</div>
                                     </div>
                                     <div>
                                         <div className="text-[11px] uppercase tracking-wide text-[#6B8F71]">Version</div>

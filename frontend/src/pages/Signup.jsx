@@ -27,9 +27,9 @@ const PLANS = [
         featured: false,
         bullets: [
             `All ${TOOL_COUNT} AI tools, unlimited`,
-            "Statement Decoder & Invoice Checker",
+            "Support at Home Statement Explainer & Aged Care Invoice Checker",
             "Anomaly Watch & budget tracker",
-            "Support Plan Reviewer & Letters tool",
+            "Support at Home Care Plan Reviewer & Letters tool",
             "Document Vault with secure storage",
             "1 Caregiver seat, 1 Participant tracked",
             "Priority email support",

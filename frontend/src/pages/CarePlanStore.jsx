@@ -184,7 +184,7 @@ export default function CarePlanStore() {
                 <PageIntro
                     eyebrow="Care Plans"
                     title="Every Care Plan, Reviewed"
-                    description="Every support plan you have uploaded through the Support Plan Reviewer, with the latest findings and rights checks. Upload a new plan to run a fresh review before your next meeting."
+                    description="Every support plan you have uploaded through the Support at Home Care Plan Reviewer, with the latest findings and rights checks. Upload a new plan to run a fresh review before your next meeting."
                     whatItDoes="Stores each plan version, runs Statement-of-Rights checks against it, and surfaces the findings by severity so you know what to raise with the provider."
                     howToUse={[
                         "Upload a new plan using the button.",

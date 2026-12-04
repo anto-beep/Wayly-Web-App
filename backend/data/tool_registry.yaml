@@ -16,15 +16,16 @@ generated_from_spec: "INV-1-v1.2-Invoice-Checker-handoff.md §12A"
 
 tools:
   - slug: statement-decoder
-    name: "Statement Decoder"
-    short_description: "Plain-English explanation of your monthly Support at Home statement."
+    name: "Statement Explainer"
+    short_description: "Understand your monthly statement and see where your aged care funding goes."
     long_description: >
-      Paste any Support at Home monthly statement and get a plain-English
-      explanation in 60 seconds. Handles multi-page PDFs, images, and
-      photographed paper.
+      Your monthly Support at Home statement should show how your funding is
+      being used. Upload it and Wayly explains the services, the charges and
+      your contributions in plain English, then points out anything worth
+      raising with your provider.
     icon: FileSearch
-    route: "/ai-tools/statement-decoder"
-    marketing_route: "/ai-tools/statement-decoder"
+    route: "/ai-tools/statement-explainer"
+    marketing_route: "/ai-tools/statement-explainer"
     plan: "Free, 1 use/120 days"
     plan_tone: free
     plan_sub: "No signup required"
@@ -58,11 +59,12 @@ tools:
     active: true
 
   - slug: budget-calculator
-    name: "Budget & Lifetime Cap Calculator"
-    short_description: "Annual budget, per-stream allocation, and lifetime cap projection."
+    name: "Budget Calculator"
+    short_description: "Work out your quarterly funding and plan how to use it."
     long_description: >
-      Enter your classification and contribution status. See annual budget,
-      per-stream allocation, and lifetime cap projection.
+      See your Support at Home funding based on your classification and
+      circumstances. Work out your quarterly budget, plan your services, and
+      see how different spending changes what you have left.
     icon: Wallet
     route: "/ai-tools/budget-calculator"
     marketing_route: "/ai-tools/budget-calculator"
@@ -97,7 +99,7 @@ tools:
     active: true
 
   - slug: classification-self-check
-    name: "Classification Self-Check"
+    name: "Classification Level Checker"
     short_description: "See which Support at Home classification is likely for you."
     long_description: >
       Answer 16 questions about daily life. See which classification is
