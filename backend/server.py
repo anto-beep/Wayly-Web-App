@@ -159,6 +159,7 @@ def _trusted_frontend_url() -> str:
 # WAYLY_ENV=production hides /docs, /redoc, /openapi.json; other envs keep
 # them available for local development and staging QA.
 _IS_PROD = (os.environ.get("WAYLY_ENV") or "").lower() == "production"
+from lib.debug_gate import auth_debug_allowed  # fail-safe gate for auth debug tokens
 
 # Business OS Phase 1: marketing consent helpers (shared backend; applies to
 # both web and mobile).
@@ -348,6 +349,14 @@ async def signup(payload: SignupRequest, request: Request):
         ("signup_ip", _rl._client_ip(request)),
         ("signup_email", payload.email.lower()),
     )
+    # Bot / abuse guards: a hidden honeypot field (real users never fill it)
+    # and a disposable/throwaway email-domain blocklist. Both return a generic 400.
+    if (getattr(payload, "website", None) or "").strip():
+        logger.info("signup honeypot tripped ip=%s", _rl._client_ip(request))
+        raise HTTPException(status_code=400, detail="Signup could not be completed. Please try again.")
+    from lib.signup_guard import is_disposable_email
+    if is_disposable_email(payload.email):
+        raise HTTPException(status_code=400, detail="Please sign up with a permanent email address. Temporary or disposable email providers aren't supported.")
     # Check existing email first to save an HIBP round-trip on collisions.
     existing = await db.users.find_one({"email": payload.email.lower()})
     if existing:
@@ -371,6 +380,10 @@ async def signup(payload: SignupRequest, request: Request):
         "plan": payload.plan,
         "household_id": None,
         "created_at": now_iso(),
+        # Security: capture signup origin + default access status.
+        "signup_ip": _rl._client_ip(request),
+        "signup_user_agent": (request.headers.get("user-agent") or "")[:300],
+        "suspended": False,
         # Email verification, soft block, 3-month (90-day) grace. Internal/test
         # accounts are pre-verified (see _is_test above).
         "email_verified": _is_test,
@@ -440,6 +453,10 @@ async def signup(payload: SignupRequest, request: Request):
     access, _jti, _exp = create_access_token(user_doc["id"])
     refresh, _rjti, _rexp = create_refresh_token(user_doc["id"])
     _obs.log_auth_login_success(user_doc["id"], _rl._client_ip(request))
+    try:
+        await _alerter.record_auth_audit(db, event="signup", user_id=user_doc["id"], email=user_doc["email"], ip=_rl._client_ip(request), user_agent=request.headers.get("user-agent"))
+    except Exception:
+        pass
     return {
         "token": access,
         "refresh_token": refresh,
@@ -567,6 +584,12 @@ async def login(payload: LoginRequest, request: Request):
         await _alerter.record_login_failure(db, ip=_ip, email=payload.email.lower())
         raise HTTPException(status_code=401, detail="Invalid email or password")
 
+    # Suspended accounts cannot sign in. Tokens are also revoked at suspend
+    # time; this blocks a fresh login.
+    if user.get("suspended"):
+        _obs.log_auth_login_failure(_ip, attempt_count=0)
+        raise HTTPException(status_code=403, detail={"code": "account_suspended", "message": "This account has been suspended. Please contact support@wayly.com.au."})
+
     await clear_login_failures(user["id"])
     # Email-verification gate, block login when the 7-day grace period has
     # expired and the user still hasn't clicked the verification link.
@@ -603,6 +626,11 @@ async def login(payload: LoginRequest, request: Request):
     access, _jti, _exp = create_access_token(user["id"])
     refresh, _rjti, _rexp = create_refresh_token(user["id"])
     _obs.log_auth_login_success(user["id"], _ip)
+    try:
+        await db.users.update_one({"id": user["id"]}, {"$set": {"last_login_ip": _ip, "last_login_at": now_iso()}})
+        await _alerter.record_auth_audit(db, event="login_success", user_id=user["id"], email=user["email"], ip=_ip, user_agent=request.headers.get("user-agent"))
+    except Exception:
+        pass
     return {
         "token": access,
         "refresh_token": refresh,
@@ -666,8 +694,16 @@ class MagicLinkVerifyBody(BaseModel):
 async def magic_link_request(body: MagicLinkRequestBody, request: Request):
     """Email a one-time sign-in link. Anti-enumeration: always returns ok."""
     email = str(body.email).strip().lower()
+    _ip = _rl._client_ip(request)
+    # Rate limit per IP and per email to stop sign-in-link bombing. Applied
+    # before the account lookup so it never reveals whether an account exists.
+    await _rl.enforce(request, ("magic_ip", _ip), ("magic_email", email))
     resp = {"ok": True}
     user = await db.users.find_one({"email": email}, {"_id": 0})
+    try:
+        await _alerter.record_auth_audit(db, event="magic_link_request", user_id=(user.get("id") if user else None), email=email, ip=_ip, user_agent=request.headers.get("user-agent"), extra={"account_found": bool(user)})
+    except Exception:
+        pass
     if not user:
         return resp
     now = datetime.now(timezone.utc)
@@ -692,7 +728,7 @@ async def magic_link_request(body: MagicLinkRequestBody, request: Request):
     except Exception as e:
         logger.warning("magic link email failed user=%s: %s", user.get("id"), e)
     _magic_last_send_at[user["id"]] = now
-    if not _IS_PROD:
+    if auth_debug_allowed(request):
         resp["debug_link"] = link
         resp["debug_token"] = token
     return resp
@@ -721,6 +757,8 @@ async def magic_link_verify(body: MagicLinkVerifyBody, request: Request):
     user = await db.users.find_one({"id": row["user_id"]}, {"_id": 0})
     if not user:
         raise generic
+    if user.get("suspended"):
+        raise HTTPException(status_code=403, detail={"code": "account_suspended", "message": "This account has been suspended. Please contact support@wayly.com.au."})
     # Account-lockout parity with /auth/login.
     locked, until = await is_user_locked(user["id"])
     if locked:
@@ -746,6 +784,12 @@ async def magic_link_verify(body: MagicLinkVerifyBody, request: Request):
     access, _jti, _exp = create_access_token(user["id"])
     refresh, _rjti, _rexp = create_refresh_token(user["id"])
     _obs.log_auth_login_success(user["id"], _rl._client_ip(request))
+    try:
+        _mip = _rl._client_ip(request)
+        await db.users.update_one({"id": user["id"]}, {"$set": {"last_login_ip": _mip, "last_login_at": now_iso()}})
+        await _alerter.record_auth_audit(db, event="magic_link_login", user_id=user["id"], email=user["email"], ip=_mip, user_agent=request.headers.get("user-agent"))
+    except Exception:
+        pass
     return {
         "token": access,
         "refresh_token": refresh,

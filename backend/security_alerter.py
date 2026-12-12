@@ -447,3 +447,50 @@ async def alert_stats(db) -> dict:
     last_24h = await db.security_alerts.count_documents({"created_at": {"$gte": since_24h}})
     critical_open = await db.security_alerts.count_documents({"resolved": False, "severity": "CRITICAL"})
     return {"open": open_count, "last_24h": last_24h, "critical_open": critical_open}
+
+
+# ---------------------------------------------------------------------------
+# Auth audit trail (admin-only). Unlike the hashed counters above, this keeps
+# the real email + IP so the owner can review signups and sign-in activity in
+# the admin dashboard. Written best-effort, never blocks the request.
+# ---------------------------------------------------------------------------
+
+async def record_auth_audit(db, *, event: str, user_id: Optional[str] = None,
+                            email: Optional[str] = None, ip: Optional[str] = None,
+                            user_agent: Optional[str] = None,
+                            extra: Optional[Dict[str, Any]] = None) -> None:
+    try:
+        doc = {
+            "event": event,
+            "user_id": user_id,
+            "email": (email or "").strip().lower() or None,
+            "ip": ip,
+            "user_agent": (user_agent or "")[:300],
+            "created_at": datetime.now(timezone.utc),
+        }
+        if extra:
+            doc.update(extra)
+        await db.auth_audit.insert_one(doc)
+    except Exception as e:
+        logger.warning("record_auth_audit failed: %s", e)
+
+
+async def list_auth_audit(db, *, user_id: Optional[str] = None,
+                          email: Optional[str] = None, event: Optional[str] = None,
+                          limit: int = 100) -> list:
+    q: Dict[str, Any] = {}
+    if user_id:
+        q["user_id"] = user_id
+    if email:
+        q["email"] = email.strip().lower()
+    if event:
+        q["event"] = event
+    limit = max(1, min(int(limit or 100), 500))
+    out = []
+    cursor = db.auth_audit.find(q).sort("created_at", -1).limit(limit)
+    async for d in cursor:
+        d["id"] = str(d.pop("_id"))
+        if isinstance(d.get("created_at"), datetime):
+            d["created_at"] = d["created_at"].isoformat()
+        out.append(d)
+    return out

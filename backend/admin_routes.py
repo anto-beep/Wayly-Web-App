@@ -651,8 +651,14 @@ async def suspend(user_id: str, body: dict, admin: dict = Depends(get_current_ad
         "suspended_by": admin["id"],
         "suspended_reason": reason,
     }})
-    # Invalidate any active sessions
+    # Invalidate any active sessions: delete refresh sessions AND bump the
+    # stateless-JWT kill switch so existing access tokens stop working too.
     await db.user_sessions.delete_many({"user_id": user_id})
+    try:
+        from security_utils import revoke_all_user_tokens
+        await revoke_all_user_tokens(user_id, reason="admin_suspend")
+    except Exception:
+        pass
     await audit_log(admin["id"], "user_suspended", target_id=user_id, detail={"reason": reason})
     return {"ok": True}
 
@@ -663,6 +669,38 @@ async def reinstate(user_id: str, admin: dict = Depends(get_current_admin)):
                                                 "$unset": {"suspended_at": "", "suspended_by": "", "suspended_reason": ""}})
     await audit_log(admin["id"], "user_reinstated", target_id=user_id)
     return {"ok": True}
+
+
+# ----------------------------- Security review (signups & access) -----------------------------
+
+@admin.get("/security/recent-signups")
+async def security_recent_signups(limit: int = 50, _: dict = Depends(get_current_admin)):
+    """Most recent accounts with signup origin + access status, for abuse review."""
+    limit = max(1, min(int(limit or 50), 200))
+    out = []
+    cursor = db.users.find(
+        {},
+        {"_id": 0, "id": 1, "email": 1, "name": 1, "plan": 1, "role": 1,
+         "created_at": 1, "email_verified": 1, "signup_ip": 1, "signup_user_agent": 1,
+         "last_login_ip": 1, "last_login_at": 1, "suspended": 1, "admin_role": 1},
+    ).sort("created_at", -1).limit(limit)
+    async for u in cursor:
+        out.append(u)
+    return {"signups": out}
+
+
+@admin.get("/security/auth-audit")
+async def security_auth_audit(
+    user_id: Optional[str] = None,
+    email: Optional[str] = None,
+    event: Optional[str] = None,
+    limit: int = 100,
+    _: dict = Depends(get_current_admin),
+):
+    """Recent auth events (signup, login, sign-in-link request/use) with IP + device."""
+    import security_alerter as _alerter
+    rows = await _alerter.list_auth_audit(db, user_id=user_id, email=email, event=event, limit=limit)
+    return {"events": rows}
 
 
 # ----------------------------- Extend trial -----------------------------

@@ -28,6 +28,7 @@ export default function FreeSignup() {
     const [password, setPassword] = useState("");
     const [showPw, setShowPw] = useState(false);
     const [consent, setConsent] = useState(false);
+    const [website, setWebsite] = useState(""); // anti-bot honeypot
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState(null);
     const startedRef = React.useRef(false);
@@ -56,6 +57,7 @@ export default function FreeSignup() {
                 role,
                 plan: "free",
                 marketing_consent: consent,
+                website,
             }); // deferUser defaults false → user hydrates, /app won't bounce
             track.signup({ plan: "free" });
             track.identify(u);
@@ -112,6 +114,17 @@ export default function FreeSignup() {
                     </div>
 
                     <form onSubmit={submit} className="mt-6 space-y-4" data-testid="free-signup-form">
+                        {/* Honeypot: hidden from users; bots that fill it are rejected server-side. */}
+                        <input
+                            type="text"
+                            name="website"
+                            tabIndex={-1}
+                            autoComplete="off"
+                            aria-hidden="true"
+                            value={website}
+                            onChange={(e) => setWebsite(e.target.value)}
+                            style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }}
+                        />
                         <div>
                             <div className="text-sm font-medium text-primary-k">I am the…</div>
                             <div className="mt-1.5 grid grid-cols-2 gap-2">

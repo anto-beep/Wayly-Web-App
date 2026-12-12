@@ -29,6 +29,9 @@ class SignupRequest(BaseModel):
     # Business OS Phase 1: optional marketing-email consent, unchecked by
     # default. NEVER required to create an account or start a trial.
     marketing_consent: bool = False
+    # Anti-bot honeypot: a hidden field the real signup form keeps empty.
+    # Any non-empty value means an automated submission and is rejected.
+    website: Optional[str] = Field(default=None, max_length=200)
 
 
 class LoginRequest(BaseModel):

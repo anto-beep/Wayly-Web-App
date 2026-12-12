@@ -37,6 +37,7 @@ from pydantic import BaseModel, EmailStr, Field
 
 from auth import get_current_user_id
 from email_service import send_email
+from lib.debug_gate import auth_debug_allowed
 
 logger = logging.getLogger("wayly.email_verification")
 
@@ -197,7 +198,7 @@ async def send_verification_email_for(user: dict) -> dict:
     """Issue a code and email it. Returns {ok, mocked, code}. Callers decide
     whether to surface `code` (only in non-production)."""
     code = await issue_verification_code(user)
-    if not _IS_PROD:
+    if auth_debug_allowed():
         _debug_codes[user["id"]] = code
     html = _verification_email_html(user.get("name") or user.get("email", ""), code)
     try:
@@ -214,7 +215,7 @@ async def send_verification_email_for(user: dict) -> dict:
 # Routes
 # ----------------------------------------------------------------------------
 @email_verification_router.get("/auth/verification-status")
-async def verification_status(user_id: str = Depends(get_current_user_id)):
+async def verification_status(request: Request, user_id: str = Depends(get_current_user_id)):
     u = await _db.users.find_one({"id": user_id}, {"_id": 0})
     if not u:
         raise HTTPException(status_code=404, detail="User not found")
@@ -232,25 +233,25 @@ async def verification_status(user_id: str = Depends(get_current_user_id)):
         "resend_available_in": 0 if verified else _resend_available_in(user_id),
     }
     # Non-prod: surface the active code so the flow is testable without an inbox.
-    if not _IS_PROD and not verified:
+    if auth_debug_allowed(request) and not verified:
         dbg = _debug_codes.get(user_id)
         if dbg:
             out["debug_code"] = dbg
     return out
 
 
-async def _send_for_user(u: dict) -> dict:
+async def _send_for_user(u: dict, request: Request = None) -> dict:
     res = await send_verification_email_for(u)
     _last_send_at[u["id"]] = _now()
     payload = {"ok": res["ok"], "mocked": res.get("mocked", False),
                "resend_available_in": _RESEND_COOLDOWN_S}
-    if not _IS_PROD:
+    if auth_debug_allowed(request):
         payload["debug_code"] = res.get("code")
     return payload
 
 
 @email_verification_router.post("/auth/send-verification-email")
-async def send_verification_email_route(user_id: str = Depends(get_current_user_id)):
+async def send_verification_email_route(request: Request, user_id: str = Depends(get_current_user_id)):
     u = await _db.users.find_one({"id": user_id}, {"_id": 0})
     if not u:
         raise HTTPException(status_code=404, detail="User not found")
@@ -260,7 +261,7 @@ async def send_verification_email_route(user_id: str = Depends(get_current_user_
     if wait > 0:
         raise HTTPException(status_code=429,
                             detail=f"Please wait {wait} seconds before requesting another code.")
-    return await _send_for_user(u)
+    return await _send_for_user(u, request)
 
 
 class PublicResendBody(BaseModel):
@@ -268,7 +269,7 @@ class PublicResendBody(BaseModel):
 
 
 @email_verification_router.post("/auth/resend-verification-email")
-async def public_resend(body: PublicResendBody):
+async def public_resend(body: PublicResendBody, request: Request):
     u = await _db.users.find_one({"email": body.email.lower()}, {"_id": 0})
     # Generic response: don't leak whether the email exists / is verified.
     if not u or u.get("email_verified"):
@@ -277,7 +278,7 @@ async def public_resend(body: PublicResendBody):
     if wait > 0:
         raise HTTPException(status_code=429,
                             detail=f"Please wait {wait} seconds before requesting another code.")
-    return await _send_for_user(u)
+    return await _send_for_user(u, request)
 
 
 class VerifyCodeBody(BaseModel):

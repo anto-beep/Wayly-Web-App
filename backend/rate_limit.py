@@ -33,6 +33,8 @@ LIMITS: dict[str, tuple[int, int]] = {
     "signup_ip":        (10, 15 * 60),    # generous: families behind one NAT
     "signup_email":     (10, 60 * 60),
     "forgot_email":     (3,  60 * 60),
+    "magic_ip":         (5,  15 * 60),    # sign-in-link requests per IP
+    "magic_email":      (5,  60 * 60),    # sign-in-link requests per address
     "reset_ip":         (5,  60 * 60),
     "upload_account":   (20, 60 * 60),
     "tools_unauth_ip":  (10, 60 * 60),

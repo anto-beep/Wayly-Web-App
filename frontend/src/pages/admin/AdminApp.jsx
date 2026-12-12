@@ -94,6 +94,7 @@ const NAV = [
         section: "Security",
         items: [
             { to: "/admin/security-alerts", label: "Security Alerts", icon: ShieldAlert, testid: "admin-nav-secalerts" },
+            { to: "/admin/security/signups", label: "Signups & Access", icon: Users, testid: "admin-nav-signups-access" },
             { to: "/admin/audit-log", label: "Audit Log", icon: Lock, testid: "admin-nav-audit" },
             { to: "/admin/sessions", label: "Admin Sessions", icon: Lock, testid: "admin-nav-sessions" },
             { to: "/admin/data-requests", label: "Data Requests", icon: Lock, testid: "admin-nav-datareq" },
@@ -320,6 +321,7 @@ import {
 } from "./AdminPhaseE2";
 import AdminIndexNow from "./AdminIndexNow";
 import AdminSecurityAlerts from "./AdminSecurityAlerts";
+import AdminAccountSecurity from "./AdminAccountSecurity";
 import AdminEnquiries from "./AdminEnquiries";
 import AdminErrorBoundary from "./AdminErrorBoundary";
 import { AdminSupport, AdminSupportDetail, AdminSupportDefects, AdminSupportMacros } from "./AdminSupport";
@@ -362,6 +364,7 @@ function AdminRoutes() {
                 <Route path="sessions" element={<AdminSessions />} />
                 <Route path="data-requests" element={<AdminDataRequests />} />
                 <Route path="security-alerts" element={<AdminSecurityAlerts />} />
+                <Route path="security/signups" element={<AdminAccountSecurity />} />
                 <Route path="feature-flags" element={<AdminFeatureFlags />} />
                 <Route path="health" element={<AdminSystemHealth />} />
                 <Route path="maintenance" element={<AdminSystemHealth />} />
@@ -402,7 +405,7 @@ function AdminRoutes() {
                         "tickets", "macros", "campaigns",
                         "email-templates", "notifications", "newsletter-subscribers",
                         "audit-log", "sessions", "data-requests",
-                        "security-alerts",
+                        "security-alerts", "security/signups",
                         "feature-flags", "health", "maintenance", "admins",
                         "blog", "glossary", "templates-library", "changelog",
                         "seo/indexnow", "support", "enquiries",

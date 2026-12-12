@@ -84,6 +84,8 @@ export default function Signup() {
         plan: params.get("plan") && ["solo", "family"].includes(params.get("plan")) ? params.get("plan") : "family",
         // Business OS Phase 1: optional marketing consent, unchecked by default.
         marketing_consent: false,
+        // Anti-bot honeypot: hidden, must stay empty for real users.
+        website: "",
     });
     const [submitting, setSubmitting] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
@@ -113,6 +115,7 @@ export default function Signup() {
                 role: form.role,
                 plan: chosenPlan,
                 marketing_consent: form.marketing_consent,
+                website: form.website,
             }, { deferUser: chosenPlan === "solo" || chosenPlan === "family" });
             track.signup({ plan: chosenPlan });
             track.identify(u);
@@ -304,6 +307,17 @@ export default function Signup() {
                             </div>
 
                             <form onSubmit={submit} className="space-y-3">
+                                {/* Honeypot: hidden from users; bots that fill it are rejected server-side. */}
+                                <input
+                                    type="text"
+                                    name="website"
+                                    tabIndex={-1}
+                                    autoComplete="off"
+                                    aria-hidden="true"
+                                    value={form.website}
+                                    onChange={update("website")}
+                                    style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }}
+                                />
                                 {/* Persona-first, matches PERSONA-1 §C ordering */}
                                 <fieldset>
                                     <span className="text-sm text-muted-k">I am the…</span>
